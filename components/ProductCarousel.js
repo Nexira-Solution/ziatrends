@@ -5,11 +5,11 @@ import Link from 'next/link';
 import ProductCard from './ProductCard';
 
 // Design tokens — shared teal / gold / cream theme
-// Palette: #064E4A #C49A45 #FFFDF5 #172A29 #E7DCC5
-const TEAL = '#064E4A';
-const GOLD = '#C49A45';
+// Palette: #871C45 #D5A64A #FFFFFF #262025 #EDE7E8
+const TEAL = '#871C45';
+const GOLD = '#D5A64A';
 const INK_FAINT = '#6B7C7A';
-const HAIRLINE = '#E7DCC5';
+const HAIRLINE = '#EDE7E8';
 
 const TABS = [
   { key: 'new',  label: 'New Arrivals' },
@@ -34,7 +34,7 @@ export default function ProductTabs({ activeSellers, bestSellers, topSellers }) 
       <div className="text-center mb-8">
         <h2
           className="text-2xl sm:text-3xl font-semibold tracking-tight mb-6"
-          style={{ color: TEAL, fontFamily: 'Georgia, serif' }}
+          style={{ color: TEAL, fontFamily: 'var(--font-body), Outfit, sans-serif' }}
         >
           Featured Collection
         </h2>
@@ -67,7 +67,7 @@ export default function ProductTabs({ activeSellers, bestSellers, topSellers }) 
       <div className="mt-12 flex justify-center">
         <Link
           href="/products"
-          className="inline-flex items-center gap-2 text-[12px] font-normal tracking-[2px] uppercase px-8 py-3 rounded-full transition-colors bg-[#064E4A] hover:bg-[#C49A45] text-[#FFFDF5] hover:text-[#172A29]"
+          className="inline-flex items-center gap-2 text-[12px] font-normal tracking-[2px] uppercase px-8 py-3 rounded-full transition-colors bg-[#871C45] hover:bg-[#D5A64A] text-[#FFFFFF] hover:text-[#262025]"
         >
           Shop Now
         </Link>

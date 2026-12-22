@@ -20,27 +20,27 @@ import {
 } from 'lucide-react';
 import { formatINR } from '@/lib/utils';
 
-// JAI WOMENS WORLD Brand Palette
-const INK = '#171717';
-const INK_SOFT = '#7B5D69';
-const PEACH = '#D9A441';        // Gold accent
-const PEACH_LIGHT = '#F5D5DB';  // Border/soft fill
-const PEACH_WASH = '#FCE4E8';   // Soft pink background
-const LINE = '#F5D5DB';         // Border
-const PAPER = '#FFF4F3';        // Page background
-const SAGE = '#12233F';         // Deep Navy
-const RUST = '#C2384F';         // Errors / Rejections
-const GOLD_DARK = '#B4802A';
+// ZIA TRENDS Brand Palette
+const INK = '#262025';
+const INK_SOFT = '#777078';
+const PEACH = '#D5A64A';        // Gold accent
+const PEACH_LIGHT = '#EDE7E8';  // Border/soft fill
+const PEACH_WASH = '#F9EFF3';   // Soft pink background
+const LINE = '#EDE7E8';         // Border
+const PAPER = '#FFFFFF';        // Page background
+const SAGE = '#871C45';         // Deep Navy
+const RUST = '#B42335';         // Errors / Rejections
+const GOLD_DARK = '#AE7C28';
 const FONT_SERIF = "var(--font-display), 'Cormorant Garamond', Georgia, serif";
 
 const STATUS_STYLES = {
-  placed:    { color: INK_SOFT,  background: '#F5D5DB' },
+  placed:    { color: INK_SOFT,  background: '#EDE7E8' },
   confirmed: { color: GOLD_DARK, background: PEACH_WASH },
   packed:    { color: GOLD_DARK, background: PEACH_WASH },
-  shipped:   { color: '#FFFFFF', background: '#B02F5E' },
-  delivered: { color: '#FFFFFF', background: '#12233F' },
+  shipped:   { color: '#FFFFFF', background: '#871C45' },
+  delivered: { color: '#FFFFFF', background: '#871C45' },
   cancelled: { color: RUST,      background: '#FBEAE6' },
-  returned:  { color: INK_SOFT,  background: '#F5D5DB' },
+  returned:  { color: INK_SOFT,  background: '#EDE7E8' },
 };
 
 const STAR_LABELS = ['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent'];
@@ -148,22 +148,22 @@ function ReviewModal({ order, item, phone, existingReview, onClose, onSuccess })
       onClick={onClose}
     >
       <div
-        className="relative max-w-lg w-full bg-white rounded-2xl border border-[#F5D5DB] p-6 sm:p-8 shadow-2xl my-8"
+        className="relative max-w-lg w-full bg-white rounded-2xl border border-[#EDE7E8] p-6 sm:p-8 shadow-2xl my-8"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-[#F5D5DB]">
+        <div className="flex items-center justify-between pb-4 border-b border-[#EDE7E8]">
           <div>
-            <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#B02F5E] block mb-0.5">
+            <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#871C45] block mb-0.5">
               Verified Order Review
             </span>
-            <h3 className="font-display text-xl sm:text-2xl font-bold text-[#12233F]">
+            <h3 className="font-display text-xl sm:text-2xl font-bold text-[#871C45]">
               {isRevising ? 'Revise Your Review' : 'Write a Review'}
             </h3>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-[#FFF4F3] hover:bg-[#FCE4E8] flex items-center justify-center text-[#7B5D69] hover:text-[#12233F] transition-colors"
+            className="w-8 h-8 rounded-full bg-[#FFFFFF] hover:bg-[#F9EFF3] flex items-center justify-center text-[#777078] hover:text-[#871C45] transition-colors"
             aria-label="Close"
           >
             <X size={16} />
@@ -171,19 +171,19 @@ function ReviewModal({ order, item, phone, existingReview, onClose, onSuccess })
         </div>
 
         {/* Product & Order Context */}
-        <div className="mt-4 p-3 rounded-xl bg-[#FFF4F3] border border-[#F5D5DB] flex items-center gap-3">
-          <div className="w-12 h-12 rounded-lg overflow-hidden shrink-0 relative bg-white border border-[#F5D5DB]">
+        <div className="mt-4 p-3 rounded-xl bg-[#FFFFFF] border border-[#EDE7E8] flex items-center gap-3">
+          <div className="w-12 h-12 rounded-lg overflow-hidden shrink-0 relative bg-white border border-[#EDE7E8]">
             {item.image ? (
               <Image src={item.image} alt={item.name} fill className="object-cover" />
             ) : (
-              <Package size={20} className="text-[#B02F5E] m-auto" />
+              <Package size={20} className="text-[#871C45] m-auto" />
             )}
           </div>
           <div className="min-w-0 flex-1">
-            <h4 className="font-semibold text-xs sm:text-sm text-[#12233F] truncate">
+            <h4 className="font-semibold text-xs sm:text-sm text-[#871C45] truncate">
               {item.name}
             </h4>
-            <p className="text-[11px] text-[#7B5D69] flex items-center gap-2 mt-0.5">
+            <p className="text-[11px] text-[#777078] flex items-center gap-2 mt-0.5">
               <span>Order #{order.orderNumber}</span>
               <span>·</span>
               <span className="text-emerald-700 font-medium flex items-center gap-0.5">
@@ -203,7 +203,7 @@ function ReviewModal({ order, item, phone, existingReview, onClose, onSuccess })
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           {/* Star Rating */}
           <div>
-            <label className="block text-xs font-semibold text-[#12233F] mb-1.5">
+            <label className="block text-xs font-semibold text-[#871C45] mb-1.5">
               Your Overall Rating <span className="text-red-500">*</span>
             </label>
             <div className="flex items-center gap-2">
@@ -222,14 +222,14 @@ function ReviewModal({ order, item, phone, existingReview, onClose, onSuccess })
                       size={24}
                       className={
                         star <= activeStar
-                          ? 'fill-[#D9A441] text-[#D9A441]'
+                          ? 'fill-[#D5A64A] text-[#D5A64A]'
                           : 'text-[#E5D0D6]'
                       }
                     />
                   </button>
                 ))}
               </div>
-              <span className="text-xs font-medium text-[#7B5D69] ml-1">
+              <span className="text-xs font-medium text-[#777078] ml-1">
                 {STAR_LABELS[activeStar] || ''}
               </span>
             </div>
@@ -237,7 +237,7 @@ function ReviewModal({ order, item, phone, existingReview, onClose, onSuccess })
 
           {/* Title */}
           <div>
-            <label className="block text-xs font-semibold text-[#12233F] mb-1">
+            <label className="block text-xs font-semibold text-[#871C45] mb-1">
               Review Title (optional)
             </label>
             <input
@@ -245,14 +245,14 @@ function ReviewModal({ order, item, phone, existingReview, onClose, onSuccess })
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Gorgeous festive color & perfect fit!"
-              className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-lg outline-none transition-all bg-[#FFF4F3] border border-[#F5D5DB] focus:border-[#B02F5E] focus:bg-white text-[#12233F]"
+              className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-lg outline-none transition-all bg-[#FFFFFF] border border-[#EDE7E8] focus:border-[#871C45] focus:bg-white text-[#871C45]"
               maxLength={120}
             />
           </div>
 
           {/* Description */}
           <div>
-            <label className="block text-xs font-semibold text-[#12233F] mb-1">
+            <label className="block text-xs font-semibold text-[#871C45] mb-1">
               Review Description <span className="text-red-500">*</span>
             </label>
             <textarea
@@ -260,19 +260,19 @@ function ReviewModal({ order, item, phone, existingReview, onClose, onSuccess })
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               placeholder="How was the stitching, fabric texture, fit, and color accuracy? Tell other boutique customers!"
-              className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-lg outline-none transition-all bg-[#FFF4F3] border border-[#F5D5DB] focus:border-[#B02F5E] focus:bg-white text-[#12233F] leading-relaxed"
+              className="w-full text-xs sm:text-sm px-3.5 py-2.5 rounded-lg outline-none transition-all bg-[#FFFFFF] border border-[#EDE7E8] focus:border-[#871C45] focus:bg-white text-[#871C45] leading-relaxed"
               required
             />
           </div>
 
           {/* Photo Upload */}
           <div>
-            <label className="block text-xs font-semibold text-[#12233F] mb-1">
-              Add Actual Product Photos <span className="text-[10.5px] font-normal text-[#7B5D69]">(Optional, up to 5)</span>
+            <label className="block text-xs font-semibold text-[#871C45] mb-1">
+              Add Actual Product Photos <span className="text-[10.5px] font-normal text-[#777078]">(Optional, up to 5)</span>
             </label>
             <div className="flex flex-wrap gap-2.5 pt-1">
               {images.map((url, i) => (
-                <div key={i} className="relative w-14 h-14 rounded-lg overflow-hidden border border-[#F5D5DB] group/thumb shrink-0">
+                <div key={i} className="relative w-14 h-14 rounded-lg overflow-hidden border border-[#EDE7E8] group/thumb shrink-0">
                   <Image src={url} alt="" fill className="object-cover" />
                   <button
                     type="button"
@@ -287,12 +287,12 @@ function ReviewModal({ order, item, phone, existingReview, onClose, onSuccess })
 
               {images.length < 5 && (
                 <label
-                  className={`w-14 h-14 rounded-lg border-2 border-dashed border-[#D9A441]/60 hover:border-[#B02F5E] bg-[#FFF4F3] flex flex-col items-center justify-center cursor-pointer transition-colors text-[#7B5D69] hover:text-[#B02F5E] shrink-0 ${
+                  className={`w-14 h-14 rounded-lg border-2 border-dashed border-[#D5A64A]/60 hover:border-[#871C45] bg-[#FFFFFF] flex flex-col items-center justify-center cursor-pointer transition-colors text-[#777078] hover:text-[#871C45] shrink-0 ${
                     uploading ? 'opacity-50 pointer-events-none' : ''
                   }`}
                 >
                   {uploading ? (
-                    <Loader2 size={16} className="animate-spin text-[#B02F5E]" />
+                    <Loader2 size={16} className="animate-spin text-[#871C45]" />
                   ) : (
                     <>
                       <ImagePlus size={16} />
@@ -313,25 +313,25 @@ function ReviewModal({ order, item, phone, existingReview, onClose, onSuccess })
           </div>
 
           {/* Verification notice */}
-          <p className="text-[11px] text-[#7B5D69] flex items-center gap-1.5 pt-1">
+          <p className="text-[11px] text-[#777078] flex items-center gap-1.5 pt-1">
             <ShieldCheck size={14} className="text-emerald-700 shrink-0" />
             <span>Your review will be verified and displayed publicly once approved by our boutique team.</span>
           </p>
 
           {/* Buttons */}
-          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#F5D5DB]">
+          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#EDE7E8]">
             <button
               type="button"
               onClick={onClose}
               disabled={submitting}
-              className="px-4 py-2 text-xs font-semibold rounded-full border border-[#F5D5DB] text-[#7B5D69] hover:bg-[#FFF4F3] transition-colors"
+              className="px-4 py-2 text-xs font-semibold rounded-full border border-[#EDE7E8] text-[#777078] hover:bg-[#FFFFFF] transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting || uploading}
-              className="px-6 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-full bg-[#12233F] hover:bg-[#B02F5E] text-white transition-all shadow-boutique flex items-center gap-1.5 disabled:opacity-50"
+              className="px-6 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-full bg-[#871C45] hover:bg-[#871C45] text-white transition-all shadow-boutique flex items-center gap-1.5 disabled:opacity-50"
             >
               {submitting && <Loader2 size={12} className="animate-spin" />}
               <span>{isRevising ? 'Submit Revised Review' : 'Submit Review'}</span>
@@ -423,16 +423,16 @@ export default function OrdersPage() {
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 py-10 sm:py-16 min-h-[65vh]">
       <div className="mb-8">
-        <span className="text-[10.5px] uppercase tracking-[0.2em] font-semibold text-[#B02F5E] block mb-1">
+        <span className="text-[10.5px] uppercase tracking-[0.2em] font-semibold text-[#871C45] block mb-1">
           Boutique Orders
         </span>
         <h1
-          className="text-2xl sm:text-3xl font-bold text-[#12233F]"
+          className="text-2xl sm:text-3xl font-bold text-[#871C45]"
           style={{ fontFamily: FONT_SERIF }}
         >
           My Orders & Delivered Purchases
         </h1>
-        <p className="text-xs sm:text-sm text-[#7B5D69] mt-1 font-light">
+        <p className="text-xs sm:text-sm text-[#777078] mt-1 font-light">
           Enter your 10-digit phone number to track orders and write verified reviews for delivered pieces.
         </p>
       </div>
@@ -442,7 +442,7 @@ export default function OrdersPage() {
           <Phone
             size={15}
             strokeWidth={1.5}
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7B5D69]"
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#777078]"
           />
           <input
             type="tel"
@@ -451,29 +451,29 @@ export default function OrdersPage() {
             onChange={(e) => setPhone(e.target.value)}
             placeholder="10-digit phone number"
             maxLength={10}
-            className="w-full pl-10 pr-3.5 py-2.5 text-xs sm:text-sm rounded-lg outline-none bg-white border border-[#F5D5DB] focus:border-[#B02F5E] text-[#12233F] transition-all shadow-xs"
+            className="w-full pl-10 pr-3.5 py-2.5 text-xs sm:text-sm rounded-lg outline-none bg-white border border-[#EDE7E8] focus:border-[#871C45] text-[#871C45] transition-all shadow-xs"
           />
         </div>
         <button
           type="submit"
           disabled={loading}
-          className="text-xs sm:text-sm font-semibold uppercase tracking-wider px-5 py-2.5 rounded-lg bg-[#12233F] hover:bg-[#B02F5E] text-white transition-all shadow-boutique disabled:opacity-50 shrink-0"
+          className="text-xs sm:text-sm font-semibold uppercase tracking-wider px-5 py-2.5 rounded-lg bg-[#871C45] hover:bg-[#871C45] text-white transition-all shadow-boutique disabled:opacity-50 shrink-0"
         >
           {loading ? 'Finding…' : 'Find Orders'}
         </button>
       </form>
 
       {error && (
-        <p className="text-xs text-[#C2384F] mb-4 bg-red-50 p-3 rounded-lg border border-red-200">
+        <p className="text-xs text-[#B42335] mb-4 bg-red-50 p-3 rounded-lg border border-red-200">
           {error}
         </p>
       )}
 
       {orders !== null && orders.length === 0 && !error && (
-        <div className="text-center py-16 bg-white rounded-xl border border-[#F5D5DB] p-8 shadow-xs">
-          <Package size={32} strokeWidth={1.5} className="mx-auto mb-3 text-[#D9A441]" />
-          <h3 className="font-display font-semibold text-base text-[#12233F]">No Orders Found</h3>
-          <p className="text-xs text-[#7B5D69] mt-1">
+        <div className="text-center py-16 bg-white rounded-xl border border-[#EDE7E8] p-8 shadow-xs">
+          <Package size={32} strokeWidth={1.5} className="mx-auto mb-3 text-[#D5A64A]" />
+          <h3 className="font-display font-semibold text-base text-[#871C45]">No Orders Found</h3>
+          <p className="text-xs text-[#777078] mt-1">
             We couldn't find any orders matching phone number {phone}.
           </p>
         </div>
@@ -489,15 +489,15 @@ export default function OrdersPage() {
           return (
             <div
               key={o._id}
-              className="bg-white rounded-2xl border border-[#F5D5DB] p-5 sm:p-6 shadow-card transition-shadow hover:shadow-md"
+              className="bg-white rounded-2xl border border-[#EDE7E8] p-5 sm:p-6 shadow-card transition-shadow hover:shadow-md"
             >
               {/* Order Header */}
-              <div className="flex items-center justify-between pb-3.5 border-b border-[#F5D5DB]">
+              <div className="flex items-center justify-between pb-3.5 border-b border-[#EDE7E8]">
                 <div>
-                  <span className="text-xs sm:text-sm font-bold text-[#12233F]">
+                  <span className="text-xs sm:text-sm font-bold text-[#871C45]">
                     Order #{o.orderNumber}
                   </span>
-                  <span className="text-[11px] text-[#7B5D69] block mt-0.5">
+                  <span className="text-[11px] text-[#777078] block mt-0.5">
                     {new Date(o.createdAt).toLocaleDateString('en-IN', {
                       day: 'numeric',
                       month: 'short',
@@ -514,7 +514,7 @@ export default function OrdersPage() {
               </div>
 
               {/* Order Items */}
-              <div className="divide-y divide-[#F5D5DB]/60 my-2">
+              <div className="divide-y divide-[#EDE7E8]/60 my-2">
                 {o.items.map((it, i) => {
                   const pId = String(it.product || '');
                   const reviewInfo = reviewsMap[o._id]?.[pId];
@@ -528,14 +528,14 @@ export default function OrdersPage() {
                   return (
                     <div key={i} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="flex items-center gap-3 min-w-0 flex-1">
-                        <div className="w-12 h-12 rounded-lg overflow-hidden shrink-0 relative bg-[#FFF4F3] border border-[#F5D5DB]">
+                        <div className="w-12 h-12 rounded-lg overflow-hidden shrink-0 relative bg-[#FFFFFF] border border-[#EDE7E8]">
                           {it.image && <Image src={it.image} alt={it.name} fill className="object-cover" />}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="text-xs sm:text-sm font-semibold text-[#12233F] truncate">
+                          <p className="text-xs sm:text-sm font-semibold text-[#871C45] truncate">
                             {it.name}
                           </p>
-                          <p className="text-[11px] text-[#7B5D69]">
+                          <p className="text-[11px] text-[#777078]">
                             Qty {it.qty} {it.size ? `· Size ${it.size}` : ''} {variantLabel ? `· ${variantLabel}` : ''}
                           </p>
                         </div>
@@ -564,8 +564,8 @@ export default function OrdersPage() {
                                 <RotateCcw size={11} /> Revise Review
                               </button>
                             ) : (
-                              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#12233F] bg-[#FFF4F3] border border-[#F5D5DB] px-2.5 py-1 rounded-full">
-                                <Clock size={12} className="text-[#B02F5E]" /> Review Submitted
+                              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#871C45] bg-[#FFFFFF] border border-[#EDE7E8] px-2.5 py-1 rounded-full">
+                                <Clock size={12} className="text-[#871C45]" /> Review Submitted
                               </span>
                             )
                           ) : (
@@ -578,7 +578,7 @@ export default function OrdersPage() {
                                   existingReview: null,
                                 })
                               }
-                              className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-full bg-[#12233F] hover:bg-[#B02F5E] text-white transition-all shadow-xs hover:scale-105 active:scale-95 cursor-pointer"
+                              className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-full bg-[#871C45] hover:bg-[#871C45] text-white transition-all shadow-xs hover:scale-105 active:scale-95 cursor-pointer"
                             >
                               <PenSquare size={12} />
                               <span>Write a Review</span>
@@ -592,21 +592,21 @@ export default function OrdersPage() {
               </div>
 
               {/* Order Footer */}
-              <div className="pt-3.5 border-t border-[#F5D5DB] flex items-center justify-between text-xs sm:text-sm">
-                <span className="text-[#7B5D69]">
+              <div className="pt-3.5 border-t border-[#EDE7E8] flex items-center justify-between text-xs sm:text-sm">
+                <span className="text-[#777078]">
                   {o.items.length} {o.items.length === 1 ? 'item' : 'items'}
                 </span>
-                <span className="font-bold text-[#12233F] text-sm sm:text-base">
+                <span className="font-bold text-[#871C45] text-sm sm:text-base">
                   {formatINR(o.total)}
                 </span>
               </div>
 
               {/* Courier Tracking */}
               {o.courier?.trackingId && (
-                <div className="mt-3 p-2.5 rounded-lg bg-[#FFF4F3] border border-[#F5D5DB] flex items-center gap-2 text-xs text-[#7B5D69]">
-                  <Truck size={14} className="text-[#D9A441] shrink-0" />
+                <div className="mt-3 p-2.5 rounded-lg bg-[#FFFFFF] border border-[#EDE7E8] flex items-center gap-2 text-xs text-[#777078]">
+                  <Truck size={14} className="text-[#D5A64A] shrink-0" />
                   <span>
-                    Tracked via <strong className="text-[#12233F]">{o.courier.partner}</strong>: #{o.courier.trackingId}
+                    Tracked via <strong className="text-[#871C45]">{o.courier.partner}</strong>: #{o.courier.trackingId}
                   </span>
                 </div>
               )}

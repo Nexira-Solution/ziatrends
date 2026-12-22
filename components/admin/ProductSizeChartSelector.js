@@ -27,12 +27,12 @@ import {
 } from '@/lib/sizeChart';
 
 // Design tokens matching ProductForm.js
-const INK = '#172A29';
+const INK = '#262025';
 const INK_SOFT = '#6B7C7A';
-const TEAL = '#064E4A';
+const TEAL = '#871C45';
 const WASH = '#F5EFE0';
-const LINE = '#E7DCC5';
-const PAPER = '#FFFDF5';
+const LINE = '#EDE7E8';
+const PAPER = '#FFFFFF';
 
 const cardStyle = {
   background: PAPER,
@@ -48,7 +48,7 @@ const sectionHeadStyle = {
   color: TEAL,
   textTransform: 'uppercase',
   letterSpacing: '0.14em',
-  fontFamily: 'sans-serif',
+  fontFamily: 'var(--font-body), Outfit, sans-serif',
   marginBottom: '12px',
 };
 
@@ -56,7 +56,7 @@ const labelStyle = {
   fontSize: '12px',
   fontWeight: '500',
   color: INK_SOFT,
-  fontFamily: 'sans-serif',
+  fontFamily: 'var(--font-body), Outfit, sans-serif',
 };
 
 const inputStyle = {
@@ -64,7 +64,7 @@ const inputStyle = {
   borderRadius: '4px',
   padding: '8px 12px',
   fontSize: '14px',
-  fontFamily: 'sans-serif',
+  fontFamily: 'var(--font-body), Outfit, sans-serif',
   color: INK,
   background: PAPER,
   width: '100%',
@@ -566,7 +566,7 @@ export default function ProductSizeChartSelector({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <p style={{ ...sectionHeadStyle, marginBottom: '4px' }}>Size Chart</p>
-          <p style={{ fontSize: '12px', color: INK_SOFT, fontFamily: 'sans-serif' }}>
+          <p style={{ fontSize: '12px', color: INK_SOFT, fontFamily: 'var(--font-body), Outfit, sans-serif' }}>
             Enable to assign a category template or build a product-specific Size Chart.
           </p>
         </div>
@@ -577,7 +577,7 @@ export default function ProductSizeChartSelector({
             background: chart.enabled ? WASH : PAPER,
             border: `1px solid ${chart.enabled ? TEAL : LINE}`,
             color: chart.enabled ? TEAL : INK_SOFT,
-            fontFamily: 'sans-serif',
+            fontFamily: 'var(--font-body), Outfit, sans-serif',
           }}
         >
           <input
@@ -641,7 +641,7 @@ export default function ProductSizeChartSelector({
           </div>
 
           {loadingTemplates && (
-            <p className="text-xs" style={{ color: INK_SOFT, fontFamily: 'sans-serif' }}>
+            <p className="text-xs" style={{ color: INK_SOFT, fontFamily: 'var(--font-body), Outfit, sans-serif' }}>
               Checking saved templates for {selectedDressCategory}...
             </p>
           )}
@@ -662,7 +662,7 @@ export default function ProductSizeChartSelector({
                       style={{
                         fontSize: '11px',
                         color: INK_SOFT,
-                        fontFamily: 'sans-serif',
+                        fontFamily: 'var(--font-body), Outfit, sans-serif',
                         marginTop: '2px',
                         marginBottom: '8px',
                       }}
@@ -683,7 +683,7 @@ export default function ProductSizeChartSelector({
                               border: `1px solid ${checked ? TEAL : LINE}`,
                               background: checked ? TEAL : PAPER,
                               color: checked ? PAPER : INK_SOFT,
-                              fontFamily: 'sans-serif',
+                              fontFamily: 'var(--font-body), Outfit, sans-serif',
                               cursor: 'pointer',
                             }}
                           >
@@ -699,24 +699,24 @@ export default function ProductSizeChartSelector({
                 {/* Product-Specific Chart Preview + Edit This Table button */}
                 <div
                   className="p-3.5 sm:p-4 rounded-lg"
-                  style={{ background: '#FFF4F3', border: '1px solid #F5D5DB' }}
+                  style={{ background: '#FFFFFF', border: '1px solid #EDE7E8' }}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <div className="flex flex-wrap items-center gap-2">
-                      <Ruler size={15} style={{ color: '#B02F5E' }} />
-                      <span className="text-sm font-semibold" style={{ color: '#12233F' }}>
+                      <Ruler size={15} style={{ color: '#871C45' }} />
+                      <span className="text-sm font-semibold" style={{ color: '#871C45' }}>
                         {selectedDressCategory} Size Chart
                       </span>
                       <span
                         className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full"
-                        style={{ background: '#12233F', color: '#FFFFFF' }}
+                        style={{ background: '#871C45', color: '#FFFFFF' }}
                       >
                         Unit: {unitLabel}
                       </span>
                       {chart.isCustomized && (
                         <span
                           className="text-[10px] font-semibold px-2 py-0.5 rounded-full"
-                          style={{ background: '#FCE4E8', color: '#B02F5E' }}
+                          style={{ background: '#F9EFF3', color: '#871C45' }}
                         >
                           Product-Specific Customized
                         </span>
@@ -728,8 +728,8 @@ export default function ProductSizeChartSelector({
                         <button
                           type="button"
                           onClick={handleResetToMaster}
-                          className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1.5 rounded border border-[#E7DCC5] bg-white"
-                          style={{ color: INK_SOFT, cursor: 'pointer', fontFamily: 'sans-serif' }}
+                          className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1.5 rounded border border-[#EDE7E8] bg-white"
+                          style={{ color: INK_SOFT, cursor: 'pointer', fontFamily: 'var(--font-body), Outfit, sans-serif' }}
                         >
                           <RotateCcw size={12} /> Reset to Master
                         </button>
@@ -741,7 +741,7 @@ export default function ProductSizeChartSelector({
                         style={{
                           background: TEAL,
                           color: PAPER,
-                          fontFamily: 'sans-serif',
+                          fontFamily: 'var(--font-body), Outfit, sans-serif',
                           cursor: 'pointer',
                         }}
                       >
@@ -751,13 +751,13 @@ export default function ProductSizeChartSelector({
                   </div>
 
                   {previewRows.length === 0 ? (
-                    <p className="text-xs text-center py-4" style={{ color: '#7B5D69' }}>
+                    <p className="text-xs text-center py-4" style={{ color: '#777078' }}>
                       Select at least one size above or click &quot;Edit This Table&quot; to customize measurements.
                     </p>
                   ) : (
-                    <div className="overflow-x-auto rounded-lg border border-[#F5D5DB] bg-white">
+                    <div className="overflow-x-auto rounded-lg border border-[#EDE7E8] bg-white">
                       <table className="w-full text-left text-xs min-w-[420px]">
-                        <thead className="bg-[#FFF4F3] text-[#12233F] uppercase tracking-wider border-b border-[#F5D5DB]">
+                        <thead className="bg-[#FFFFFF] text-[#871C45] uppercase tracking-wider border-b border-[#EDE7E8]">
                           <tr>
                             {previewColumns.map((col) => (
                               <th key={col} className="py-2.5 px-3 font-semibold whitespace-nowrap">
@@ -766,10 +766,10 @@ export default function ProductSizeChartSelector({
                             ))}
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#F5D5DB]">
+                        <tbody className="divide-y divide-[#EDE7E8]">
                           {previewRows.map((row, idx) => (
                             <tr key={`${row.size}-${idx}`}>
-                              <td className="py-2 px-3 font-bold text-[#12233F] whitespace-nowrap">
+                              <td className="py-2 px-3 font-bold text-[#871C45] whitespace-nowrap">
                                 {row.size}
                               </td>
                               {previewMeasurementCols.map((col) => {
@@ -779,7 +779,7 @@ export default function ProductSizeChartSelector({
                                 return (
                                   <td
                                     key={col}
-                                    className="py-2 px-3 text-[#7B5D69] whitespace-nowrap"
+                                    className="py-2 px-3 text-[#777078] whitespace-nowrap"
                                   >
                                     {hasVal ? String(val) : '—'}
                                   </td>
@@ -806,10 +806,10 @@ export default function ProductSizeChartSelector({
                 style={{ background: WASH, border: `1px dashed ${LINE}` }}
               >
                 <div>
-                  <p className="text-sm font-medium" style={{ color: INK, fontFamily: 'sans-serif' }}>
+                  <p className="text-sm font-medium" style={{ color: INK, fontFamily: 'var(--font-body), Outfit, sans-serif' }}>
                     No master Size Chart template found for &ldquo;{selectedDressCategory}&rdquo;.
                   </p>
-                  <p className="text-xs mt-0.5" style={{ color: INK_SOFT, fontFamily: 'sans-serif' }}>
+                  <p className="text-xs mt-0.5" style={{ color: INK_SOFT, fontFamily: 'var(--font-body), Outfit, sans-serif' }}>
                     Create a custom chart specifically for this product, or{' '}
                     <Link href="/admin/size-charts" className="underline" style={{ color: TEAL }}>
                       create a master template
@@ -824,7 +824,7 @@ export default function ProductSizeChartSelector({
                   style={{
                     background: TEAL,
                     color: PAPER,
-                    fontFamily: 'sans-serif',
+                    fontFamily: 'var(--font-body), Outfit, sans-serif',
                     cursor: 'pointer',
                   }}
                 >
@@ -841,12 +841,12 @@ export default function ProductSizeChartSelector({
             >
               <div className="flex flex-wrap items-center justify-between gap-2 pb-2" style={{ borderBottom: `1px solid ${LINE}` }}>
                 <div>
-                  <h3 className="text-sm font-semibold" style={{ color: TEAL, fontFamily: 'sans-serif' }}>
+                  <h3 className="text-sm font-semibold" style={{ color: TEAL, fontFamily: 'var(--font-body), Outfit, sans-serif' }}>
                     {editorMode === 'create-custom'
                       ? `Customize Your Chart (${selectedDressCategory} — Product Only)`
                       : `Edit This Table (${selectedDressCategory} — Product Snapshot)`}
                   </h3>
-                  <p className="text-[11px]" style={{ color: INK_SOFT, fontFamily: 'sans-serif' }}>
+                  <p className="text-[11px]" style={{ color: INK_SOFT, fontFamily: 'var(--font-body), Outfit, sans-serif' }}>
                     Changes here apply ONLY to this product. Master templates and other products remain unchanged.
                   </p>
                 </div>
@@ -854,7 +854,7 @@ export default function ProductSizeChartSelector({
                   type="button"
                   onClick={cancelDraft}
                   className="text-xs flex items-center gap-1"
-                  style={{ color: INK_SOFT, cursor: 'pointer', fontFamily: 'sans-serif' }}
+                  style={{ color: INK_SOFT, cursor: 'pointer', fontFamily: 'var(--font-body), Outfit, sans-serif' }}
                 >
                   <X size={14} /> Cancel
                 </button>
@@ -881,7 +881,7 @@ export default function ProductSizeChartSelector({
                           background: active ? TEAL : PAPER,
                           color: active ? PAPER : INK_SOFT,
                           border: `1px solid ${active ? TEAL : LINE}`,
-                          fontFamily: 'sans-serif',
+                          fontFamily: 'var(--font-body), Outfit, sans-serif',
                           cursor: 'pointer',
                         }}
                       >
@@ -893,14 +893,14 @@ export default function ProductSizeChartSelector({
               </div>
 
               {/* Product-Specific Measurement Columns */}
-              <div className="p-3 rounded bg-white border border-[#E7DCC5] space-y-2.5">
+              <div className="p-3 rounded bg-white border border-[#EDE7E8] space-y-2.5">
                 <span style={{ ...labelStyle, color: INK, fontWeight: 600 }}>
                   Measurement Columns
                 </span>
                 <div className="flex flex-wrap gap-2">
                   <span
                     className="inline-flex items-center px-2.5 py-1 text-xs font-semibold rounded"
-                    style={{ background: TEAL, color: PAPER, fontFamily: 'sans-serif' }}
+                    style={{ background: TEAL, color: PAPER, fontFamily: 'var(--font-body), Outfit, sans-serif' }}
                   >
                     Size (Fixed)
                   </span>
@@ -912,7 +912,7 @@ export default function ProductSizeChartSelector({
                         background: PAPER,
                         color: INK,
                         border: `1px solid ${LINE}`,
-                        fontFamily: 'sans-serif',
+                        fontFamily: 'var(--font-body), Outfit, sans-serif',
                       }}
                     >
                       <span>{col}</span>
@@ -958,7 +958,7 @@ export default function ProductSizeChartSelector({
                       background: PAPER,
                       color: TEAL,
                       border: `1px solid ${TEAL}`,
-                      fontFamily: 'sans-serif',
+                      fontFamily: 'var(--font-body), Outfit, sans-serif',
                       cursor: newColName.trim() ? 'pointer' : 'not-allowed',
                     }}
                   >
@@ -968,13 +968,13 @@ export default function ProductSizeChartSelector({
               </div>
 
               {/* Editable Product-Specific Measurement Table */}
-              <div className="overflow-x-auto rounded border border-[#E7DCC5] bg-white">
+              <div className="overflow-x-auto rounded border border-[#EDE7E8] bg-white">
                 <table className="w-full text-left border-collapse min-w-[520px]">
                   <thead>
                     <tr style={{ background: WASH, borderBottom: `1px solid ${LINE}` }}>
                       <th
                         className="py-2 px-2.5 text-xs font-semibold uppercase tracking-wider whitespace-nowrap"
-                        style={{ color: TEAL, fontFamily: 'sans-serif', minWidth: '90px' }}
+                        style={{ color: TEAL, fontFamily: 'var(--font-body), Outfit, sans-serif', minWidth: '90px' }}
                       >
                         Size
                       </th>
@@ -982,7 +982,7 @@ export default function ProductSizeChartSelector({
                         <th
                           key={col}
                           className="py-2 px-2 text-xs font-semibold uppercase tracking-wider whitespace-nowrap"
-                          style={{ color: TEAL, fontFamily: 'sans-serif', minWidth: '100px' }}
+                          style={{ color: TEAL, fontFamily: 'var(--font-body), Outfit, sans-serif', minWidth: '100px' }}
                         >
                           {col} ({draft.unit === 'cm' ? 'cm' : 'in'})
                         </th>
@@ -1062,7 +1062,7 @@ export default function ProductSizeChartSelector({
                       background: PAPER,
                       color: TEAL,
                       border: `1px solid ${LINE}`,
-                      fontFamily: 'sans-serif',
+                      fontFamily: 'var(--font-body), Outfit, sans-serif',
                       cursor: 'pointer',
                     }}
                   >
@@ -1077,7 +1077,7 @@ export default function ProductSizeChartSelector({
                     background: PAPER,
                     color: TEAL,
                     border: `1px solid ${TEAL}`,
-                    fontFamily: 'sans-serif',
+                    fontFamily: 'var(--font-body), Outfit, sans-serif',
                     cursor: 'pointer',
                   }}
                 >
@@ -1087,23 +1087,23 @@ export default function ProductSizeChartSelector({
 
               {/* Live Preview inside Custom Chart Creation */}
               {editorMode === 'create-custom' && (
-                <div className="p-3 rounded-lg bg-[#FFF4F3] border border-[#F5D5DB] space-y-2">
+                <div className="p-3 rounded-lg bg-[#FFFFFF] border border-[#EDE7E8] space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#12233F]">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#871C45]">
                       <Eye size={14} /> Live Preview ({selectedDressCategory})
                     </span>
-                    <span className="text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full bg-[#12233F] text-white">
+                    <span className="text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full bg-[#871C45] text-white">
                       Unit: {draft.unit === 'cm' ? 'CM' : 'Inches'}
                     </span>
                   </div>
                   {draftPreviewRows.length === 0 ? (
-                    <p className="text-xs text-[#7B5D69] text-center py-2">
+                    <p className="text-xs text-[#777078] text-center py-2">
                       Enter numeric measurements above to preview.
                     </p>
                   ) : (
-                    <div className="overflow-x-auto rounded border border-[#F5D5DB] bg-white">
+                    <div className="overflow-x-auto rounded border border-[#EDE7E8] bg-white">
                       <table className="w-full text-left text-xs min-w-[400px]">
-                        <thead className="bg-[#FFF4F3] text-[#12233F] uppercase border-b border-[#F5D5DB]">
+                        <thead className="bg-[#FFFFFF] text-[#871C45] uppercase border-b border-[#EDE7E8]">
                           <tr>
                             {draft.columns.map((c) => (
                               <th key={c} className="py-2 px-3 font-semibold whitespace-nowrap">
@@ -1112,14 +1112,14 @@ export default function ProductSizeChartSelector({
                             ))}
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#F5D5DB]">
+                        <tbody className="divide-y divide-[#EDE7E8]">
                           {draftPreviewRows.map((row, idx) => (
                             <tr key={idx}>
-                              <td className="py-2 px-3 font-bold text-[#12233F] whitespace-nowrap">
+                              <td className="py-2 px-3 font-bold text-[#871C45] whitespace-nowrap">
                                 {row.size}
                               </td>
                               {draftMeasurementCols.map((c) => (
-                                <td key={c} className="py-2 px-3 text-[#7B5D69] whitespace-nowrap">
+                                <td key={c} className="py-2 px-3 text-[#777078] whitespace-nowrap">
                                   {row.measurements?.[c] ?? '—'}
                                 </td>
                               ))}
@@ -1142,7 +1142,7 @@ export default function ProductSizeChartSelector({
                   style={{
                     background: TEAL,
                     color: PAPER,
-                    fontFamily: 'sans-serif',
+                    fontFamily: 'var(--font-body), Outfit, sans-serif',
                     cursor: savingProductChart ? 'not-allowed' : 'pointer',
                   }}
                 >
@@ -1162,7 +1162,7 @@ export default function ProductSizeChartSelector({
                     background: PAPER,
                     color: INK_SOFT,
                     borderColor: LINE,
-                    fontFamily: 'sans-serif',
+                    fontFamily: 'var(--font-body), Outfit, sans-serif',
                     cursor: 'pointer',
                   }}
                 >

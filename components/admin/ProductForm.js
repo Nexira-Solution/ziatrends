@@ -13,13 +13,13 @@ import {
 } from '@/lib/sizeChart';
 
 // Design tokens — same teal / gold / cream system as the rest of the site.
-// Palette: #064E4A #C49A45 #FFFDF5 #172A29 #E7DCC5
-const INK = '#172A29';
+// Palette: #871C45 #D5A64A #FFFFFF #262025 #EDE7E8
+const INK = '#262025';
 const INK_SOFT = '#6B7C7A';
-const TEAL = '#064E4A';
+const TEAL = '#871C45';
 const WASH = '#F5EFE0';
-const LINE = '#E7DCC5';
-const PAPER = '#FFFDF5';
+const LINE = '#EDE7E8';
+const PAPER = '#FFFFFF';
 const DISABLED_BG = '#F1EBDC';
 
 function emptySize() {
@@ -30,7 +30,7 @@ function emptySize() {
 function emptyVariant() {
   return {
     color: '',
-    colorHex: '#064E4A',
+    colorHex: '#871C45',
     images: [''],
     price: '',
     compareAtPrice: '',
@@ -56,7 +56,7 @@ const inputStyle = {
   borderRadius: '4px',
   padding: '8px 12px',
   fontSize: '14px',
-  fontFamily: 'sans-serif',
+  fontFamily: 'var(--font-body), Outfit, sans-serif',
   color: INK,
   background: PAPER,
   width: '100%',
@@ -68,7 +68,7 @@ const labelStyle = {
   fontSize: '12px',
   fontWeight: '500',
   color: INK_SOFT,
-  fontFamily: 'sans-serif',
+  fontFamily: 'var(--font-body), Outfit, sans-serif',
 };
 
 const cardStyle = {
@@ -85,7 +85,7 @@ const sectionHeadStyle = {
   color: TEAL,
   textTransform: 'uppercase',
   letterSpacing: '0.14em',
-  fontFamily: 'sans-serif',
+  fontFamily: 'var(--font-body), Outfit, sans-serif',
   marginBottom: '12px',
 };
 
@@ -198,13 +198,13 @@ function ProductVideoUploader({ value, onChange }) {
   return (
     <div style={cardStyle}>
       <p style={sectionHeadStyle}>Product Video (Optional · Maximum 1 Video)</p>
-      <p style={{ fontSize: '12px', color: INK_SOFT, fontFamily: 'sans-serif', marginBottom: '12px' }}>
+      <p style={{ fontSize: '12px', color: INK_SOFT, fontFamily: 'var(--font-body), Outfit, sans-serif', marginBottom: '12px' }}>
         Add an optional showcase video. Customers can play and pause it directly in the product details gallery.
       </p>
 
       {value ? (
         <div className="space-y-3">
-          <div className="relative rounded overflow-hidden border border-[#E7DCC5] bg-black max-w-sm">
+          <div className="relative rounded overflow-hidden border border-[#EDE7E8] bg-black max-w-sm">
             <video src={value} controls playsInline className="w-full max-h-56 object-contain" />
           </div>
           <div className="flex items-center gap-2">
@@ -212,7 +212,7 @@ function ProductVideoUploader({ value, onChange }) {
               type="button"
               onClick={() => fileRef.current?.click()}
               disabled={uploading}
-              className="text-xs font-medium px-3 py-1.5 rounded border border-[#064E4A] text-[#064E4A] hover:bg-[#F5EFE0] transition-colors"
+              className="text-xs font-medium px-3 py-1.5 rounded border border-[#871C45] text-[#871C45] hover:bg-[#F5EFE0] transition-colors"
             >
               {uploading ? 'Uploading...' : 'Replace Video'}
             </button>
@@ -232,7 +232,7 @@ function ProductVideoUploader({ value, onChange }) {
               type="button"
               onClick={() => fileRef.current?.click()}
               disabled={uploading}
-              className="flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded bg-[#064E4A] text-white hover:bg-[#064E4A]/90 transition-colors disabled:opacity-50"
+              className="flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded bg-[#871C45] text-white hover:bg-[#871C45]/90 transition-colors disabled:opacity-50"
             >
               {uploading ? (
                 <>
@@ -246,7 +246,7 @@ function ProductVideoUploader({ value, onChange }) {
                 </>
               )}
             </button>
-            <span style={{ fontSize: '12px', color: INK_SOFT, fontFamily: 'sans-serif' }}>or enter video URL:</span>
+            <span style={{ fontSize: '12px', color: INK_SOFT, fontFamily: 'var(--font-body), Outfit, sans-serif' }}>or enter video URL:</span>
           </div>
           <input
             placeholder="https://... (direct video URL)"
@@ -278,14 +278,14 @@ function AddonOptionsEditor({ title, options, onAdd, onUpdate, onRemove }) {
             color: TEAL,
             border: `1px solid ${TEAL}`,
             borderRadius: '4px',
-            fontFamily: 'sans-serif',
+            fontFamily: 'var(--font-body), Outfit, sans-serif',
             cursor: 'pointer',
           }}
         >
           <Plus size={14} /> Add {title.replace(/s$/, '')}
         </button>
       </div>
-      <p style={{ fontSize: '12px', color: INK_SOFT, fontFamily: 'sans-serif', marginBottom: options.length ? '12px' : 0 }}>
+      <p style={{ fontSize: '12px', color: INK_SOFT, fontFamily: 'var(--font-body), Outfit, sans-serif', marginBottom: options.length ? '12px' : 0 }}>
         Leave empty if {title.toLowerCase()} don't apply to this product. The price entered is ADDED
         on top of the variant/size price when a customer selects it. Customers can also choose "None".
       </p>
@@ -667,7 +667,7 @@ export default function ProductForm({ initial, productId }) {
               </label>
               <div className="flex flex-wrap gap-3 mt-2">
                 {['Full Sleeve', 'Half Sleeve', 'Elbow Sleeve', 'Sleeveless'].map((opt) => (
-                  <label key={opt} className="flex items-center gap-1.5 text-sm cursor-pointer" style={{ color: INK, fontFamily: 'sans-serif' }}>
+                  <label key={opt} className="flex items-center gap-1.5 text-sm cursor-pointer" style={{ color: INK, fontFamily: 'var(--font-body), Outfit, sans-serif' }}>
                     <input
                       type="checkbox"
                       checked={(form.sleeveOptions || []).includes(opt)}
@@ -685,7 +685,7 @@ export default function ProductForm({ initial, productId }) {
               </label>
               <div className="flex flex-wrap gap-3 mt-2">
                 {['With Zip', 'Without Zip'].map((opt) => (
-                  <label key={opt} className="flex items-center gap-1.5 text-sm cursor-pointer" style={{ color: INK, fontFamily: 'sans-serif' }}>
+                  <label key={opt} className="flex items-center gap-1.5 text-sm cursor-pointer" style={{ color: INK, fontFamily: 'var(--font-body), Outfit, sans-serif' }}>
                     <input
                       type="checkbox"
                       checked={(form.zipOptions || []).includes(opt)}
@@ -708,7 +708,7 @@ export default function ProductForm({ initial, productId }) {
                 ['all', 'Free in all states'],
                 ['states', 'Free only in selected states'],
               ].map(([val, text]) => (
-                <label key={val} className="flex items-center gap-1.5 text-sm cursor-pointer" style={{ color: INK, fontFamily: 'sans-serif' }}>
+                <label key={val} className="flex items-center gap-1.5 text-sm cursor-pointer" style={{ color: INK, fontFamily: 'var(--font-body), Outfit, sans-serif' }}>
                   <input
                     type="radio"
                     name="freeShippingMode"
@@ -723,7 +723,7 @@ export default function ProductForm({ initial, productId }) {
 
             {shipMode === 'states' && (
               <div className="mt-3">
-                <div className="flex gap-4 mb-2" style={{ fontSize: '12px', fontFamily: 'sans-serif' }}>
+                <div className="flex gap-4 mb-2" style={{ fontSize: '12px', fontFamily: 'var(--font-body), Outfit, sans-serif' }}>
                   <button type="button" style={{ color: TEAL, fontWeight: 500 }} onClick={() => update('freeShippingStates', [...INDIAN_STATES])}>
                     Select all
                   </button>
@@ -737,7 +737,7 @@ export default function ProductForm({ initial, productId }) {
                   style={{ border: `1px solid ${LINE}`, borderRadius: '4px', maxHeight: '180px' }}
                 >
                   {INDIAN_STATES.map((st) => (
-                    <label key={st} className="flex items-center gap-1.5 text-sm cursor-pointer" style={{ color: INK, fontFamily: 'sans-serif' }}>
+                    <label key={st} className="flex items-center gap-1.5 text-sm cursor-pointer" style={{ color: INK, fontFamily: 'var(--font-body), Outfit, sans-serif' }}>
                       <input
                         type="checkbox"
                         checked={(form.freeShippingStates || []).includes(st)}
@@ -751,7 +751,7 @@ export default function ProductForm({ initial, productId }) {
               </div>
             )}
 
-            <p style={{ fontSize: '11px', color: INK_SOFT, fontFamily: 'sans-serif', marginTop: '6px' }}>
+            <p style={{ fontSize: '11px', color: INK_SOFT, fontFamily: 'var(--font-body), Outfit, sans-serif', marginTop: '6px' }}>
               A free-shipping product adds no weight to the shipping charge. If every item in the cart ships free, shipping is ₹0.
             </p>
           </div>
@@ -769,7 +769,7 @@ export default function ProductForm({ initial, productId }) {
               <label
                 key={key}
                 className="flex items-center gap-2 text-sm cursor-pointer"
-                style={{ color: INK_SOFT, fontFamily: 'sans-serif' }}
+                style={{ color: INK_SOFT, fontFamily: 'var(--font-body), Outfit, sans-serif' }}
               >
                 <input
                   type="checkbox"
@@ -815,7 +815,7 @@ export default function ProductForm({ initial, productId }) {
               color: TEAL,
               border: `1px solid ${TEAL}`,
               borderRadius: '4px',
-              fontFamily: 'sans-serif',
+              fontFamily: 'var(--font-body), Outfit, sans-serif',
               cursor: 'pointer',
             }}
             onMouseEnter={(e) => {
@@ -838,7 +838,7 @@ export default function ProductForm({ initial, productId }) {
               className="flex justify-between items-center mb-3 pb-2"
               style={{ borderBottom: `1px solid ${LINE}` }}
             >
-              <span style={{ fontWeight: '500', fontSize: '13px', color: INK, fontFamily: 'sans-serif' }}>
+              <span style={{ fontWeight: '500', fontSize: '13px', color: INK, fontFamily: 'var(--font-body), Outfit, sans-serif' }}>
                 Variant {vIdx + 1}
               </span>
               {form.variants.length > 1 && (
@@ -888,7 +888,7 @@ export default function ProductForm({ initial, productId }) {
               />
             </div>
 
-            <p style={{ fontSize: '12px', color: INK_SOFT, fontFamily: 'sans-serif', marginBottom: '8px', fontWeight: '500' }}>
+            <p style={{ fontSize: '12px', color: INK_SOFT, fontFamily: 'var(--font-body), Outfit, sans-serif', marginBottom: '8px', fontWeight: '500' }}>
               Images for this colour — click thumbnail to upload
             </p>
             {v.images.map((img, imgIdx) => (
@@ -904,16 +904,16 @@ export default function ProductForm({ initial, productId }) {
               <button
                 type="button"
                 onClick={() => addVariantImage(vIdx)}
-                style={{ fontSize: '12px', color: TEAL, fontFamily: 'sans-serif', fontWeight: '500', marginBottom: '12px', cursor: 'pointer' }}
+                style={{ fontSize: '12px', color: TEAL, fontFamily: 'var(--font-body), Outfit, sans-serif', fontWeight: '500', marginBottom: '12px', cursor: 'pointer' }}
               >
                 + Add another image ({v.images.length}/3)
               </button>
             )}
 
-            <p style={{ fontSize: '12px', color: INK_SOFT, fontFamily: 'sans-serif', fontWeight: '500', marginBottom: '2px' }}>
+            <p style={{ fontSize: '12px', color: INK_SOFT, fontFamily: 'var(--font-body), Outfit, sans-serif', fontWeight: '500', marginBottom: '2px' }}>
               Sizes, Stock &amp; Price
             </p>
-            <p style={{ fontSize: '11px', color: INK_SOFT, fontFamily: 'sans-serif', marginBottom: '8px' }}>
+            <p style={{ fontSize: '11px', color: INK_SOFT, fontFamily: 'var(--font-body), Outfit, sans-serif', marginBottom: '8px' }}>
               Leave a size's price blank to use the default price above. Customers see each size's price on the product page.
             </p>
             {v.sizes.map((s, sIdx) => (
@@ -966,7 +966,7 @@ export default function ProductForm({ initial, productId }) {
             <button
               type="button"
               onClick={() => addSize(vIdx)}
-              style={{ fontSize: '12px', color: TEAL, fontFamily: 'sans-serif', fontWeight: '500', cursor: 'pointer' }}
+              style={{ fontSize: '12px', color: TEAL, fontFamily: 'var(--font-body), Outfit, sans-serif', fontWeight: '500', cursor: 'pointer' }}
             >
               + Add size
             </button>
@@ -1001,7 +1001,7 @@ export default function ProductForm({ initial, productId }) {
           color: PAPER,
           border: 'none',
           borderRadius: '4px',
-          fontFamily: 'sans-serif',
+          fontFamily: 'var(--font-body), Outfit, sans-serif',
           fontSize: '14px',
           letterSpacing: '0.02em',
           cursor: saving ? 'not-allowed' : 'pointer',

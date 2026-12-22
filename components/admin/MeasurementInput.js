@@ -59,7 +59,7 @@ export default function MeasurementInput({
         className={`w-full min-w-[75px] border rounded px-2 py-1 text-xs bg-white outline-none transition-colors ${
           warning
             ? 'border-red-600 focus:border-red-700 bg-red-50/40'
-            : 'border-[#E7DCC5] focus:border-[#064E4A]'
+            : 'border-[#EDE7E8] focus:border-[#871C45]'
         } ${className}`}
         style={style}
       />

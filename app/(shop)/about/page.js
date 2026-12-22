@@ -3,19 +3,27 @@ import Image from 'next/image';
 import { MessageCircle, MapPin, Phone, Mail, Sparkles, ShieldCheck, HeartHandshake, Truck } from 'lucide-react';
 import { dbConnect } from '@/lib/mongodb';
 import Category from '@/models/Category';
+import Settings from '@/models/Settings';
+import { LotusDivider } from '@/components/Decor';
 
 export const revalidate = 3600;
 
-async function getShopHref() {
+async function getAboutData() {
   try {
     await dbConnect();
-    const first = await Category.findOne({ isActive: true, parent: null })
-      .sort({ sortOrder: 1, name: 1 })
-      .select('slug')
-      .lean();
-    return first?.slug ? `/category/${first.slug}` : '/products';
+    const [first, settings] = await Promise.all([
+      Category.findOne({ isActive: true, parent: null })
+        .sort({ sortOrder: 1, name: 1 })
+        .select('slug')
+        .lean(),
+      Settings.findOne({ key: 'global' }).lean(),
+    ]);
+    return {
+      shopHref: first?.slug ? `/products?category=${first.slug}` : '/products',
+      settings: JSON.parse(JSON.stringify(settings || {})),
+    };
   } catch {
-    return '/products';
+    return { shopHref: '/products', settings: {} };
   }
 }
 
@@ -24,21 +32,21 @@ const PHONE_DISPLAY = '+91 9500381414';
 const EMAIL = 'jaiwomensworld@gmail.com';
 
 export const metadata = {
-  title: 'About Us | Jai Womens World',
+  title: 'About Us | ZIA TRENDS',
   description:
-    "Discover the story of Jai Womens World, a premier women's fashion boutique in Tiruvannamalai, Tamil Nadu. Explore our curated kurtis, salwar sets, and dedication to timeless style.",
+    "Discover the story of ZIA TRENDS — Let's Set the Trend! Explore our curated sarees, kurtis, salwar sets, and dedication to timeless Indian ethnic fashion.",
 };
 
 const VALUES = [
   {
     icon: Sparkles,
     title: 'Curated Boutique Designs',
-    text: 'Every kurti, salwar set, and nighty is handpicked for impeccable fit, timeless silhouette, and everyday elegance.',
+    text: 'Every saree, kurti, salwar set, and nighty is handpicked for impeccable fit, timeless silhouette, and everyday elegance.',
   },
   {
     icon: ShieldCheck,
     title: 'Fabric Quality First',
-    text: 'We prioritize breathable pure cottons, fluid rayous, and skin-friendly textiles that look rich and feel effortless all day.',
+    text: 'We prioritize breathable pure cottons, fluid rayons, and skin-friendly textiles that look rich and feel effortless all day.',
   },
   {
     icon: HeartHandshake,
@@ -48,79 +56,103 @@ const VALUES = [
   {
     icon: Truck,
     title: 'Pan-India Delivery',
-    text: 'Swift and reliable packaging with door-step delivery across India and prompt tracking updates.',
+    text: 'Swift and reliable packaging with doorstep delivery across India and prompt tracking updates.',
   },
 ];
 
 export default async function AboutPage() {
-  const shopHref = await getShopHref();
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    'Hi Jai Womens World, I would like to enquire about your boutique collection.'
+  const { shopHref, settings } = await getAboutData();
+  const storeName = settings?.storeName || 'ZIA TRENDS';
+  const tagline = settings?.tagline || "Let's Set the Trend!";
+  const rawWhatsapp = settings?.whatsapp || WHATSAPP_NUMBER;
+  const waDigits = String(rawWhatsapp).replace(/\D/g, '') || WHATSAPP_NUMBER;
+  const phoneDisplay = settings?.phone || PHONE_DISPLAY;
+  const emailDisplay = settings?.email || EMAIL;
+  const addressDisplay =
+    settings?.address || '24, Chengam Road, 2nd Street, Tiruvannamalai, Tamil Nadu – 606601, India.';
+  const ap = {
+    eyebrow: settings?.aboutPage?.eyebrow || 'Our Story & Philosophy',
+    heading: settings?.aboutPage?.heading || 'The Story Behind',
+    highlight: settings?.aboutPage?.highlight || storeName,
+    intro:
+      settings?.aboutPage?.intro ||
+      'Born from a passion for timeless Indian ethnic wear, ZIA TRENDS brings together refined craftsmanship, effortless comfort, and modern boutique styling — so you can always set the trend.',
+    storyHeading: settings?.aboutPage?.storyHeading || 'Every Stitch Tells a Tale of',
+    storyHighlight: settings?.aboutPage?.storyHighlight || 'Grace',
+    storyParagraph1:
+      settings?.aboutPage?.storyParagraph1 ||
+      'We understand that modern Indian women balance tradition and individuality with effortless poise. Our collections celebrate this duality — from classic straight-cut cotton kurtis to trending rayon umbrella silhouettes, festive salwar suit sets, graceful sarees, and nighties designed for comfort.',
+    storyParagraph2:
+      settings?.aboutPage?.storyParagraph2 ||
+      'Every design is curated for rich textiles, lasting colors, and genuine value. We take pride in serving thousands of satisfied patrons across Tamil Nadu and throughout India with warmth and honesty.',
+  };
+
+  const whatsappUrl = `https://wa.me/${waDigits}?text=${encodeURIComponent(
+    `Hi ${storeName}, I would like to enquire about your boutique collection.`
   )}`;
 
   return (
-    <div className="bg-[#FFF4F3] min-h-screen">
+    <div className="bg-white min-h-screen">
       
       {/* Editorial Hero Banner */}
-      <section className="relative py-20 sm:py-28 bg-gradient-to-b from-[#FFFFFF] to-[#FFF4F3] border-b border-[#F5D5DB]">
+      <section className="relative py-16 sm:py-24 bg-white border-b border-[#EDE7E8]">
         <div className="max-w-4xl mx-auto px-5 sm:px-8 text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B02F5E]/10 text-[#B02F5E] text-[10.5px] uppercase tracking-[0.25em] font-semibold">
-            Our Story &amp; Philosophy
-          </div>
+          <span className="section-eyebrow block">{ap.eyebrow}</span>
 
-          <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-semibold text-[#12233F] leading-tight">
-            Welcome to <br />
-            <span className="italic font-normal text-[#B02F5E]">Jai Womens World</span>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#262025] leading-tight">
+            {ap.heading} <br />
+            <span className="text-[#871C45]">{ap.highlight}</span>
           </h1>
 
-          <div className="w-12 h-0.5 bg-[#D9A441] mx-auto my-4" />
+          <LotusDivider className="my-5" />
 
-          <p className="text-sm sm:text-base text-[#7B5D69] max-w-2xl mx-auto leading-relaxed font-light">
-            Founded in Tiruvannamalai, Tamil Nadu, Jai Womens World was born from a simple passion: to make sophisticated, comfortable, and celebratory women&rsquo;s fashion accessible to every home.
+          <p className="text-sm sm:text-base text-[#777078] max-w-2xl mx-auto leading-relaxed">
+            {ap.intro}
           </p>
         </div>
       </section>
 
       {/* Brand Identity / Story Section */}
-      <section className="py-20 max-w-7xl mx-auto px-5 sm:px-8">
+      <section className="py-16 sm:py-24 max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
-          <div className="lg:col-span-6 relative">
-            <div className="relative aspect-[4/5] rounded-xl overflow-hidden border border-[#F5D5DB] shadow-boutique bg-white flex items-center justify-center">
-              <Image
-                src="/Jai-logo.jpeg"
-                alt="Jai Womens World Logo"
-                fill
-                className="object-cover"
-              />
-              <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-[#12233F]/90 to-transparent text-white text-center">
-                <span className="font-display text-xl font-semibold block">JAI WOMENS WORLD</span>
-                <span className="text-xs uppercase tracking-widest text-[#F4A7BA]">Tiruvannamalai, Tamil Nadu</span>
+          <div className="lg:col-span-6 flex justify-center">
+            <div className="relative w-full max-w-md aspect-square rounded-[20px] border border-[#EDE7E8] bg-white p-8 sm:p-12 shadow-[0_12px_40px_-16px_rgba(40,20,30,0.08)] flex flex-col items-center justify-center">
+              <div className="relative w-full h-full">
+                <Image
+                  src="/logo.png"
+                  alt={`${storeName} Official Logo`}
+                  fill
+                  sizes="(max-width:1024px) 90vw, 420px"
+                  className="object-contain"
+                />
               </div>
+              <div className="mt-4 h-px w-20 bg-[#D5A64A]" />
+              <span className="mt-3 text-[11px] uppercase tracking-[0.26em] text-[#AE7C28] font-semibold">
+                {tagline}
+              </span>
             </div>
           </div>
 
           <div className="lg:col-span-6 space-y-6">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#B02F5E] block">
-              Crafted With Purpose
-            </span>
+            <span className="section-eyebrow block">Crafted With Purpose</span>
 
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#12233F] leading-snug">
-              Every Stitch Tells a Tale of Grace
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#262025] leading-snug">
+              {ap.storyHeading} <span className="text-[#871C45]">{ap.storyHighlight}</span>
             </h2>
 
-            <p className="text-sm sm:text-base text-[#7B5D69] font-light leading-relaxed">
-              We understand that Indian women balance tradition and modernity with poise. Our collections reflect this duality — from classic straight-cut cotton kurtis to trending rayon umbrella silhouettes, salwar suit sets, and nighties designed for rest and relaxation.
+            <p className="text-sm sm:text-base text-[#777078] leading-relaxed">
+              {ap.storyParagraph1}
             </p>
 
-            <p className="text-sm sm:text-base text-[#7B5D69] font-light leading-relaxed">
-              Every design is vetted for quality textiles, color fastness, and genuine value. We take pride in serving thousands of satisfied patrons across Tamil Nadu and throughout India with uncompromising honesty and warmth.
+            <p className="text-sm sm:text-base text-[#777078] leading-relaxed">
+              {ap.storyParagraph2}
             </p>
 
             <div className="pt-4 flex flex-col sm:flex-row gap-4">
               <Link
                 href={shopHref}
-                className="px-8 py-3.5 rounded bg-[#12233F] hover:bg-[#B02F5E] text-white text-xs uppercase tracking-[0.16em] font-semibold transition-all text-center shadow-boutique"
+                className="btn-primary text-xs uppercase tracking-[0.16em]"
               >
                 Explore The Collection
               </Link>
@@ -128,7 +160,7 @@ export default async function AboutPage() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-8 py-3.5 rounded bg-white hover:bg-[#FCE4E8] text-[#12233F] border border-[#F5D5DB] text-xs uppercase tracking-[0.16em] font-semibold transition-all flex items-center justify-center gap-2"
+                className="btn-secondary text-xs uppercase tracking-[0.16em]"
               >
                 <MessageCircle size={15} />
                 <span>Chat On WhatsApp</span>
@@ -140,15 +172,14 @@ export default async function AboutPage() {
       </section>
 
       {/* Values Grid */}
-      <section className="py-20 bg-white border-y border-[#F5D5DB]">
+      <section className="py-16 sm:py-24 bg-white border-y border-[#EDE7E8]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="text-center mb-14">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#B02F5E] block mb-2">
-              Why Choose Us
-            </span>
-            <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#12233F]">
-              The Jai Boutique Commitment
+            <span className="section-eyebrow block mb-2">Our Promise</span>
+            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#262025]">
+              The ZIA TRENDS <span className="text-[#871C45]">Commitment</span>
             </h2>
+            <LotusDivider className="mt-4" />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -157,15 +188,15 @@ export default async function AboutPage() {
               return (
                 <div
                   key={i}
-                  className="p-6 rounded-lg border border-[#F5D5DB] bg-[#FFF4F3]/30 hover:bg-[#FFF4F3]/70 hover:border-[#F4A7BA] transition-all"
+                  className="p-6 rounded-[16px] border border-[#EDE7E8] bg-white hover:border-[#D5A64A] shadow-[0_6px_24px_rgba(40,20,30,0.04)] transition-all"
                 >
-                  <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center border border-[#F5D5DB] mb-4 text-[#B02F5E] shadow-xs">
-                    <Icon size={18} />
+                  <div className="w-11 h-11 rounded-full bg-[#FBF6EA] flex items-center justify-center border border-[#F1D79B] mb-4 text-[#AE7C28]">
+                    <Icon size={18} strokeWidth={1.6} />
                   </div>
-                  <h3 className="font-display text-base font-semibold text-[#12233F] mb-2">
+                  <h3 className="font-heading text-base font-semibold text-[#262025] mb-2">
                     {v.title}
                   </h3>
-                  <p className="text-xs text-[#7B5D69] font-light leading-relaxed">
+                  <p className="text-xs sm:text-[13px] text-[#777078] leading-relaxed">
                     {v.text}
                   </p>
                 </div>
@@ -175,47 +206,44 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Boutique Visit & Contact Information */}
-      <section className="py-20 max-w-4xl mx-auto px-5 sm:px-8 text-center">
-        <div className="bg-white rounded-xl border border-[#F5D5DB] p-8 sm:p-12 shadow-card space-y-6">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#B02F5E] block">
-            Visit &amp; Connect
-          </span>
+      {/* Store Location & Contact */}
+      <section className="py-16 sm:py-24 max-w-4xl mx-auto px-5 sm:px-8 text-center">
+        <div className="bg-white rounded-[20px] border border-[#EDE7E8] p-8 sm:p-12 shadow-[0_6px_24px_rgba(40,20,30,0.04)] space-y-6">
+          <span className="section-eyebrow block">Visit &amp; Connect</span>
 
-          <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#12233F]">
-            Our Store Location
+          <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#262025]">
+            Our Boutique Location
           </h2>
 
-          <div className="space-y-3 text-sm text-[#171717] font-light max-w-md mx-auto pt-2">
-            <div className="flex items-start justify-center gap-2.5">
-              <MapPin size={17} className="text-[#B02F5E] shrink-0 mt-0.5" />
-              <span>
-                24, Chengam Road, 2nd Street,<br />
-                Tiruvannamalai, Tamil Nadu – 606601, India.
-              </span>
+          <div className="h-px w-16 bg-[#D5A64A] mx-auto" />
+
+          <div className="space-y-3 text-sm text-[#262025] max-w-md mx-auto pt-1">
+            <div className="flex items-start justify-center gap-2.5 text-[#777078]">
+              <MapPin size={17} className="text-[#D5A64A] shrink-0 mt-0.5" />
+              <span>{addressDisplay}</span>
             </div>
 
             <div className="flex items-center justify-center gap-2.5">
-              <Phone size={15} className="text-[#D9A441] shrink-0" />
-              <a href={`tel:${WHATSAPP_NUMBER}`} className="hover:text-[#B02F5E] transition-colors font-medium">
-                {PHONE_DISPLAY}
+              <Phone size={15} className="text-[#D5A64A] shrink-0" />
+              <a href={`tel:${waDigits}`} className="hover:text-[#871C45] transition-colors font-medium">
+                {phoneDisplay}
               </a>
             </div>
 
             <div className="flex items-center justify-center gap-2.5">
-              <Mail size={15} className="text-[#D9A441] shrink-0" />
-              <a href={`mailto:${EMAIL}`} className="hover:text-[#B02F5E] transition-colors font-medium">
-                {EMAIL}
+              <Mail size={15} className="text-[#D5A64A] shrink-0" />
+              <a href={`mailto:${emailDisplay}`} className="hover:text-[#871C45] transition-colors font-medium">
+                {emailDisplay}
               </a>
             </div>
           </div>
 
           <div className="pt-4">
             <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}`}
+              href={`https://wa.me/${waDigits}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded bg-[#12233F] hover:bg-[#B02F5E] text-white text-xs uppercase tracking-[0.16em] font-semibold transition-all shadow-boutique"
+              className="btn-primary text-xs uppercase tracking-[0.16em]"
             >
               <MessageCircle size={15} />
               <span>Connect on WhatsApp</span>

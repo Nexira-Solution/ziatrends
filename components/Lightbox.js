@@ -4,8 +4,8 @@ import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import { X } from 'lucide-react';
 
-// Palette: #064E4A #C49A45 #FFFDF5 #172A29 #E7DCC5
-const PAPER = '#FFFDF5';
+// Palette: #871C45 #D5A64A #FFFFFF #262025 #EDE7E8
+const PAPER = '#FFFFFF';
 
 export default function Lightbox({ src, onClose }) {
   return createPortal(

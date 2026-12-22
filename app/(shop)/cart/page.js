@@ -1,240 +1,146 @@
 'use client';
 
-import Image from 'next/image';
+import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { useCart, cartKey } from '@/components/CartContext';
+import { ShoppingBag, ArrowRight } from 'lucide-react';
+import { useCart } from '@/components/CartContext';
 import { useCartQuote } from '@/lib/useCartQuote';
-import { formatINR } from '@/lib/utils';
 import CartRecommendations from '@/components/CartRecommendations';
-import { Trash2, ShoppingBag, ArrowRight, ShieldCheck, Truck } from 'lucide-react';
+import ReceiptPrinter from '@/components/checkout/ReceiptPrinter';
+import ReceiptHeader from '@/components/checkout/ReceiptHeader';
+import ReceiptProductList from '@/components/checkout/ReceiptProductList';
+import ReceiptSummary from '@/components/checkout/ReceiptSummary';
+import CheckoutActions from '@/components/checkout/CheckoutActions';
 
-function getCartItemImage(item) {
-  if (typeof item.image === 'string' && item.image.trim()) return item.image.trim();
-  if (Array.isArray(item.image) && item.image[0]) return item.image[0];
-  if (Array.isArray(item.images) && item.images[0]) return item.images[0];
-  if (item.variant?.images?.[0]) return item.variant.images[0];
-  return '/placeholder.png';
+/** Subtle gold floral line-art ornament placed softly in background corners. */
+function BackgroundMandala({ className = '' }) {
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      fill="none"
+      className={`pointer-events-none select-none opacity-[0.38] ${className}`}
+      aria-hidden="true"
+    >
+      <g stroke="#D5A64A" strokeWidth="1">
+        {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
+          <path
+            key={deg}
+            d="M100 100 C84 72 84 42 100 18 C116 42 116 72 100 100 Z"
+            transform={`rotate(${deg} 100 100)`}
+          />
+        ))}
+        <circle cx="100" cy="100" r="22" />
+        <circle cx="100" cy="100" r="10" stroke="#AE7C28" />
+      </g>
+    </svg>
+  );
 }
 
 export default function CartPage() {
   const { items, updateQty, removeItem, subtotal } = useCart();
   const { quote, loading: syncing } = useCartQuote();
+  const [animKey, setAnimKey] = useState(0);
+
+  const effectiveSubtotal = quote?.subtotal ?? subtotal;
+  const wholesaleDiscount = quote?.wholesaleDiscount || 0;
+  const shippingFee = typeof quote?.shippingFee === 'number' ? quote.shippingFee : null;
+  const tax = typeof quote?.tax === 'number' ? quote.tax : 0;
+
+  const grandTotal = useMemo(
+    () => Math.max(0, effectiveSubtotal - wholesaleDiscount + (shippingFee ?? 0) + tax),
+    [effectiveSubtotal, wholesaleDiscount, shippingFee, tax]
+  );
+
+  // Deterministic preview receipt ID derived from live cart contents
+  const previewOrderNo = useMemo(() => {
+    const qtySum = items.reduce((sum, it) => sum + (it.qty || 1), 0);
+    const tail = Math.abs(Math.round(effectiveSubtotal)) % 10000;
+    return `ZT${String(qtySum).padStart(2, '0')}${String(tail).padStart(4, '0')}`;
+  }, [items, effectiveSubtotal]);
 
   if (items.length === 0) {
     return (
-      <div className="bg-[#FFF4F3] min-h-[70vh] py-16 px-4">
-        <div className="flex items-center justify-center">
-        <div className="max-w-md w-full bg-white rounded-xl border border-[#F5D5DB] p-8 sm:p-10 text-center shadow-card">
-          <div className="w-16 h-16 rounded-full bg-[#FCE4E8] flex items-center justify-center mx-auto mb-5 text-[#B02F5E]">
-            <ShoppingBag size={28} strokeWidth={1.5} />
+      <div className="relative overflow-hidden bg-[#FBF8F6] min-h-[75vh] py-16 px-4">
+        <BackgroundMandala className="absolute -top-20 -right-20 w-72 h-72" />
+        <BackgroundMandala className="absolute -bottom-24 -left-24 w-72 h-72" />
+
+        <div className="relative z-10 flex items-center justify-center">
+          <div className="max-w-md w-full bg-white rounded-[18px] border border-[#EDE7E8] p-8 sm:p-10 text-center shadow-[0_12px_36px_-14px_rgba(74,13,37,0.14)]">
+            <div className="w-16 h-16 rounded-full bg-[#F8EDF1] border border-[#D5A64A]/45 flex items-center justify-center mx-auto mb-5 text-[#871C45]">
+              <ShoppingBag size={26} strokeWidth={1.6} />
+            </div>
+            <h1 className="font-heading text-2xl font-bold text-[#292329] mb-2">
+              Your shopping bag is empty.
+            </h1>
+            <p className="text-xs sm:text-sm text-[#777078] mb-8 leading-relaxed">
+              Discover our curated collection of sarees, kurtis, salwar sets, and timeless ethnic fashion.
+            </p>
+            <Link href="/products" className="btn-primary w-full text-xs uppercase tracking-[0.16em]">
+              <span>Continue Shopping</span>
+              <ArrowRight size={14} />
+            </Link>
           </div>
-          <h1 className="font-display text-2xl font-semibold text-[#12233F] mb-2">
-            Your Shopping Bag is Empty
-          </h1>
-          <p className="text-xs sm:text-sm text-[#7B5D69] font-light mb-8 leading-relaxed">
-            Discover our curated collection of handcrafted kurtis, salwar sets, and comfortable boutique fashion.
-          </p>
-          <Link
-            href="/products"
-            className="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded bg-[#12233F] hover:bg-[#B02F5E] text-white text-xs uppercase tracking-[0.16em] font-medium transition-colors shadow-boutique"
-          >
-            <span>Explore Collections</span>
-            <ArrowRight size={14} />
-          </Link>
         </div>
+
+        <div className="relative z-10">
+          <CartRecommendations />
         </div>
-        <CartRecommendations />
       </div>
     );
   }
 
   return (
-    <div className="bg-[#FFF4F3] min-h-screen py-10 sm:py-16">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
-        <div className="mb-8 border-b border-[#F5D5DB] pb-4 flex items-end justify-between">
-          <div>
-            <span className="text-[10.5px] uppercase tracking-[0.2em] font-semibold text-[#B02F5E] block mb-1">
-              Shopping Summary
-            </span>
-            <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#12233F]">
-              Your Shopping Bag
-            </h1>
+    <div className="relative overflow-hidden bg-gradient-to-b from-[#FCF7F4] via-[#FFFFFF] to-[#FCF7F4] min-h-screen py-8 sm:py-14 px-3 sm:px-6">
+      {/* Subtle luxury gold floral line-art in background corners */}
+      <BackgroundMandala className="hidden sm:block absolute -top-16 -right-16 w-64 lg:w-80 h-64 lg:h-80" />
+      <BackgroundMandala className="hidden sm:block absolute top-[44%] -left-24 w-64 lg:w-72 h-64 lg:h-72" />
+      <BackgroundMandala className="hidden sm:block absolute -bottom-24 -right-20 w-64 h-64" />
+
+      <div className="relative z-10 max-w-[1100px] mx-auto">
+        {/* Wholesale Tier Motivation Banner (when returned by backend quote) */}
+        {quote?.nextWholesaleTier && quote?.piecesNeededForNextTier > 0 && (
+          <div className="max-w-[580px] mx-auto mb-5 px-4 py-2.5 rounded-full bg-[#FBF6EA] border border-[#F1D79B] text-center text-xs text-[#292329] shadow-sm">
+            Add{' '}
+            <strong className="text-[#871C45]">
+              {quote.piecesNeededForNextTier} more piece{quote.piecesNeededForNextTier > 1 ? 's' : ''}
+            </strong>{' '}
+            to unlock{' '}
+            <strong className="text-[#AE7C28]">{quote.nextWholesaleTier.description}</strong>!
           </div>
-          <span className="text-xs text-[#7B5D69]">
-            {items.reduce((sum, it) => sum + it.qty, 0)} Items
-          </span>
-        </div>
+        )}
 
-        {/* Cart Items List */}
-        <div className="bg-white rounded-xl border border-[#F5D5DB] shadow-card overflow-hidden divide-y divide-[#F5D5DB]">
-          {items.map((item) => {
-            const key = cartKey(item);
-            const details = [
-              item.color && `Color: ${item.color}`,
-              !item.packDetails && item.size && `Size: ${item.size}`,
-              item.sleeveType,
-              item.zipType,
-              item.pantOption?.name && `Pant: ${item.pantOption.name}`,
-              item.shawlOption?.name && `Shawl: ${item.shawlOption.name}`,
-            ]
-              .filter(Boolean)
-              .join(' · ');
+        {/* Centered 3D Burgundy Thermal Receipt Printer & Long Scalloped Receipt */}
+        <ReceiptPrinter animKey={animKey}>
+          <ReceiptHeader orderNumber={previewOrderNo} statusLabel="CHECKOUT" />
 
-            const itemImage = getCartItemImage(item);
+          <ReceiptProductList
+            items={items}
+            onUpdateQty={updateQty}
+            onRemoveItem={removeItem}
+          />
 
-            return (
-              <div key={key} className="p-4 sm:p-6 flex gap-4 sm:gap-6 items-start">
-                {/* Image */}
-                <div className="relative shrink-0 w-20 h-28 sm:w-24 sm:h-32 rounded-md overflow-hidden bg-[#FCE4E8] border border-[#F5D5DB]">
-                  <Image
-                    src={itemImage}
-                    alt={item.name || 'Product'}
-                    fill
-                    sizes="(max-width: 640px) 80px, 96px"
-                    className="object-cover"
-                  />
-                </div>
+          <ReceiptSummary
+            subtotal={effectiveSubtotal}
+            wholesaleDiscount={wholesaleDiscount}
+            wholesaleTier={quote?.wholesaleTier}
+            shippingFee={shippingFee}
+            tax={tax}
+            syncing={syncing}
+          />
 
-                {/* Details */}
-                <div className="flex-1 min-w-0">
-                  <h3 className="font-display text-base font-semibold text-[#12233F] truncate">
-                    {item.name}
-                  </h3>
-                  {details && (
-                    <p className="text-xs text-[#7B5D69] mt-1 font-light leading-relaxed">
-                      {details}
-                    </p>
-                  )}
-                  {item.isCombo && item.pieces > 1 && (
-                    <span className="inline-block text-[10px] text-[#B02F5E] font-medium bg-[#B02F5E]/10 px-2 py-0.5 rounded mt-1.5">
-                      {item.pieces} pieces set
-                    </span>
-                  )}
-                  <p className="text-sm font-semibold text-[#12233F] mt-2">
-                    {formatINR(item.price)}
-                  </p>
-
-                  {/* Quantity Stepper & Remove */}
-                  <div className="flex items-center gap-4 mt-3">
-                    <div className="flex items-center border border-[#F5D5DB] rounded bg-[#FFF4F3]">
-                      <button
-                        onClick={() => updateQty(key, item.qty - 1)}
-                        className="w-7 h-7 flex items-center justify-center text-xs font-semibold text-[#12233F] hover:bg-white transition-colors"
-                        aria-label="Decrease quantity"
-                      >
-                        −
-                      </button>
-                      <span className="w-8 text-center text-xs font-semibold text-[#12233F]">
-                        {item.qty}
-                      </span>
-                      <button
-                        onClick={() => updateQty(key, item.qty + 1)}
-                        className="w-7 h-7 flex items-center justify-center text-xs font-semibold text-[#12233F] hover:bg-white transition-colors"
-                        aria-label="Increase quantity"
-                      >
-                        +
-                      </button>
-                    </div>
-
-                    <button
-                      onClick={() => removeItem(key)}
-                      className="text-xs text-[#7B5D69] hover:text-[#C2384F] flex items-center gap-1 transition-colors"
-                      aria-label="Remove item"
-                    >
-                      <Trash2 size={13} />
-                      <span className="hidden sm:inline">Remove</span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* Total */}
-                <div className="text-right shrink-0">
-                  <span className="font-semibold text-sm sm:text-base text-[#12233F]">
-                    {formatINR(item.price * item.qty)}
-                  </span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-          {/* Wholesale Tier Motivation Banner */}
-          {quote?.nextWholesaleTier && quote?.piecesNeededForNextTier > 0 && (
-            <div className="mt-4 p-3.5 rounded-lg bg-[#FCE4E8] border border-[#F5D5DB] flex items-center justify-between text-xs text-[#12233F]">
-              <span className="font-medium">
-                Wholesale Offer: Add <strong className="text-[#B02F5E]">{quote.piecesNeededForNextTier} more piece{quote.piecesNeededForNextTier > 1 ? 's' : ''}</strong> to unlock <strong className="text-[#B02F5E]">{quote.nextWholesaleTier.description}</strong>!
-              </span>
-            </div>
-          )}
-
-          {/* Order Summary & Checkout Card */}
-          <div className="mt-6 bg-white rounded-xl border border-[#F5D5DB] shadow-card p-6 sm:p-8">
-            <div className="space-y-2.5 pb-4 border-b border-[#F5D5DB]">
-              <div className="flex items-center justify-between">
-                <span className="text-xs uppercase tracking-wider text-[#7B5D69] font-medium">
-                  Subtotal {syncing && <span className="text-[11px] lowercase italic">(syncing prices...)</span>}
-                </span>
-                <span className="font-semibold text-sm sm:text-base text-[#12233F]">
-                  {formatINR(quote?.subtotal ?? subtotal)}
-                </span>
-              </div>
-
-              {quote?.wholesaleDiscount > 0 && (
-                <div className="flex items-center justify-between text-[#B02F5E]">
-                  <div className="flex flex-col">
-                    <span className="text-xs font-semibold uppercase tracking-wider">
-                      Wholesale Discount
-                    </span>
-                    {quote.wholesaleTier?.description && (
-                      <span className="text-[10px] text-[#7B5D69]">
-                        Tier: {quote.wholesaleTier.description}
-                      </span>
-                    )}
-                  </div>
-                  <span className="font-semibold text-sm sm:text-base">
-                    −{formatINR(quote.wholesaleDiscount)}
-                  </span>
-                </div>
-              )}
-
-              <div className="flex items-center justify-between pt-2 border-t border-dashed border-[#F5D5DB]">
-                <span className="text-xs uppercase tracking-wider text-[#12233F] font-semibold">
-                  Estimated Total
-                </span>
-                <span className="font-display text-2xl font-semibold text-[#12233F]">
-                  {formatINR(Math.max(0, (quote?.subtotal ?? subtotal) - (quote?.wholesaleDiscount || 0)))}
-                </span>
-              </div>
-            </div>
-
-          <p className="text-[11px] text-[#7B5D69] mt-2 font-light">
-            Taxes included. Delivery fee calculated at checkout based on location.
-          </p>
-
-          <Link
-            href="/checkout"
-            className="mt-6 flex items-center justify-center gap-2 w-full py-3.5 rounded bg-[#12233F] hover:bg-[#B02F5E] text-white text-xs uppercase tracking-[0.16em] font-semibold transition-all shadow-boutique"
-          >
-            <span>Proceed to Secure Checkout</span>
-            <ArrowRight size={14} />
-          </Link>
-
-          <div className="mt-6 pt-4 border-t border-[#F5D5DB] flex items-center justify-center gap-6 text-[11px] text-[#7B5D69]">
-            <span className="flex items-center gap-1">
-              <ShieldCheck size={14} className="text-[#D9A441]" />
-              Secure Payment
-            </span>
-            <span className="flex items-center gap-1">
-              <Truck size={14} className="text-[#B02F5E]" />
-              Tracked Delivery
-            </span>
-          </div>
-        </div>
-
+          <CheckoutActions
+            total={grandTotal}
+            payHref="/checkout"
+            continueHref="/products"
+            onReplay={() => setAnimKey((k) => k + 1)}
+          />
+        </ReceiptPrinter>
       </div>
-      <CartRecommendations />
+
+      {/* Recommendations below receipt */}
+      <div className="relative z-10 mt-10">
+        <CartRecommendations />
+      </div>
     </div>
   );
 }

@@ -6,33 +6,15 @@ import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   LayoutDashboard, Package, ListTree, ShoppingCart, Boxes, Image as ImageIcon, Sparkles,
-  Clapperboard, Star, Ticket, Layers, FileBarChart, Settings as SettingsIcon, Menu, X, LogOut, Ruler
+  Clapperboard, Star, Ticket, Layers, FileBarChart, Settings as SettingsIcon, Menu, X, LogOut, Ruler,
+  ChevronRight, PanelLeftClose, PanelLeftOpen, ExternalLink
 } from 'lucide-react';
-
-// Admin theme tokens matching Jai Womens World Brand Palette:
-// Main background: #FFF4F3
-// Sidebar background: #12233F
-// Primary buttons: #12233F
-// Accent: #B02F5E
-// Card background: #FFFFFF
-// Main text: #171717
-// Secondary text: #7B5D69
-// Borders: #F5D5DB
-
-const INK = '#171717';
-const INK_SOFT = '#7B5D69';
-const SIDEBAR_BG = '#12233F';
-const SIDEBAR_HOVER = '#1D3358';
-const ACCENT = '#B02F5E';
-const BLUSH = '#F4A7BA';
-const LINE = '#F5D5DB';
-const PAPER = '#FFF4F3';
 
 const NAV = [
   { href: '/admin',            label: 'Dashboard',     icon: LayoutDashboard },
-  { href: '/admin/products',     label: 'Products',      icon: Package },
-  { href: '/admin/categories',   label: 'Categories',    icon: ListTree },
-  { href: '/admin/size-charts',  label: 'Size Chart',    icon: Ruler },
+  { href: '/admin/products',   label: 'Products',      icon: Package },
+  { href: '/admin/categories', label: 'Categories',    icon: ListTree },
+  { href: '/admin/size-charts',label: 'Size Chart',    icon: Ruler },
   { href: '/admin/orders',     label: 'Orders',        icon: ShoppingCart },
   { href: '/admin/inventory',  label: 'Inventory',     icon: Boxes },
   { href: '/admin/combos',     label: 'Combo Offers',  icon: Layers },
@@ -45,10 +27,19 @@ const NAV = [
   { href: '/admin/settings',   label: 'Settings',      icon: SettingsIcon },
 ];
 
+function getPageTitle(pathname) {
+  if (pathname === '/admin') return 'Dashboard';
+  const match = NAV.find((n) => n.href !== '/admin' && pathname?.startsWith(n.href));
+  if (match) return match.label;
+  return 'Admin';
+}
+
 export default function AdminShell({ admin, children }) {
   const [open, setOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
+  const pageTitle = getPageTitle(pathname);
 
   async function logout() {
     await fetch('/api/admin/logout', { method: 'POST' });
@@ -56,49 +47,39 @@ export default function AdminShell({ admin, children }) {
   }
 
   return (
-    <div className="min-h-screen flex" style={{ background: PAPER, color: INK }}>
+    <div className="min-h-screen flex bg-white text-[#292329]">
       {/* Mobile overlay */}
       {open && (
         <div
-          className="fixed inset-0 z-40 lg:hidden"
-          style={{ background: 'rgba(18, 35, 63, 0.6)', backdropFilter: 'blur(2px)' }}
+          className="fixed inset-0 z-40 lg:hidden backdrop-blur-[2px]"
+          style={{ background: 'rgba(25,15,20,0.35)' }}
           onClick={() => setOpen(false)}
         />
       )}
 
-      {/* Sidebar - Fixed on desktop, slide-out drawer on mobile */}
+      {/* White Luxury Sidebar */}
       <aside
-        className={`fixed z-50 inset-y-0 left-0 w-64 h-screen transform transition-transform duration-300 lg:translate-x-0 flex flex-col ${
+        className={`fixed z-50 inset-y-0 left-0 h-screen bg-white border-r border-[#EDE7E8] transform transition-all duration-300 lg:translate-x-0 flex flex-col ${
           open ? 'translate-x-0' : '-translate-x-full'
-        }`}
-        style={{
-          background: SIDEBAR_BG,
-          borderRight: `1px solid rgba(233, 223, 217, 0.12)`,
-        }}
+        } ${collapsed ? 'lg:w-[76px] w-64' : 'w-64'}`}
       >
-        {/* Sidebar header */}
-        <div
-          className="flex items-center justify-between px-5 py-4.5 border-b shrink-0"
-          style={{ borderColor: 'rgba(233, 223, 217, 0.12)' }}
-        >
-          <div className="flex items-center gap-3">
-            <div className="relative w-9 h-9 rounded-full overflow-hidden bg-white/10 p-0.5 border border-[#D9A441]/40 shrink-0">
-              <Image src="/Jai-logo.jpeg" alt="Jai Womens World" fill className="object-cover" />
+        {/* Sidebar Header */}
+        <div className="flex items-center justify-between px-4 h-[72px] border-b border-[#EDE7E8] shrink-0">
+          <Link href="/admin" className={`flex items-center gap-2.5 min-w-0 ${collapsed ? 'lg:justify-center lg:w-full' : ''}`}>
+            <div className="relative w-10 h-10 shrink-0">
+              <Image src="/logo.png" alt="ZIA TRENDS" fill sizes="40px" className="object-contain" />
             </div>
-            <div className="flex flex-col leading-tight">
-              <span className="font-display font-semibold text-base text-white">
-                Jai Womens World
+            <div className={`flex flex-col leading-tight min-w-0 ${collapsed ? 'lg:hidden' : ''}`}>
+              <span className="font-heading font-bold text-sm tracking-[0.1em] text-[#871C45] truncate">
+                ZIA TRENDS
               </span>
-              <span
-                className="text-[9.5px] tracking-[0.2em] uppercase mt-0.5"
-                style={{ color: BLUSH }}
-              >
-                Administration
+              <span className="text-[9px] tracking-[0.2em] uppercase text-[#AE7C28] font-medium mt-0.5">
+                Admin Studio
               </span>
             </div>
-          </div>
+          </Link>
           <button
-            className="lg:hidden text-white/60 hover:text-white"
+            className="lg:hidden text-[#777078] hover:text-[#871C45] p-1 rounded"
             onClick={() => setOpen(false)}
             aria-label="Close menu"
           >
@@ -106,81 +87,116 @@ export default function AdminShell({ admin, children }) {
           </button>
         </div>
 
-        {/* Nav links */}
+        {/* Navigation Links */}
         <nav className="p-3 space-y-1 flex-1 overflow-y-auto no-scrollbar">
           {NAV.map(({ href, label, icon: Icon }) => {
-            const active = pathname === href || (href !== '/admin' && pathname.startsWith(href));
+            const active = pathname === href || (href !== '/admin' && pathname?.startsWith(href));
             return (
               <Link
                 key={href}
                 href={href}
+                title={collapsed ? label : undefined}
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-3 px-3.5 py-2.5 text-xs font-medium rounded transition-colors"
-                style={{
-                  background: active ? ACCENT : 'transparent',
-                  color: active ? '#FFFFFF' : '#F5D5DB',
-                }}
-                onMouseEnter={(e) => {
-                  if (!active) {
-                    e.currentTarget.style.background = SIDEBAR_HOVER;
-                    e.currentTarget.style.color = '#FFFFFF';
-                  }
-                }}
-                onMouseLeave={(e) => {
-                  if (!active) {
-                    e.currentTarget.style.background = 'transparent';
-                    e.currentTarget.style.color = '#F5D5DB';
-                  }
-                }}
+                className={`relative flex items-center gap-3 px-3 py-2.5 text-[13px] rounded-[10px] transition-all ${
+                  collapsed ? 'lg:justify-center lg:px-0' : ''
+                } ${
+                  active
+                    ? 'bg-[#F8EDF1] text-[#871C45] font-semibold'
+                    : 'text-[#777078] hover:bg-[#FAF8F9] hover:text-[#292329] font-medium'
+                }`}
               >
-                <Icon size={16} strokeWidth={active ? 2 : 1.75} />
-                <span className="tracking-wide">{label}</span>
+                {/* Thin metallic gold active indicator */}
+                {active && (
+                  <span
+                    className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-[#D5A64A]"
+                    aria-hidden="true"
+                  />
+                )}
+                <Icon
+                  size={17}
+                  strokeWidth={active ? 2 : 1.65}
+                  className={active ? 'text-[#871C45] shrink-0' : 'text-[#777078] shrink-0'}
+                />
+                <span className={`truncate ${collapsed ? 'lg:hidden' : ''}`}>{label}</span>
               </Link>
             );
           })}
+        </nav>
 
-          <div className="my-3 border-t" style={{ borderColor: 'rgba(233, 223, 217, 0.12)' }} />
+        {/* Bottom Actions */}
+        <div className="p-3 border-t border-[#EDE7E8] space-y-1 shrink-0">
+          <Link
+            href="/"
+            target="_blank"
+            title={collapsed ? 'View Storefront' : undefined}
+            className={`flex items-center gap-3 px-3 py-2 text-[12.5px] font-medium rounded-[10px] text-[#777078] hover:bg-[#FAF8F9] hover:text-[#871C45] transition-colors ${
+              collapsed ? 'lg:justify-center lg:px-0' : ''
+            }`}
+          >
+            <ExternalLink size={15} className="text-[#D5A64A] shrink-0" />
+            <span className={collapsed ? 'lg:hidden' : ''}>View Storefront</span>
+          </Link>
 
-          {/* Logout */}
           <button
             onClick={logout}
-            className="flex items-center gap-3 px-3.5 py-2.5 text-xs font-medium w-full rounded transition-colors text-[#F4A7BA] hover:bg-[#1D3358] hover:text-white"
+            title={collapsed ? 'Sign Out' : undefined}
+            className={`flex items-center gap-3 px-3 py-2.5 text-[12.5px] font-medium w-full rounded-[10px] text-[#C03945] hover:bg-[#F8EDF1] transition-colors ${
+              collapsed ? 'lg:justify-center lg:px-0' : ''
+            }`}
           >
-            <LogOut size={16} />
-            <span className="tracking-wide">Sign Out</span>
+            <LogOut size={16} className="shrink-0" />
+            <span className={collapsed ? 'lg:hidden' : ''}>Sign Out</span>
           </button>
-        </nav>
+        </div>
       </aside>
 
-      {/* Main content area - offset by lg:pl-64 to accommodate fixed sidebar */}
-      <div className="flex-1 min-w-0 flex flex-col lg:pl-64">
-        {/* Mobile topbar */}
-        <header
-          className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 border-b shadow-xs"
-          style={{
-            background: '#FFFFFF',
-            borderColor: LINE,
-          }}
-        >
-          <div className="flex items-center gap-3">
+      {/* Main Content Area */}
+      <div className={`flex-1 min-w-0 flex flex-col bg-white transition-all duration-300 ${collapsed ? 'lg:pl-[76px]' : 'lg:pl-64'}`}>
+        {/* Unified Topbar */}
+        <header className="sticky top-0 z-30 h-[72px] flex items-center justify-between px-4 sm:px-6 lg:px-8 bg-white/95 backdrop-blur-sm border-b border-[#EDE7E8]">
+          <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setOpen(true)}
-              className="text-[#12233F] p-1 rounded hover:bg-black/5"
+              className="lg:hidden text-[#292329] hover:text-[#871C45] p-1.5 rounded-[8px] hover:bg-[#F8EDF1]"
               aria-label="Open menu"
             >
-              <Menu size={22} />
+              <Menu size={21} />
             </button>
-            <span className="font-display font-semibold text-base text-[#12233F]">
-              Jai Womens World Admin
-            </span>
+
+            <button
+              onClick={() => setCollapsed((c) => !c)}
+              className="hidden lg:flex text-[#777078] hover:text-[#871C45] p-1.5 rounded-[8px] hover:bg-[#F8EDF1] transition-colors"
+              aria-label="Toggle sidebar"
+            >
+              {collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
+            </button>
+
+            {/* Breadcrumb */}
+            <div className="flex items-center gap-1.5 text-xs sm:text-[13px] min-w-0">
+              <span className="hidden sm:inline text-[#777078]">Admin</span>
+              <ChevronRight size={13} className="hidden sm:inline text-[#D5A64A]" />
+              <span className="font-heading font-semibold text-[#292329] truncate">{pageTitle}</span>
+            </div>
           </div>
 
-          <div className="relative w-8 h-8 rounded-full overflow-hidden border border-[#F5D5DB]">
-            <Image src="/Jai-logo.jpeg" alt="Jai Womens World" fill className="object-cover" />
+          <div className="flex items-center gap-3">
+            {admin?.email && (
+              <div className="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-[#FAF8F9] border border-[#EDE7E8]">
+                <span className="w-6 h-6 rounded-full bg-[#871C45] text-white text-[11px] font-semibold flex items-center justify-center uppercase">
+                  {(admin.name || admin.email || 'A').charAt(0)}
+                </span>
+                <span className="text-xs text-[#292329] font-medium max-w-[160px] truncate">
+                  {admin.name || admin.email}
+                </span>
+              </div>
+            )}
+            <div className="lg:hidden relative w-9 h-9 shrink-0">
+              <Image src="/logo.png" alt="ZIA TRENDS" fill sizes="36px" className="object-contain" />
+            </div>
           </div>
         </header>
 
-        <main className="p-4 sm:p-6 lg:p-8 max-w-7xl w-full flex-1" style={{ color: INK }}>
+        <main className="p-4 sm:p-6 lg:p-8 max-w-7xl w-full flex-1 bg-white text-[#292329]">
           {children}
         </main>
       </div>

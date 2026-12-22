@@ -6,13 +6,13 @@ import { formatINR } from '@/lib/utils';
 import PrintButton from '@/components/PrintButton';
 import PrintStyles from '@/components/PrintStyles';
 
-// JAI WOMENS WORLD Brand Palette
-const INK = '#171717';
-const INK_SOFT = '#7B5D69';
-const PEACH = '#D9A441';
-const LINE = '#F5D5DB';
+// ZIA TRENDS Brand Palette
+const INK = '#262025';
+const INK_SOFT = '#777078';
+const PEACH = '#D5A64A';
+const LINE = '#EDE7E8';
 const PAPER = '#FFFFFF';
-const SAGE = '#12233F';
+const SAGE = '#871C45';
 const FONT_SERIF = "var(--font-display), 'Cormorant Garamond', Georgia, serif";
 
 export default async function InvoicePage({ params }) {
@@ -33,18 +33,29 @@ export default async function InvoicePage({ params }) {
   return (
     <>
       <PrintStyles />
-      <div className="print-area max-w-2xl mx-auto p-8 sm:p-10 my-8 rounded-lg border border-[#F5D5DB] shadow-sm" style={{ background: PAPER, color: INK }}>
-        <div className="flex justify-between items-start pb-5 mb-6" style={{ borderBottom: `1px solid ${LINE}` }}>
-          <div>
-            <h1 className="text-[22px] font-semibold" style={{ fontFamily: FONT_SERIF, color: INK }}>
-              {settings?.storeName || 'Jai Womens World'}
-            </h1>
-            <p className="text-sm mt-1" style={{ color: INK_SOFT }}>{settings?.address || 'Tamil Nadu'}</p>
-            <p className="text-sm" style={{ color: INK_SOFT }}>WhatsApp: +{settings?.whatsapp}</p>
+      <div className="print-area max-w-2xl mx-auto p-8 sm:p-10 my-8 rounded-lg border border-[#EDE7E8] shadow-sm" style={{ background: PAPER, color: INK }}>
+        <div className="flex justify-between items-start pb-5 mb-6" style={{ borderBottom: `1.5px solid ${PEACH}` }}>
+          <div className="flex items-start gap-3.5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={settings?.logoUrl || settings?.logo || '/logo.png'}
+              alt={settings?.storeName || 'ZIA TRENDS'}
+              style={{ height: '56px', width: 'auto', objectFit: 'contain' }}
+            />
+            <div>
+              <h1 className="text-[22px] font-semibold" style={{ fontFamily: FONT_SERIF, color: SAGE }}>
+                {settings?.storeName || 'ZIA TRENDS'}
+              </h1>
+              <p className="text-xs uppercase tracking-[0.18em]" style={{ color: PEACH }}>
+                Let&rsquo;s Set the Trend!
+              </p>
+              <p className="text-sm mt-1" style={{ color: INK_SOFT }}>{settings?.address || 'Tamil Nadu'}</p>
+              <p className="text-sm" style={{ color: INK_SOFT }}>WhatsApp: +{settings?.whatsapp}</p>
+            </div>
           </div>
           <div className="text-right">
-            <h2 className="text-[11px] font-medium uppercase tracking-[0.18em]" style={{ color: SAGE }}>Invoice</h2>
-            <p className="text-sm mt-1.5" style={{ color: INK }}>{order.orderNumber}</p>
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em]" style={{ color: SAGE }}>Invoice</h2>
+            <p className="text-sm mt-1.5 font-medium" style={{ color: INK }}>{order.orderNumber}</p>
             <p className="text-sm" style={{ color: INK_SOFT }}>{new Date(order.createdAt).toLocaleDateString('en-IN')}</p>
           </div>
         </div>
@@ -111,7 +122,7 @@ export default async function InvoicePage({ params }) {
         </div>
 
         <p className="text-center text-xs mt-12" style={{ color: INK_SOFT }}>
-          Thank you for shopping with {settings?.storeName || 'Jai Womens World'}
+          Thank you for shopping with {settings?.storeName || 'ZIA TRENDS'}
         </p>
 
         <div className="mt-6 no-print">

@@ -8,15 +8,15 @@ import { useCart, cartKey } from '@/components/CartContext';
 import { formatINR } from '@/lib/utils';
 import { INDIAN_STATES } from '@/lib/indianStates';
 
-// JAI WOMENS WORLD Brand Palette
-const INK = '#171717';
-const INK_SOFT = '#7B5D69';
-const TEAL = '#12233F';          // Deep Navy primary
-const ROSE = '#B02F5E';          // Muted Rose
-const WASH = '#FCE4E8';
-const LINE = '#F5D5DB';
-const PAPER = '#FFF4F3';
-const RUST = '#C2384F';          // warning/error
+// ZIA TRENDS Brand Palette
+const INK = '#262025';
+const INK_SOFT = '#777078';
+const TEAL = '#871C45';          // Deep Navy primary
+const ROSE = '#871C45';          // Muted Rose
+const WASH = '#F9EFF3';
+const LINE = '#EDE7E8';
+const PAPER = '#FFFFFF';
+const RUST = '#B42335';          // warning/error
 const RUST_WASH = '#FBEAE6';
 const TEAL_DISABLED = '#8F9CA8'; // muted navy for disabled submit
 const FONT_SERIF = "var(--font-display), 'Cormorant Garamond', Georgia, serif";
@@ -131,7 +131,7 @@ export default function CheckoutPage() {
     fetch('/api/admin/settings')
       .then((r) => r.json())
       .then((d) => setSettings(d.settings || null))
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   const isInternational = useMemo(() => {
@@ -430,10 +430,10 @@ export default function CheckoutPage() {
           key: orderData.keyId,
           amount: orderData.order.amount,
           currency: 'INR',
-          name: 'Jai Womens World',
+          name: 'ZIA TRENDS',
           order_id: orderData.order.id,
           prefill: { name: cleanForm.name, contact: cleanForm.phone, email: cleanForm.email },
-          theme: { color: '#12233F' },
+          theme: { color: '#871C45' },
           handler: async function (response) {
             const finalRes = await fetch('/api/orders', {
               method: 'POST',
@@ -791,11 +791,10 @@ export default function CheckoutPage() {
             <div className="space-y-2.5">
               {/* Option 1: Pay Online */}
               <label
-                className={`flex items-start gap-3 p-3 sm:p-3.5 rounded border transition-all ${
-                  !isInternational
-                    ? 'cursor-pointer hover:border-[#12233F]'
-                    : 'cursor-not-allowed opacity-50 bg-black/[0.02]'
-                }`}
+                className={`flex items-start gap-3 p-3 sm:p-3.5 rounded border transition-all ${!isInternational
+                  ? 'cursor-pointer hover:border-[#871C45]'
+                  : 'cursor-not-allowed opacity-50 bg-black/[0.02]'
+                  }`}
                 style={{
                   borderColor: !isInternational && paymentMethod === 'razorpay' ? TEAL : LINE,
                   background: !isInternational && paymentMethod === 'razorpay' ? '#FFFFFF' : PAPER,
@@ -817,7 +816,7 @@ export default function CheckoutPage() {
                   <div className="flex flex-wrap items-center justify-between gap-1">
                     <span className="text-sm font-medium" style={{ color: INK }}>Pay Online</span>
                     {!isInternational && (
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-[#FCE4E8] text-[#B02F5E] font-medium uppercase tracking-wider">
+                      <span className="text-[10px] px-2 py-0.5 rounded bg-[#F9EFF3] text-[#871C45] font-medium uppercase tracking-wider">
                         Domestic
                       </span>
                     )}
@@ -826,7 +825,7 @@ export default function CheckoutPage() {
                     Cards / UPI / Netbanking
                   </p>
                   {isInternational && (
-                    <p className="text-[11px] mt-1 text-[#7B5D69]">
+                    <p className="text-[11px] mt-1 text-[#777078]">
                       Available for deliveries within India only
                     </p>
                   )}
@@ -835,11 +834,10 @@ export default function CheckoutPage() {
 
               {/* Option 2: International Payments (placed directly below Pay Online) */}
               <label
-                className={`flex items-start gap-3 p-3 sm:p-3.5 rounded border transition-all ${
-                  isInternational && isInternationalPaymentAllowed
-                    ? 'cursor-pointer hover:border-[#12233F]'
-                    : 'cursor-not-allowed opacity-50 bg-black/[0.02]'
-                }`}
+                className={`flex items-start gap-3 p-3 sm:p-3.5 rounded border transition-all ${isInternational && isInternationalPaymentAllowed
+                  ? 'cursor-pointer hover:border-[#871C45]'
+                  : 'cursor-not-allowed opacity-50 bg-black/[0.02]'
+                  }`}
                 style={{
                   borderColor: isInternational && paymentMethod === 'international' ? TEAL : LINE,
                   background: isInternational && paymentMethod === 'international' ? '#FFFFFF' : PAPER,
@@ -861,7 +859,7 @@ export default function CheckoutPage() {
                   <div className="flex flex-wrap items-center justify-between gap-1">
                     <span className="text-sm font-medium" style={{ color: INK }}>International Payments</span>
                     {isInternational && (
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-[#12233F]/10 text-[#12233F] font-medium uppercase tracking-wider">
+                      <span className="text-[10px] px-2 py-0.5 rounded bg-[#871C45]/10 text-[#871C45] font-medium uppercase tracking-wider">
                         International
                       </span>
                     )}
@@ -870,7 +868,7 @@ export default function CheckoutPage() {
                     Secure payment for international orders
                   </p>
                   {!isInternational && (
-                    <p className="text-[11px] mt-1 text-[#7B5D69]">
+                    <p className="text-[11px] mt-1 text-[#777078]">
                       Available for international delivery destinations
                     </p>
                   )}
@@ -880,7 +878,7 @@ export default function CheckoutPage() {
               {/* Notice if destination is international and payment is unconfigured */}
               {isInternational && !isInternationalPaymentAllowed && (
                 <div
-                  className="text-xs py-2.5 px-3.5 rounded border border-[#F5D5DB]"
+                  className="text-xs py-2.5 px-3.5 rounded border border-[#EDE7E8]"
                   style={{ background: RUST_WASH, color: RUST }}
                 >
                   International online payments are currently unavailable. Please contact store support.

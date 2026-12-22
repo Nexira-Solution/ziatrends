@@ -1,11 +1,5 @@
 import Link from 'next/link';
-
-// Palette: #064E4A #C49A45 #FFFDF5 #172A29 #E7DCC5
-const TEAL = '#064E4A';
-const INK = '#172A29';
-const INK_FAINT = '#6B7C7A';
-const PAPER = '#FFFDF5';
-const HAIRLINE = '#E7DCC5';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 function getPageNumbers(current, total) {
   const delta = 1;
@@ -27,65 +21,73 @@ function getPageNumbers(current, total) {
   return pages;
 }
 
-export default function Pagination({ currentPage, totalPages, basePath }) {
+export default function Pagination({ currentPage, totalPages, basePath, buildHref }) {
   if (totalPages <= 1) return null;
 
   const pageNumbers = getPageNumbers(currentPage, totalPages);
+  const hrefFor = (page) =>
+    typeof buildHref === 'function' ? buildHref(page) : `${basePath}?page=${page}`;
 
-  const linkStyle = (isActive) => ({
-    fontFamily: 'inherit',
-    fontSize: 13,
-    fontWeight: 500,
-    minWidth: 36,
-    height: 36,
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 9999,
-    color: isActive ? PAPER : INK,
-    background: isActive ? TEAL : 'transparent',
-    border: isActive ? `1px solid ${TEAL}` : `1px solid ${HAIRLINE}`,
-  });
+  const baseBtn =
+    'min-w-[38px] h-[38px] px-2.5 inline-flex items-center justify-center rounded-[10px] text-[13px] font-medium transition-colors';
 
   return (
-    <nav aria-label="Product pagination" className="mt-12 flex items-center justify-center gap-2 flex-wrap">
-      {/* Prev */}
+    <nav aria-label="Product pagination" className="mt-14 flex items-center justify-center gap-2 flex-wrap">
       {currentPage > 1 ? (
-        <Link href={`${basePath}?page=${currentPage - 1}`} style={linkStyle(false)} aria-label="Previous page">
-          ‹
+        <Link
+          href={hrefFor(currentPage - 1)}
+          prefetch={false}
+          className={`${baseBtn} bg-white border border-[#EDE7E8] text-[#292329] hover:border-[#871C45] hover:text-[#871C45]`}
+          aria-label="Previous page"
+        >
+          <ChevronLeft size={16} strokeWidth={1.75} />
         </Link>
       ) : (
-        <span style={{ ...linkStyle(false), opacity: 0.35, cursor: 'not-allowed' }} aria-hidden="true">
-          ‹
+        <span
+          className={`${baseBtn} bg-white border border-[#EDE7E8] text-[#A19AA0] opacity-50 cursor-not-allowed`}
+          aria-hidden="true"
+        >
+          <ChevronLeft size={16} strokeWidth={1.75} />
         </span>
       )}
 
-      {/* Page numbers */}
       {pageNumbers.map((p, idx) =>
         p === '...' ? (
-          <span key={`ellipsis-${idx}`} className="text-sm px-1" style={{ color: INK_FAINT }}>
+          <span key={`ellipsis-${idx}`} className="text-sm px-1 text-[#A19AA0]">
             …
           </span>
         ) : (
           <Link
             key={p}
-            href={`${basePath}?page=${p}`}
-            style={linkStyle(p === currentPage)}
+            href={hrefFor(p)}
+            prefetch={false}
             aria-current={p === currentPage ? 'page' : undefined}
+            className={`${baseBtn} ${
+              p === currentPage
+                ? 'bg-[#871C45] border border-[#871C45] text-white font-semibold'
+                : 'bg-white border border-[#EDE7E8] text-[#292329] hover:border-[#D5A64A] hover:text-[#871C45]'
+            }`}
           >
             {p}
           </Link>
         )
       )}
 
-      {/* Next */}
       {currentPage < totalPages ? (
-        <Link href={`${basePath}?page=${currentPage + 1}`} style={linkStyle(false)} aria-label="Next page">
-          ›
+        <Link
+          href={hrefFor(currentPage + 1)}
+          prefetch={false}
+          className={`${baseBtn} bg-white border border-[#EDE7E8] text-[#292329] hover:border-[#871C45] hover:text-[#871C45]`}
+          aria-label="Next page"
+        >
+          <ChevronRight size={16} strokeWidth={1.75} />
         </Link>
       ) : (
-        <span style={{ ...linkStyle(false), opacity: 0.35, cursor: 'not-allowed' }} aria-hidden="true">
-          ›
+        <span
+          className={`${baseBtn} bg-white border border-[#EDE7E8] text-[#A19AA0] opacity-50 cursor-not-allowed`}
+          aria-hidden="true"
+        >
+          <ChevronRight size={16} strokeWidth={1.75} />
         </span>
       )}
     </nav>

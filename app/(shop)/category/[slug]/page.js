@@ -3,11 +3,13 @@ import { notFound } from 'next/navigation';
 import { unstable_cache } from 'next/cache';
 import ProductCard from '@/components/ProductCard';
 import CategoryFilters from '@/components/CategoryFilters';
+import Pagination from '@/components/Pagination';
+import { LotusDivider } from '@/components/Decor';
 import { dbConnect } from '@/lib/mongodb';
 import Product from '@/models/Product';
 import Category from '@/models/Category';
 import { toCardProduct, CARD_SELECT } from '@/lib/cardProduct';
-import { ChevronRight, Sparkles, ArrowLeft, ArrowRight, PackageOpen } from 'lucide-react';
+import { ChevronRight, ArrowRight } from 'lucide-react';
 
 const PAGE_SIZE = 24;
 const MAX_PAGE = 100;
@@ -111,14 +113,14 @@ export async function generateMetadata({ params, searchParams }) {
     const data = await getCategoryPageData(slug, apiSort, flag, page);
     if (!data) return {};
     return {
-      title: `${buildHeading(flag, data.category.name)} | Jai Womens World`,
+      title: `${buildHeading(flag, data.category.name)} | ZIA TRENDS`,
       description:
         data.category.description ||
-        `Shop elegant ${data.category.name} from Jai Womens World boutique, Tiruvannamalai. Quality fabrics, stylish silhouettes, and fast shipping.`,
+        `Shop elegant ${data.category.name} from ZIA TRENDS. Quality fabrics, timeless silhouettes, and fast delivery across India.`,
     };
   } catch {
     return {
-      title: 'Collection | Jai Womens World',
+      title: 'Collection | ZIA TRENDS',
     };
   }
 }
@@ -138,78 +140,103 @@ export default async function CategoryPage({ params, searchParams }) {
 
   const { category, subcategories, cards, total } = data;
   const heading = buildHeading(flag, category.name);
-
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+
   function pageHref(n) {
     const qs = new URLSearchParams();
     if (flag) qs.set('flag', flag);
     if (SORT_MAP[sp?.sort] && sp.sort !== 'newest') qs.set('sort', sp.sort);
-    qs.set('page', String(n));
-    return `/category/${slug}?${qs.toString()}`;
+    if (n > 1) qs.set('page', String(n));
+    const str = qs.toString();
+    return str ? `/category/${slug}?${str}` : `/category/${slug}`;
   }
 
   return (
-    <div className="bg-[#FFF4F3] min-h-screen py-8 sm:py-14">
+    <div className="bg-white min-h-screen py-8 sm:py-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Breadcrumb Navigation */}
-        <nav className="flex items-center gap-1.5 text-xs text-[#7B5D69] mb-6 font-light">
-          <Link href="/" className="hover:text-[#12233F] transition-colors">Home</Link>
-          <ChevronRight size={12} className="text-[#F5D5DB]" />
-          <Link href="/products" className="hover:text-[#12233F] transition-colors">Collections</Link>
+        {/* Breadcrumb */}
+        <nav className="flex items-center flex-wrap gap-1.5 text-xs text-[#777078] mb-6" aria-label="Breadcrumb">
+          <Link href="/" className="hover:text-[#871C45] transition-colors">Home</Link>
+          <ChevronRight size={12} className="text-[#D5A64A]" />
+          <Link href="/products" className="hover:text-[#871C45] transition-colors">Collections</Link>
           {category.parent && (
             <>
-              <ChevronRight size={12} className="text-[#F5D5DB]" />
-              <Link href={`/category/${category.parent.slug}`} className="hover:text-[#12233F] transition-colors">
+              <ChevronRight size={12} className="text-[#D5A64A]" />
+              <Link href={`/category/${category.parent.slug}`} className="hover:text-[#871C45] transition-colors">
                 {category.parent.name}
               </Link>
             </>
           )}
-          <ChevronRight size={12} className="text-[#F5D5DB]" />
-          <span className="text-[#12233F] font-medium">{category.name}</span>
+          <ChevronRight size={12} className="text-[#D5A64A]" />
+          <span className="text-[#292329] font-medium">{category.name}</span>
         </nav>
 
-        {/* Category Hero Banner */}
-        <div className="mb-10 p-6 sm:p-10 rounded-xl bg-white border border-[#F5D5DB] shadow-card flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.22em] font-semibold text-[#B02F5E]">
-              <Sparkles size={12} className="text-[#D9A441]" />
-              Boutique Collection
+        {/* Optional 16:9 Editorial Collection Banner (only when existing category.image is available) */}
+        {category.image ? (
+          <section className="relative mb-10 rounded-[18px] overflow-hidden border border-[#EDE7E8] aspect-[16/9] sm:aspect-[21/9] bg-[#FAF8F9]">
+            <img
+              src={category.image}
+              alt={category.name}
+              className="w-full h-full object-cover object-top"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#292329]/75 via-[#292329]/25 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10 text-white flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="max-w-2xl">
+                <span className="text-[10.5px] uppercase tracking-[0.26em] font-semibold text-[#F1D79B] block mb-1.5">
+                  Collection Edit
+                </span>
+                <h1 className="font-heading text-3xl sm:text-5xl font-bold leading-tight">
+                  {heading}
+                </h1>
+                {category.description && (
+                  <p className="mt-2 text-xs sm:text-sm text-white/85 leading-relaxed line-clamp-2">
+                    {category.description}
+                  </p>
+                )}
+              </div>
+              <span className="self-start sm:self-end text-xs font-medium bg-white/95 text-[#871C45] px-4 py-1.5 rounded-full shrink-0">
+                <strong>{total}</strong> {total === 1 ? 'Design' : 'Designs'}
+              </span>
             </div>
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#12233F] tracking-tight">
-              {heading}
+          </section>
+        ) : (
+          <header className="text-center mb-10 animate-fade-in">
+            <span className="section-eyebrow block mb-2">Collection Edit</span>
+            <h1 className="font-heading text-3xl sm:text-5xl font-bold text-[#292329] tracking-tight">
+              <span className="text-[#871C45]">{heading}</span>
             </h1>
-            <p className="text-xs sm:text-sm text-[#7B5D69] font-light leading-relaxed">
+            <LotusDivider className="mt-4" />
+            <p className="mt-3 text-sm sm:text-base text-[#777078] max-w-2xl mx-auto leading-relaxed">
               {category.description ||
-                `Discover our exclusive range of ${category.name}, designed with high-grade fabrics, beautiful drapes, and modern sensibilities.`}
+                `Discover our curated range of ${category.name}, designed with rich fabrics, graceful drapes, and timeless charm.`}
             </p>
-          </div>
+            <span className="inline-block mt-4 text-xs text-[#777078] bg-[#FAF8F9] border border-[#EDE7E8] px-4 py-1.5 rounded-full">
+              <strong className="text-[#871C45] font-semibold">{total}</strong> {total === 1 ? 'Design' : 'Designs'} Available
+            </span>
+          </header>
+        )}
 
-          <div className="text-xs text-[#7B5D69] bg-[#FFF4F3] px-4 py-2 rounded-full border border-[#F5D5DB] shrink-0 self-start md:self-center">
-            <strong className="text-[#12233F] font-semibold">{total}</strong> {total === 1 ? 'Design' : 'Designs'} Available
-          </div>
-        </div>
-
-        {/* Subcategories (if any) */}
+        {/* Subcategories */}
         {subcategories.length > 0 && (
-          <div className="mb-10">
-            <h3 className="text-xs uppercase tracking-widest text-[#7B5D69] font-medium mb-3">
+          <div className="mb-8">
+            <h2 className="text-[11px] uppercase tracking-[0.2em] text-[#AE7C28] font-semibold mb-3">
               Explore Subcategories
-            </h3>
-            <div className="flex gap-4 overflow-x-auto no-scrollbar pb-2">
+            </h2>
+            <div className="flex gap-3 overflow-x-auto no-scrollbar pb-2">
               {subcategories.map((sub) => (
                 <Link
                   key={sub._id}
                   href={`/category/${sub.slug}`}
                   prefetch={false}
-                  className="shrink-0 flex items-center gap-3 px-4 py-2.5 rounded-lg bg-white border border-[#F5D5DB] hover:border-[#B02F5E] transition-all group"
+                  className="shrink-0 flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-[#EDE7E8] hover:border-[#D5A64A] hover:bg-[#F8EDF1] transition-all group"
                 >
                   {sub.image && (
-                    <div className="w-8 h-8 rounded-full overflow-hidden bg-[#FCE4E8] shrink-0">
+                    <div className="w-7 h-7 rounded-full overflow-hidden bg-[#F8EDF1] shrink-0">
                       <img src={sub.image} alt={sub.name} className="w-full h-full object-cover" />
                     </div>
                   )}
-                  <span className="text-xs font-medium text-[#12233F] group-hover:text-[#B02F5E] transition-colors">
+                  <span className="text-xs font-medium text-[#292329] group-hover:text-[#871C45] transition-colors">
                     {sub.name}
                   </span>
                 </Link>
@@ -218,72 +245,42 @@ export default async function CategoryPage({ params, searchParams }) {
           </div>
         )}
 
-        {/* Filters and Sorting */}
+        {/* Sort Toolbar */}
         <CategoryFilters sort={sortValue} />
 
         {/* Products Grid */}
         {cards.length === 0 ? (
-          <div className="py-20 text-center bg-white rounded-lg border border-[#F5D5DB] p-8 max-w-lg mx-auto">
-            <PackageOpen size={36} className="mx-auto text-[#B02F5E]/60 mb-3" />
-            <h3 className="font-display text-lg font-semibold text-[#12233F]">No products in this category yet</h3>
-            <p className="text-xs text-[#7B5D69] mt-1 font-light">
-              We are adding new stock to this section weekly. Explore other collections in the meantime.
+          <div className="py-20 text-center bg-white rounded-[16px] border border-[#EDE7E8] p-8 max-w-lg mx-auto">
+            <LotusDivider className="mb-5" />
+            <h2 className="font-heading text-2xl font-bold text-[#292329]">
+              Nothing Here <span className="text-[#871C45]">Just Yet.</span>
+            </h2>
+            <p className="text-sm text-[#777078] mt-2 leading-relaxed">
+              Explore other collections to discover your next favourite style.
             </p>
             <Link
               href="/products"
-              className="mt-6 inline-block px-6 py-2.5 rounded bg-[#12233F] text-white text-xs uppercase tracking-wider font-medium hover:bg-[#B02F5E] transition-colors"
+              className="mt-6 btn-primary text-xs uppercase tracking-[0.14em]"
             >
-              Browse All Collections
+              <span>Explore Collections</span>
+              <ArrowRight size={14} />
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
             {cards.map((p, i) => (
               <ProductCard key={p._id} product={p} priority={page === 1 && i < 4} />
             ))}
           </div>
         )}
 
-        {/* Pagination */}
-        {totalPages > 1 && (
-          <nav className="mt-16 flex items-center justify-center gap-4 text-xs font-medium uppercase tracking-wider" aria-label="Pagination">
-            {page > 1 ? (
-              <Link
-                href={pageHref(page - 1)}
-                prefetch={false}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-white border border-[#F5D5DB] text-[#12233F] hover:border-[#B02F5E] hover:text-[#B02F5E] transition-colors shadow-xs"
-              >
-                <ArrowLeft size={13} />
-                <span>Previous</span>
-              </Link>
-            ) : (
-              <span className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-[#F5D5DB]/40 border border-transparent text-[#7B5D69]/40 cursor-not-allowed">
-                <ArrowLeft size={13} />
-                <span>Previous</span>
-              </span>
-            )}
-
-            <span className="text-xs text-[#7B5D69] px-3 font-normal">
-              Page {page} of {totalPages}
-            </span>
-
-            {page < totalPages ? (
-              <Link
-                href={pageHref(page + 1)}
-                prefetch={false}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-white border border-[#F5D5DB] text-[#12233F] hover:border-[#B02F5E] hover:text-[#B02F5E] transition-colors shadow-xs"
-              >
-                <span>Next</span>
-                <ArrowRight size={13} />
-              </Link>
-            ) : (
-              <span className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-[#F5D5DB]/40 border border-transparent text-[#7B5D69]/40 cursor-not-allowed">
-                <span>Next</span>
-                <ArrowRight size={13} />
-              </span>
-            )}
-          </nav>
-        )}
+        {/* Numbered Pagination */}
+        <Pagination
+          currentPage={page}
+          totalPages={totalPages}
+          basePath={`/category/${slug}`}
+          buildHref={pageHref}
+        />
 
       </div>
     </div>

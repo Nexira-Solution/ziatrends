@@ -7,8 +7,8 @@ import { useCart } from '@/components/CartContext';
 import { useWishlist } from '@/components/WhishlistContext';
 
 // Floating glass bar: raspberry marks the current page, gold marks the badges.
-const RASPBERRY = '#B02F5E';
-const NAVY = '#12233F';
+const RASPBERRY = '#871C45';
+const NAVY = '#871C45';
 
 const NAV_ITEMS = [
   { href: '/', label: 'Home', icon: Home },
@@ -50,14 +50,14 @@ export default function BottomNav() {
                 href={href}
                 aria-current={active ? 'page' : undefined}
                 className={`relative flex flex-1 items-center justify-center gap-1.5 rounded-full py-2.5 transition-all duration-300 ${
-                  active ? 'bg-gradient-to-r from-[#B02F5E] to-[#D14A7A] text-white shadow-md flex-[1.6]' : 'text-[#12233F]/70 active:scale-90'
+                  active ? 'bg-gradient-to-r from-[#871C45] to-[#D14A7A] text-white shadow-md flex-[1.6]' : 'text-[#871C45]/70 active:scale-90'
                 }`}
               >
                 <span className="relative">
                   <Icon size={20} strokeWidth={active ? 2 : 1.6} fill={active && label === 'Wishlist' ? '#fff' : 'none'} />
                   {badge > 0 && (
                     <span
-                      className="absolute -top-2 -right-2.5 text-[9px] font-bold leading-none rounded-full min-w-[15px] h-[15px] flex items-center justify-center px-1 bg-[#F6D573] text-[#4A0F28] border border-white"
+                      className="absolute -top-2 -right-2.5 text-[9px] font-bold leading-none rounded-full min-w-[15px] h-[15px] flex items-center justify-center px-1 bg-[#F1D79B] text-[#681331] border border-white"
                     >
                       {badge > 9 ? '9+' : badge}
                     </span>

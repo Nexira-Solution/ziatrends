@@ -200,7 +200,7 @@ function CategorySection({ categories = [] }) {
               </svg>
             </div>
             <span className="font-display text-sm tracking-[0.25em] font-semibold text-[#142D40] uppercase">
-              JAI WOMENS WORLD
+              ZIA TRENDS
             </span>
           </div>
 
@@ -286,7 +286,7 @@ function CategorySection({ categories = [] }) {
                     <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xs bg-[#F8E9E2]">
                       <img
                         src={c.image}
-                        alt={`Jai Womens World ${c.name} Collection`}
+                        alt={`ZIA TRENDS ${c.name} Collection`}
                         loading="lazy"
                         decoding="async"
                         className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-108"

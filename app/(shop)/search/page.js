@@ -1,16 +1,23 @@
 'use client';
 
 import { Suspense, useEffect, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { Search, PackageOpen, ArrowRight } from 'lucide-react';
+import { Search, ArrowRight, X } from 'lucide-react';
 import ProductCard from '@/components/ProductCard';
+import { LotusDivider } from '@/components/Decor';
 
 function SearchResults() {
+  const router = useRouter();
   const params = useSearchParams();
   const q = params.get('q') || '';
+  const [input, setInput] = useState(q);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    setInput(q);
+  }, [q]);
 
   useEffect(() => {
     setLoading(true);
@@ -21,50 +28,109 @@ function SearchResults() {
       .finally(() => setLoading(false));
   }, [q]);
 
+  function handleSubmit(e) {
+    e.preventDefault();
+    const trimmed = input.trim();
+    router.push(trimmed ? `/search?q=${encodeURIComponent(trimmed)}` : '/search');
+  }
+
   return (
-    <div className="bg-[#FFF4F3] min-h-[70vh] py-10 sm:py-16">
+    <div className="bg-white min-h-[70vh] py-10 sm:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Header */}
-        <div className="mb-10 pb-6 border-b border-[#F5D5DB] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <span className="text-[10.5px] uppercase tracking-[0.2em] font-semibold text-[#B02F5E] block mb-1">
-              Search Results
-            </span>
-            <h1 className="font-display text-2xl sm:text-4xl font-semibold text-[#12233F]">
-              {q ? `Results for “${q}”` : 'Search Collection'}
-            </h1>
-          </div>
+        {/* Search Header & Large Luxury Search Input */}
+        <header className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <span className="section-eyebrow block mb-2">Find Your Style</span>
+          <h1 className="font-heading text-3xl sm:text-5xl font-bold text-[#292329]">
+            Search <span className="text-[#871C45]">Results</span>
+          </h1>
+          <LotusDivider className="mt-4 mb-6" />
 
-          <div className="text-xs text-[#7B5D69] bg-white px-3.5 py-1.5 rounded-full border border-[#F5D5DB] self-start sm:self-end">
-            <strong className="text-[#12233F] font-semibold">{products.length}</strong> {products.length === 1 ? 'Design' : 'Designs'} Found
-          </div>
-        </div>
+          <form onSubmit={handleSubmit} className="relative flex items-center">
+            <Search
+              size={18}
+              strokeWidth={1.75}
+              className="absolute left-4 text-[#871C45] pointer-events-none"
+            />
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Search sarees, kurtis, salwar sets, nighties..."
+              className="zia-input w-full h-12 sm:h-14 pl-12 pr-24 text-sm sm:text-base shadow-[0_6px_20px_rgba(41,35,41,0.04)]"
+            />
+            {input && (
+              <button
+                type="button"
+                onClick={() => setInput('')}
+                className="absolute right-[84px] sm:right-[98px] p-1.5 text-[#777078] hover:text-[#871C45]"
+                aria-label="Clear search"
+              >
+                <X size={16} />
+              </button>
+            )}
+            <button
+              type="submit"
+              className="absolute right-2 h-8 sm:h-10 px-4 sm:px-5 rounded-[8px] bg-[#871C45] hover:bg-[#681332] text-white text-xs font-semibold uppercase tracking-[0.1em] transition-colors"
+            >
+              Search
+            </button>
+          </form>
 
-        {/* Loading */}
+          {!loading && (
+            <p className="mt-4 text-xs sm:text-sm text-[#777078]">
+              {q ? (
+                <>
+                  Showing <strong className="text-[#292329] font-semibold">{products.length}</strong>{' '}
+                  {products.length === 1 ? 'result' : 'results'} for{' '}
+                  <span className="text-[#871C45] font-medium">&ldquo;{q}&rdquo;</span>
+                </>
+              ) : (
+                <>
+                  Showing <strong className="text-[#292329] font-semibold">{products.length}</strong>{' '}
+                  {products.length === 1 ? 'piece' : 'pieces'}
+                </>
+              )}
+            </p>
+          )}
+        </header>
+
+        {/* Loading Skeletons matching 4:5 card proportions */}
         {loading && (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
-            {Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="aspect-[3/4] rounded-lg bg-white/60 animate-pulse border border-[#F5D5DB]" />
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div
+                key={i}
+                className="rounded-[12px] overflow-hidden border border-[#EDE7E8] bg-white"
+              >
+                <div className="aspect-[4/5] bg-[#FAF8F9] animate-pulse" />
+                <div className="p-3.5 space-y-2 border-t border-[#F1ECEE]">
+                  <div className="h-4 w-3/4 bg-[#FAF8F9] rounded animate-pulse" />
+                  <div className="h-3 w-1/3 bg-[#FAF8F9] rounded animate-pulse" />
+                  <div className="h-4 w-1/2 bg-[#FAF8F9] rounded animate-pulse" />
+                </div>
+              </div>
             ))}
           </div>
         )}
 
         {/* Empty State */}
         {!loading && products.length === 0 && (
-          <div className="py-20 text-center bg-white rounded-xl border border-[#F5D5DB] p-8 max-w-lg mx-auto shadow-card">
-            <div className="w-16 h-16 rounded-full bg-[#FCE4E8] flex items-center justify-center mx-auto mb-4 text-[#B02F5E]">
-              <Search size={26} strokeWidth={1.5} />
+          <div className="py-20 text-center bg-white rounded-[16px] border border-[#EDE7E8] p-8 max-w-lg mx-auto">
+            <div className="w-14 h-14 rounded-full bg-[#F8EDF1] flex items-center justify-center mx-auto mb-4 text-[#871C45]">
+              <Search size={24} strokeWidth={1.6} />
             </div>
-            <h3 className="font-display text-xl font-semibold text-[#12233F]">No Matches Found</h3>
-            <p className="text-xs sm:text-sm text-[#7B5D69] mt-2 font-light max-w-xs mx-auto leading-relaxed">
-              We couldn&rsquo;t find any designs matching &ldquo;{q}&rdquo;. Try searching for kurtis, salwar, or umbrella sets.
+            <h2 className="font-heading text-2xl font-bold text-[#292329]">
+              Nothing Here <span className="text-[#871C45]">Just Yet.</span>
+            </h2>
+            <p className="text-sm text-[#777078] mt-2 max-w-xs mx-auto leading-relaxed">
+              We couldn&rsquo;t find any designs matching &ldquo;{q}&rdquo;. Explore other collections to discover your next favourite style.
             </p>
             <Link
               href="/products"
-              className="mt-6 inline-flex items-center gap-2 px-8 py-3.5 rounded bg-[#12233F] hover:bg-[#B02F5E] text-white text-xs uppercase tracking-[0.16em] font-medium transition-all shadow-boutique"
+              className="mt-6 btn-primary text-xs uppercase tracking-[0.14em]"
             >
-              <span>Browse All Collections</span>
+              <span>Explore Collections</span>
               <ArrowRight size={14} />
             </Link>
           </div>
@@ -72,7 +138,7 @@ function SearchResults() {
 
         {/* Product Grid */}
         {!loading && products.length > 0 && (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
             {products.map((p) => (
               <ProductCard key={p._id} product={p} />
             ))}
@@ -86,7 +152,13 @@ function SearchResults() {
 
 export default function SearchPage() {
   return (
-    <Suspense fallback={<div className="bg-[#FFF4F3] min-h-[60vh] flex items-center justify-center text-xs uppercase tracking-wider text-[#7B5D69]">Loading results…</div>}>
+    <Suspense
+      fallback={
+        <div className="bg-white min-h-[60vh] flex items-center justify-center text-xs uppercase tracking-[0.18em] text-[#777078]">
+          Loading results…
+        </div>
+      }
+    >
       <SearchResults />
     </Suspense>
   );

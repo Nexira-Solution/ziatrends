@@ -11,7 +11,7 @@ function Field({ error, children }) {
     <div>
       {children}
       {error && (
-        <p className="text-[11px] mt-1 text-[#C2384F] font-medium">
+        <p className="text-[11px] mt-1 text-[#B42335] font-medium">
           {error}
         </p>
       )}
@@ -69,7 +69,7 @@ export default function BulkEnquiryPage() {
     if (!validate()) return;
 
     const lines = [
-      '*Jai Womens World — Wholesale / Bulk Order Enquiry*',
+      '*ZIA TRENDS — Wholesale / Bulk Order Enquiry*',
       '',
       `*Name:* ${form.name.trim()}`,
       `*Email:* ${form.email.trim()}`,
@@ -86,23 +86,23 @@ export default function BulkEnquiryPage() {
   }
 
   const inputClass =
-    'w-full px-4 py-3 text-sm bg-white border border-[#F5D5DB] rounded focus:border-[#B02F5E] outline-none transition-colors text-[#171717] placeholder:text-[#7B5D69]';
+    'w-full px-4 py-3 text-sm bg-white border border-[#EDE7E8] rounded focus:border-[#871C45] outline-none transition-colors text-[#262025] placeholder:text-[#777078]';
 
   return (
-    <div className="bg-[#FFF4F3] min-h-screen py-10 sm:py-16">
+    <div className="bg-[#FFFFFF] min-h-screen py-10 sm:py-16">
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         
         {/* Header */}
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.22em] font-semibold text-[#B02F5E] mb-2">
-            <Building2 size={13} className="text-[#D9A441]" />
+          <div className="inline-flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.22em] font-semibold text-[#871C45] mb-2">
+            <Building2 size={13} className="text-[#D5A64A]" />
             Wholesale &amp; Bulk Orders
           </div>
-          <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#12233F]">
+          <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#871C45]">
             Bulk Purchase Enquiry
           </h1>
-          <div className="w-10 h-0.5 bg-[#D9A441] mx-auto my-3" />
-          <p className="text-xs sm:text-sm text-[#7B5D69] font-light max-w-lg mx-auto leading-relaxed">
+          <div className="w-10 h-0.5 bg-[#D5A64A] mx-auto my-3" />
+          <p className="text-xs sm:text-sm text-[#777078] font-light max-w-lg mx-auto leading-relaxed">
             Planning a bulk purchase for a wedding, family function, or retail reselling? Fill in your details below and we will contact you with special trade prices.
           </p>
         </div>
@@ -111,11 +111,11 @@ export default function BulkEnquiryPage() {
         <form
           onSubmit={onSubmit}
           noValidate
-          className="bg-white rounded-xl border border-[#F5D5DB] shadow-card p-6 sm:p-10 space-y-5"
+          className="bg-white rounded-xl border border-[#EDE7E8] shadow-card p-6 sm:p-10 space-y-5"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field error={errors.name}>
-              <label className="block text-xs uppercase tracking-wider font-medium text-[#7B5D69] mb-1.5">
+              <label className="block text-xs uppercase tracking-wider font-medium text-[#777078] mb-1.5">
                 Full Name *
               </label>
               <input
@@ -128,7 +128,7 @@ export default function BulkEnquiryPage() {
             </Field>
 
             <Field error={errors.phone}>
-              <label className="block text-xs uppercase tracking-wider font-medium text-[#7B5D69] mb-1.5">
+              <label className="block text-xs uppercase tracking-wider font-medium text-[#777078] mb-1.5">
                 Phone Number *
               </label>
               <input
@@ -142,7 +142,7 @@ export default function BulkEnquiryPage() {
           </div>
 
           <Field error={errors.email}>
-            <label className="block text-xs uppercase tracking-wider font-medium text-[#7B5D69] mb-1.5">
+            <label className="block text-xs uppercase tracking-wider font-medium text-[#777078] mb-1.5">
               Email Address *
             </label>
             <input
@@ -155,7 +155,7 @@ export default function BulkEnquiryPage() {
           </Field>
 
           <Field error={errors.address}>
-            <label className="block text-xs uppercase tracking-wider font-medium text-[#7B5D69] mb-1.5">
+            <label className="block text-xs uppercase tracking-wider font-medium text-[#777078] mb-1.5">
               Delivery / Business Address *
             </label>
             <input
@@ -169,7 +169,7 @@ export default function BulkEnquiryPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field error={errors.pincode}>
-              <label className="block text-xs uppercase tracking-wider font-medium text-[#7B5D69] mb-1.5">
+              <label className="block text-xs uppercase tracking-wider font-medium text-[#777078] mb-1.5">
                 Pincode *
               </label>
               <input
@@ -183,7 +183,7 @@ export default function BulkEnquiryPage() {
             </Field>
 
             <Field error={errors.product}>
-              <label className="block text-xs uppercase tracking-wider font-medium text-[#7B5D69] mb-1.5">
+              <label className="block text-xs uppercase tracking-wider font-medium text-[#777078] mb-1.5">
                 Product Category *
               </label>
               <select
@@ -200,7 +200,7 @@ export default function BulkEnquiryPage() {
           </div>
 
           <Field error={errors.quantity}>
-            <label className="block text-xs uppercase tracking-wider font-medium text-[#7B5D69] mb-1.5">
+            <label className="block text-xs uppercase tracking-wider font-medium text-[#777078] mb-1.5">
               Quantity Needed (Pieces) *
             </label>
             <input
@@ -214,7 +214,7 @@ export default function BulkEnquiryPage() {
           </Field>
 
           <div>
-            <label className="block text-xs uppercase tracking-wider font-medium text-[#7B5D69] mb-1.5">
+            <label className="block text-xs uppercase tracking-wider font-medium text-[#777078] mb-1.5">
               Additional Details (Optional)
             </label>
             <textarea
@@ -232,9 +232,9 @@ export default function BulkEnquiryPage() {
                 type="checkbox"
                 checked={form.agree}
                 onChange={(e) => update('agree', e.target.checked)}
-                className="mt-1 w-4 h-4 rounded text-[#12233F] accent-[#12233F]"
+                className="mt-1 w-4 h-4 rounded text-[#871C45] accent-[#871C45]"
               />
-              <span className="text-xs text-[#7B5D69] leading-relaxed">
+              <span className="text-xs text-[#777078] leading-relaxed">
                 I agree to be contacted on WhatsApp / Phone regarding this enquiry and accept the store policies.
               </span>
             </label>
@@ -242,7 +242,7 @@ export default function BulkEnquiryPage() {
 
           <button
             type="submit"
-            className="w-full mt-4 py-3.5 rounded bg-[#12233F] hover:bg-[#B02F5E] text-white text-xs uppercase tracking-[0.16em] font-semibold transition-all shadow-boutique flex items-center justify-center gap-2"
+            className="w-full mt-4 py-3.5 rounded bg-[#871C45] hover:bg-[#871C45] text-white text-xs uppercase tracking-[0.16em] font-semibold transition-all shadow-boutique flex items-center justify-center gap-2"
           >
             <MessageCircle size={16} />
             <span>Submit via WhatsApp</span>

@@ -7,12 +7,12 @@ import { FlipCardProvider } from '@/components/FlipCardContext';
 import { dbConnect } from '@/lib/mongodb';
 import Settings from '@/models/Settings';
 
-const SITE_NAME = 'Jai Womens World';
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.jaiwomensworld.com';
-const DEFAULT_TITLE = "Jai Womens World | Premium Women's Fashion Boutique";
+const SITE_NAME = 'ZIA TRENDS';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.ziatrends.com';
+const DEFAULT_TITLE = "ZIA TRENDS | Let's Set the Trend! — Luxury Ethnic Fashion Boutique";
 const DEFAULT_DESCRIPTION =
-  "Discover timeless women's fashion at Jai Womens World. Thoughtfully curated kurtis, salwar sets, nighties and chic ethnic boutique collections in Tiruvannamalai, Tamil Nadu.";
-const DEFAULT_OG_IMAGE = '/Jai-logo.jpeg';
+  "Discover luxury ethnic fashion at ZIA TRENDS. Thoughtfully curated sarees, kurtis, salwar sets, nighties and exclusive boutique collections. Let's Set the Trend!";
+const DEFAULT_OG_IMAGE = '/logo.png';
 
 // Cached for 1 hour. Call revalidateTag('settings') after saving settings in admin.
 const getSeoSettings = unstable_cache(
@@ -50,27 +50,23 @@ export async function generateMetadata() {
     description,
     applicationName: brandName,
     keywords: [
-      "women's clothing",
-      "women's fashion boutique",
-      "ethnic wear for women",
+      "women's ethnic fashion",
+      'luxury fashion boutique',
+      'sarees online',
       'salwar set online',
       'kurtis online',
       'nighties collection',
-      'boutique shopping Tiruvannamalai',
-      'women fashion store Tamil Nadu',
-      'Jai Womens World',
+      'indian ethnic wear',
+      'ZIA TRENDS',
     ],
     authors: [{ name: brandName, url: SITE_URL }],
     creator: brandName,
     publisher: brandName,
     category: 'fashion',
     icons: {
-      icon: [
-        { url: '/favicon.ico' },
-        { url: '/Jai-logo.jpeg', type: 'image/jpeg' },
-      ],
-      shortcut: ['/favicon.ico'],
-      apple: [{ url: '/Jai-logo.jpeg' }],
+      icon: [{ url: '/logo.png', type: 'image/png' }],
+      shortcut: ['/logo.png'],
+      apple: [{ url: '/logo.png' }],
     },
     alternates: {
       canonical: '/',
@@ -98,7 +94,7 @@ export async function generateMetadata() {
           url: DEFAULT_OG_IMAGE,
           width: 800,
           height: 800,
-          alt: `${brandName} - Premium Women's Fashion Boutique`,
+          alt: `${brandName} — Let's Set the Trend!`,
         },
       ],
     },
@@ -122,10 +118,10 @@ export async function generateMetadata() {
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#FFF4F3',
+  themeColor: '#FFFFFF',
 };
 
-// Structured data (JSON-LD) for Google search indexation
+// Structured data (JSON-LD)
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -134,7 +130,7 @@ const jsonLd = {
       '@id': `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
-      logo: `${SITE_URL}/Jai-logo.jpeg`,
+      logo: `${SITE_URL}/logo.png`,
       contactPoint: {
         '@type': 'ContactPoint',
         telephone: '+91-9500381414',
@@ -156,7 +152,7 @@ const jsonLd = {
       '@id': `${SITE_URL}/#store`,
       name: SITE_NAME,
       url: SITE_URL,
-      image: `${SITE_URL}/Jai-logo.jpeg`,
+      image: `${SITE_URL}/logo.png`,
       telephone: '+91-9500381414',
       email: 'jaiwomensworld@gmail.com',
       priceRange: '₹₹',
@@ -176,18 +172,17 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en-IN">
       <head>
-        <link rel="icon" href="/icon.png?v=3" type="image/png" sizes="192x192" />
-        <link rel="icon" href="/Jai-logo.jpeg?v=3" type="image/jpeg" />
-        <link rel="shortcut icon" href="/Jai-logo.jpeg?v=3" type="image/jpeg" />
-        <link rel="apple-touch-icon" href="/icon.png?v=3" />
+        <link rel="icon" href="/logo.png" type="image/png" />
+        <link rel="shortcut icon" href="/logo.png" type="image/png" />
+        <link rel="apple-touch-icon" href="/logo.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="font-body antialiased selection:bg-[#B02F5E] selection:text-white">
+      <body className="font-body antialiased bg-white text-[#292329] selection:bg-[#F8EDF1] selection:text-[#871C45]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -209,18 +204,18 @@ export default function RootLayout({ children }) {
             style: {
               fontFamily: 'var(--font-body)',
               background: '#FFFFFF',
-              color: '#171717',
-              border: '1px solid #F5D5DB',
-              borderRadius: '6px',
+              color: '#292329',
+              border: '1px solid #EDE7E8',
+              borderRadius: '12px',
               fontSize: '13px',
               fontWeight: '500',
-              boxShadow: '0 8px 24px rgba(18,35,63,0.08)',
+              boxShadow: '0 8px 24px rgba(41,35,41,0.08)',
             },
             success: {
-              iconTheme: { primary: '#B02F5E', secondary: '#FFFFFF' },
+              iconTheme: { primary: '#27845A', secondary: '#FFFFFF' },
             },
             error: {
-              iconTheme: { primary: '#C2384F', secondary: '#FFFFFF' },
+              iconTheme: { primary: '#C03945', secondary: '#FFFFFF' },
             },
           }}
         />

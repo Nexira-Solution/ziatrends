@@ -85,6 +85,34 @@ function sanitizeLiveStreams(ls) {
   return out;
 }
 
+const ALLOWED_TRUST_ICONS = new Set([
+  'truck',
+  'shield-check',
+  'refresh-cw',
+  'headset',
+  'sparkles',
+  'badge-check',
+  'package',
+  'lock',
+  'heart'
+]);
+
+function sanitizeTrustBenefits(list) {
+  if (!Array.isArray(list)) return [];
+  const out = [];
+  for (const item of list) {
+    const title = String(item?.title || '').trim().slice(0, 60);
+    if (!title) continue;
+    const rawIcon = String(item?.icon || 'shield-check').trim().toLowerCase();
+    out.push({
+      title,
+      icon: ALLOWED_TRUST_ICONS.has(rawIcon) ? rawIcon : 'shield-check',
+      enabled: item?.enabled !== false
+    });
+  }
+  return out.slice(0, 8);
+}
+
 export async function GET() {
   await dbConnect();
   let settings = await Settings.findOne({ key: 'global' });
@@ -99,8 +127,11 @@ export const PUT = requireAdmin(async (req) => {
   if ('internationalShipping' in body) body.internationalShipping = sanitizeInternationalShipping(body.internationalShipping);
   if ('wholesaleTiers' in body) body.wholesaleTiers = sanitizeWholesaleTiers(body.wholesaleTiers);
   if ('liveStreams' in body) body.liveStreams = sanitizeLiveStreams(body.liveStreams);
+  if ('trustBenefits' in body) body.trustBenefits = sanitizeTrustBenefits(body.trustBenefits);
   const settings = await Settings.findOneAndUpdate({ key: 'global' }, body, { new: true, upsert: true });
   revalidatePath('/'); // homepage uses ISR (600s), so refresh it right away
+  revalidatePath('/about');
+  revalidatePath('/product/[slug]', 'page');
   return NextResponse.json({ settings });
 });
 

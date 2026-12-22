@@ -7,11 +7,12 @@ import Category from '@/models/Category';
 import BannerCarousel from '@/components/BannerCarousel';
 import CategoryShowcase from '@/components/home/CategoryShowcase';
 import Reveal from '@/components/Reveal';
-import { LotusDivider, SilkWaves } from '@/components/Decor';
+import { LotusDivider } from '@/components/Decor';
 import ProductCard from '@/components/ProductCard';
 import ReviewSection from '@/components/ReviewSection';
 import Reel from '@/models/Reel';
 import ReelsSection from '@/components/ReelsSection';
+import Settings from '@/models/Settings';
 
 import Link from 'next/link';
 import Image from 'next/image';
@@ -19,12 +20,9 @@ import { formatINR } from '@/lib/utils';
 import { toCardProduct } from '@/lib/cardProduct';
 import {
   ArrowRight,
-  Sparkles,
-  Tag,
   ShieldCheck,
   Truck,
   HeartHandshake,
-  CheckCircle,
 } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
@@ -32,7 +30,7 @@ export const dynamic = 'force-dynamic';
 const FEATURED_LIMIT = 8;
 const REELS_LIMIT = 10;
 
-// Rich Sample Products for Jai Womens World Boutique
+// Sample products shown only while the database has no products yet
 const SAMPLE_PRODUCTS = [
   {
     _id: 'sample-p1',
@@ -44,8 +42,8 @@ const SAMPLE_PRODUCTS = [
     isBestSeller: true,
     variants: [
       {
-        sku: 'JWW-KURTI-01',
-        title: 'Rose Wine',
+        sku: 'ZT-KURTI-01',
+        title: 'Burgundy Wine',
         price: 799,
         originalPrice: 1299,
         images: [
@@ -65,7 +63,7 @@ const SAMPLE_PRODUCTS = [
     isTopSeller: true,
     variants: [
       {
-        sku: 'JWW-KURTI-02',
+        sku: 'ZT-KURTI-02',
         title: 'Sage Green',
         price: 549,
         originalPrice: 899,
@@ -86,8 +84,8 @@ const SAMPLE_PRODUCTS = [
     isBestSeller: true,
     variants: [
       {
-        sku: 'JWW-SALWAR-01',
-        title: 'Powder Blue',
+        sku: 'ZT-SALWAR-01',
+        title: 'Ivory Gold',
         price: 1299,
         originalPrice: 1999,
         images: [
@@ -107,8 +105,8 @@ const SAMPLE_PRODUCTS = [
     isTopSeller: true,
     variants: [
       {
-        sku: 'JWW-NIGHTY-01',
-        title: 'Blush Pink',
+        sku: 'ZT-NIGHTY-01',
+        title: 'Rose Blush',
         price: 399,
         originalPrice: 650,
         images: [
@@ -127,8 +125,8 @@ const SAMPLE_PRODUCTS = [
     soldCount: 74,
     variants: [
       {
-        sku: 'JWW-SET-01',
-        title: 'Ivory Navy',
+        sku: 'ZT-SET-01',
+        title: 'Classic Ivory',
         price: 999,
         originalPrice: 1499,
         images: [
@@ -147,8 +145,8 @@ const SAMPLE_PRODUCTS = [
     soldCount: 115,
     variants: [
       {
-        sku: 'JWW-KURTI-03',
-        title: 'Rust Terracotta',
+        sku: 'ZT-KURTI-03',
+        title: 'Royal Maroon',
         price: 849,
         originalPrice: 1350,
         images: [
@@ -167,8 +165,8 @@ const SAMPLE_PRODUCTS = [
     soldCount: 65,
     variants: [
       {
-        sku: 'JWW-KURTI-04',
-        title: 'Indigo Blue',
+        sku: 'ZT-KURTI-04',
+        title: 'Heritage Gold',
         price: 649,
         originalPrice: 999,
         images: [
@@ -187,8 +185,8 @@ const SAMPLE_PRODUCTS = [
     soldCount: 92,
     variants: [
       {
-        sku: 'JWW-SALWAR-02',
-        title: 'Mustard Gold',
+        sku: 'ZT-SALWAR-02',
+        title: 'Champagne Gold',
         price: 1149,
         originalPrice: 1750,
         images: [
@@ -200,8 +198,6 @@ const SAMPLE_PRODUCTS = [
   },
 ];
 
-// Sample pieces shown only while the database has no products yet.
-// Reshaped so the new product card gets colours, sizes and compare-at prices.
 const SAMPLE_SIZES = ['S', 'M', 'L', 'XL'].map((size, i) => ({ size, stock: [6, 9, 4, 2][i] }));
 const SAMPLE_SILK_SAREE = {
   _id: 'sample-saree',
@@ -213,9 +209,9 @@ const SAMPLE_SILK_SAREE = {
   description: 'Elegant silk cotton saree with traditional zari border.',
   isBestSeller: true,
   variants: [
-    { _id: 'sv1', color: 'Rose', colorHex: '#F28AA0', price: 2099, compareAtPrice: 2999, images: ['/images/hero/hero-model.jpg'], sizes: [{ size: 'Free', stock: 3 }] },
-    { _id: 'sv2', color: 'Purple', colorHex: '#8E3A8F', price: 2099, compareAtPrice: 2999, images: ['/images/hero/hero-model.jpg'], sizes: [{ size: 'Free', stock: 3 }] },
-    { _id: 'sv3', color: 'Navy', colorHex: '#12233F', price: 2099, compareAtPrice: 2999, images: ['/images/hero/hero-model.jpg'], sizes: [{ size: 'Free', stock: 3 }] },
+    { _id: 'sv1', color: 'Burgundy', colorHex: '#871C45', price: 2099, compareAtPrice: 2999, images: ['/images/hero/hero-model.jpg'], sizes: [{ size: 'Free', stock: 3 }] },
+    { _id: 'sv2', color: 'Gold', colorHex: '#D5A64A', price: 2099, compareAtPrice: 2999, images: ['/images/hero/hero-model.jpg'], sizes: [{ size: 'Free', stock: 3 }] },
+    { _id: 'sv3', color: 'Maroon', colorHex: '#681331', price: 2099, compareAtPrice: 2999, images: ['/images/hero/hero-model.jpg'], sizes: [{ size: 'Free', stock: 3 }] },
   ],
 };
 const SAMPLE_PRODUCTS_READY = [
@@ -238,7 +234,7 @@ const SAMPLE_PRODUCTS_READY = [
 async function getData() {
   try {
     await dbConnect();
-    const [banners, newArrivals, reviews, combos, categories, reels] = await Promise.all([
+    const [banners, newArrivals, reviews, combos, categories, reels, settings] = await Promise.all([
       Banner.find({ isActive: true }).sort({ sortOrder: 1 }).lean(),
       Product.find({ isActive: true, isActiveSeller: true })
         .sort({ createdAt: -1 })
@@ -252,6 +248,7 @@ async function getData() {
         .populate('product', 'name slug')
         .limit(REELS_LIMIT)
         .lean(),
+      Settings.findOne({ key: 'global' }).select('aboutBanner storeName tagline').lean(),
     ]);
 
     return JSON.parse(
@@ -262,6 +259,7 @@ async function getData() {
         combos,
         categories,
         reels,
+        settings: settings || {},
       })
     );
   } catch (err) {
@@ -273,6 +271,7 @@ async function getData() {
       combos: [],
       categories: [],
       reels: [],
+      settings: {},
     };
   }
 }
@@ -285,43 +284,56 @@ export default async function HomePage() {
     combos: dbCombos,
     categories: plainCategories,
     reels,
+    settings = {},
   } = await getData();
 
-  // Use dynamic products if in DB, otherwise use authentic sample boutique products
+  const aboutBanner = {
+    eyebrow: settings?.aboutBanner?.eyebrow || 'The House of ZIA',
+    heading: settings?.aboutBanner?.heading || 'Crafted with devotion, designed for',
+    highlight: settings?.aboutBanner?.highlight || 'modern grace',
+    description:
+      settings?.aboutBanner?.description ||
+      'At ZIA TRENDS every piece is chosen with discernment — breezy daily cottons, graceful rayon flares, festive salwar ensembles and timeless sarees delivered with care to your doorstep.',
+    image: settings?.aboutBanner?.image || '/images/hero/hero-model.jpg',
+    ctaText: settings?.aboutBanner?.ctaText || 'Read Our Story',
+    ctaHref: settings?.aboutBanner?.ctaHref || '/about',
+  };
+
   const displayProducts = dbArrivals && dbArrivals.length > 0 ? dbArrivals : SAMPLE_PRODUCTS_READY;
   const displayCombos = dbCombos || [];
 
   return (
-    <div className="overflow-x-hidden bg-[#FFF4F3]">
-      {/* ── HERO (admin banners if any, otherwise the built-in landing hero) ── */}
+    <div className="overflow-x-hidden bg-white">
+      {/* ── HERO (admin banners if any, otherwise the luxury editorial hero) ── */}
       <BannerCarousel banners={banners} watchHref={reels?.length ? '#reels' : '/combo'} />
 
-      {/* ── SHOP BY CATEGORY (clothesline) ── */}
+      {/* ── CATEGORY SHOWCASE (arched editorial gallery) ── */}
       <CategoryShowcase categories={plainCategories} />
 
-      {/* ── NEW ARRIVALS ── */}
-      <section className="relative py-16 sm:py-24 bg-gradient-to-b from-[#FFF4F3] via-white to-[#FFF4F3]">
+      {/* ── NEW ARRIVALS / FEATURED COLLECTION ── */}
+      <section className="relative py-16 sm:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="text-center mb-12 sm:mb-16">
-            <h2 className="font-display font-bold text-3xl sm:text-5xl text-[#12233F]">
-              Fresh <span className="text-[#B02F5E]">Arrivals</span>
+            <span className="section-eyebrow block mb-2">New Season</span>
+            <h2 className="font-heading font-bold text-3xl sm:text-5xl text-[#262025]">
+              Fresh <span className="text-[#871C45]">Arrivals</span>
             </h2>
-            <LotusDivider className="mt-3" />
-            <p className="mt-3 text-sm sm:text-base text-[#7B5D69] max-w-md mx-auto">
-              Hover or tap any piece to pick a colour and size, then add it straight to your bag.
+            <LotusDivider className="mt-4" />
+            <p className="mt-3 text-sm sm:text-base text-[#777078] max-w-md mx-auto">
+              Refined silhouettes curated to celebrate every moment with effortless grace.
             </p>
           </Reveal>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-12">
-            {displayProducts.map((p, i) => (
-              <ProductCard key={p._id} product={toCardProduct(p)} priority={i < 4} />
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-0 gap-y-6 sm:gap-y-10">
+            {displayProducts.map((p) => (
+              <ProductCard key={p._id} product={toCardProduct(p)} />
             ))}
           </div>
 
           <div className="mt-14 text-center">
-            <Link href="/products" className="btn-primary group text-base">
+            <Link href="/products" className="btn-primary group text-xs sm:text-[13px] uppercase tracking-[0.16em]">
               <span>Explore All Collections</span>
-              <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+              <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
         </div>
@@ -329,15 +341,16 @@ export default async function HomePage() {
 
       {/* ── COMBO OFFERS ── */}
       {displayCombos?.length > 0 && (
-        <section className="relative py-16 sm:py-24 bg-gradient-to-b from-[#FFF4F3] via-[#FCE4E8] to-[#FFF4F3]">
+        <section className="relative py-16 sm:py-24 bg-white border-t border-[#EDE7E8]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <Reveal className="text-center mb-12">
-              <h2 className="font-display font-bold text-3xl sm:text-5xl text-[#12233F]">
-                Combo <span className="text-[#B02F5E]">Offers</span>
+              <span className="section-eyebrow block mb-2">Thoughtful Pairings</span>
+              <h2 className="font-heading font-bold text-3xl sm:text-5xl text-[#262025]">
+                Combo <span className="text-[#871C45]">Collections</span>
               </h2>
-              <LotusDivider className="mt-3" />
-              <p className="mt-3 text-sm sm:text-base text-[#7B5D69] max-w-md mx-auto">
-                Buy together and save more on our favourite pairings.
+              <LotusDivider className="mt-4" />
+              <p className="mt-3 text-sm sm:text-base text-[#777078] max-w-md mx-auto">
+                Curated looks bundled together for elevated style and exclusive savings.
               </p>
             </Reveal>
 
@@ -358,9 +371,9 @@ export default async function HomePage() {
                   <Link
                     key={c._id}
                     href={`/combo/${c.slug}`}
-                    className="group flex flex-col overflow-hidden rounded-[26px] bg-white gold-frame shadow-hanger transition-all duration-500 hover:-translate-y-1.5 hover:shadow-glow"
+                    className="group flex flex-col overflow-hidden rounded-[16px] bg-white border border-[#EDE7E8] hover:border-[#D5A64A] shadow-[0_6px_24px_rgba(40,20,30,0.04)] hover:shadow-[0_14px_34px_-10px_rgba(40,20,30,0.1)] transition-all duration-300 hover:-translate-y-1"
                   >
-                    <div className="relative aspect-[16/11] overflow-hidden bg-[#FCE4E8]">
+                    <div className="relative aspect-[16/11] overflow-hidden bg-[#FBF8F8]">
                       {cover ? (
                         <img
                           src={cover}
@@ -370,11 +383,10 @@ export default async function HomePage() {
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-sm text-[#7B5D69]">Combo set</div>
+                        <div className="w-full h-full flex items-center justify-center text-sm text-[#777078]">Combo set</div>
                       )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#4A0F28]/35 to-transparent" />
                       {savings > 0 && (
-                        <span className="absolute top-3 left-3 rounded-full bg-gradient-to-br from-[#8A2048] to-[#5C1330] px-3.5 py-1.5 text-xs font-bold text-white shadow-lg">
+                        <span className="absolute top-3 left-3 rounded-full bg-[#F9EFF3] border border-[#871C45]/15 px-3 py-1 text-[11px] font-semibold text-[#871C45] shadow-sm">
                           Save {formatINR(savings)}
                         </span>
                       )}
@@ -382,23 +394,23 @@ export default async function HomePage() {
 
                     <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
                       <div>
-                        <h3 className="font-display font-bold text-xl text-[#12233F] group-hover:text-[#B02F5E] transition-colors">
+                        <h3 className="font-heading font-semibold text-lg sm:text-xl text-[#262025] group-hover:text-[#871C45] transition-colors">
                           {c.name}
                         </h3>
                         {c.description && (
-                          <p className="mt-1.5 text-sm text-[#7B5D69] line-clamp-2">{c.description}</p>
+                          <p className="mt-1.5 text-sm text-[#777078] line-clamp-2">{c.description}</p>
                         )}
                       </div>
 
-                      <div className="mt-5 flex items-center justify-between">
+                      <div className="mt-5 pt-4 border-t border-[#F1EBED] flex items-center justify-between">
                         <div className="flex items-baseline gap-2">
-                          <span className="font-display font-bold text-2xl text-[#6B1838]">{formatINR(displayPrice)}</span>
+                          <span className="font-body font-bold text-xl text-[#871C45]">{formatINR(displayPrice)}</span>
                           {originalPrice > displayPrice && (
-                            <span className="text-sm text-[#7B5D69] line-through">{formatINR(originalPrice)}</span>
+                            <span className="text-sm text-[#777078] line-through">{formatINR(originalPrice)}</span>
                           )}
                         </div>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#FCE4E8] px-4 py-2 text-sm font-semibold text-[#8A2048] transition-colors group-hover:bg-[#B02F5E] group-hover:text-white">
-                          View pack <ArrowRight size={15} />
+                        <span className="inline-flex items-center gap-1 text-xs uppercase tracking-[0.12em] font-semibold text-[#871C45] group-hover:text-[#681331]">
+                          View Set <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
                         </span>
                       </div>
                     </div>
@@ -410,63 +422,50 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* ── STORY / PROMISES ── */}
-      <section className="relative py-16 sm:py-24 bg-white overflow-hidden">
+      {/* ── BRAND STORY BANNER (40vh, dynamic from Site Settings) ── */}
+      <section className="relative py-10 sm:py-14 bg-white border-t border-[#EDE7E8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            <Reveal className="lg:col-span-6 order-2 lg:order-1 space-y-6 text-center lg:text-left">
-              <h2 className="font-display font-bold text-3xl sm:text-5xl leading-[1.1] text-[#12233F]">
-                Crafted with devotion,
-                <br />
-                designed for <span className="text-[#B02F5E]">modern grace</span>
+          <div className="relative w-full h-[40vh] min-h-[300px] sm:min-h-[320px] rounded-[20px] sm:rounded-[28px] overflow-hidden border border-[#D5A64A]/45 shadow-[0_18px_46px_-18px_rgba(41,35,41,0.22)]">
+            {/* Background Image (editable in Admin → Settings) */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={aboutBanner.image}
+              alt={aboutBanner.eyebrow}
+              className="absolute inset-0 w-full h-full object-cover object-center"
+            />
+            {/* Refined burgundy-maroon readable overlay */}
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(90deg, rgba(41,14,26,0.82) 0%, rgba(135,28,69,0.62) 52%, rgba(41,14,26,0.25) 100%)',
+              }}
+              aria-hidden="true"
+            />
+
+            {/* Banner Content */}
+            <div className="relative z-10 h-full flex flex-col justify-center px-6 sm:px-12 lg:px-16 max-w-2xl">
+              <span className="text-[11px] uppercase tracking-[0.26em] font-semibold text-[#F1D79B] block mb-2.5">
+                {aboutBanner.eyebrow}
+              </span>
+              <h2 className="font-bold text-2xl sm:text-4xl lg:text-[42px] leading-[1.12] text-white">
+                {aboutBanner.heading}{' '}
+                <span className="text-[#F1D79B]">{aboutBanner.highlight}</span>
               </h2>
-              <p className="text-base leading-relaxed text-[#7B5D69] max-w-xl mx-auto lg:mx-0">
-                At Jai Womens World every piece is chosen with care: breezy daily cottons, graceful rayon flares,
-                festive salwar suits and silk sarees, all from our Tiruvannamalai boutique to your doorstep.
+              <div className="h-px w-14 bg-[#D5A64A] my-3.5" />
+              <p className="text-xs sm:text-sm md:text-[15px] leading-relaxed text-white/90 line-clamp-3">
+                {aboutBanner.description}
               </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 text-left">
-                {[
-                  { Icon: ShieldCheck, t: 'Quality checked', d: 'Hand-inspected stitching and fabric.' },
-                  { Icon: Truck, t: 'Ships across India', d: 'Reliable couriers to your door.' },
-                  { Icon: HeartHandshake, t: 'WhatsApp help', d: 'Real people to help with sizing.' },
-                ].map(({ Icon, t, d }) => (
-                  <div key={t} className="rounded-3xl bg-[#FFF4F3] border border-[#F5D5DB] p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-card">
-                    <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-[#F6D573] to-[#D9A441] text-[#4A0F28]">
-                      <Icon size={20} />
-                    </span>
-                    <h3 className="mt-3 font-display font-bold text-[15px] text-[#12233F]">{t}</h3>
-                    <p className="mt-1 text-[13px] text-[#7B5D69]">{d}</p>
-                  </div>
-                ))}
+              <div className="mt-5">
+                <Link
+                  href={aboutBanner.ctaHref}
+                  className="inline-flex items-center gap-2 rounded-[10px] bg-white hover:bg-[#F8EDF1] text-[#871C45] px-5 py-2.5 text-xs uppercase tracking-[0.14em] font-semibold border border-[#F1D79B] transition-colors shadow-sm"
+                >
+                  <span>{aboutBanner.ctaText}</span>
+                  <ArrowRight size={14} />
+                </Link>
               </div>
-
-              <Link href="/about" className="inline-flex items-center gap-2 font-semibold text-[#B02F5E] hover:text-[#12233F] transition-colors">
-                Read our story <ArrowRight size={16} />
-              </Link>
-            </Reveal>
-
-            <Reveal className="lg:col-span-6 order-1 lg:order-2 flex justify-center" delay={120}>
-              <div className="relative w-[78%] max-w-[380px]">
-                <div className="absolute -inset-4 rounded-t-[999px] rounded-b-[36px] bg-gradient-to-b from-[#F6D573]/70 to-transparent blur-sm" aria-hidden="true" />
-                <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[30px] gold-frame shadow-hanger" style={{ borderWidth: 3 }}>
-                  <Image
-                    src="/images/categories/kurtis.jpg"
-                    alt="Woman in a navy embroidered kurti"
-                    fill
-                    sizes="(max-width:1024px) 80vw, 380px"
-                    className="object-cover object-top"
-                  />
-                </div>
-                <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 z-20 flex justify-center w-max max-w-[92vw]">
-                  <div className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-[#12233F] px-4 py-2 sm:px-6 sm:py-2.5 text-white shadow-xl animate-float border border-[#F6D573]/30">
-                    <span className="font-display font-bold text-xs sm:text-base tracking-wide text-white">Jai Womens World</span>
-                    <span className="mx-1.5 text-xs sm:text-sm text-[#F6D573]/80">•</span>
-                    <span className="text-[11px] sm:text-sm text-[#F6D573] font-medium tracking-normal">Tiruvannamalai</span>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
+            </div>
           </div>
         </div>
       </section>
@@ -480,6 +479,35 @@ export default async function HomePage() {
           <ReelsSection reels={reels} />
         </div>
       )}
+
+      {/* ── FINAL EDITORIAL CTA ── */}
+      <section className="py-20 sm:py-28 bg-white border-t border-[#EDE7E8]">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8 text-center">
+          <span className="section-eyebrow block mb-3">Elevate Your Wardrobe</span>
+          <h2 className="font-display font-semibold text-4xl sm:text-5xl lg:text-6xl text-[#262025] leading-tight">
+            Ready to Set the <span className="italic text-[#871C45]">Trend?</span>
+          </h2>
+          <LotusDivider className="my-5" />
+          <p className="text-sm sm:text-base text-[#777078] max-w-lg mx-auto leading-relaxed mb-9">
+            Explore our complete range of sarees, kurtis, salwar sets and curated combos crafted for modern Indian elegance.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              href="/products"
+              className="btn-primary w-full sm:w-auto text-xs sm:text-[13px] uppercase tracking-[0.16em]"
+            >
+              <span>Shop All Collections</span>
+              <ArrowRight size={15} />
+            </Link>
+            <Link
+              href="/combo"
+              className="btn-secondary w-full sm:w-auto text-xs sm:text-[13px] uppercase tracking-[0.16em]"
+            >
+              <span>View Combo Offers</span>
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

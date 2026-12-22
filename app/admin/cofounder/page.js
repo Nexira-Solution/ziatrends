@@ -6,13 +6,13 @@ import remarkGfm from 'remark-gfm';
 import { Mic, Send, Square, Volume2, VolumeX, Headphones, Sparkles } from 'lucide-react';
 
 // Same tokens as AdminShell
-const INK = '#172A29';
+const INK = '#262025';
 const INK_SOFT = '#6B7C7A';
-const TEAL = '#064E4A';
-const GOLD = '#C49A45';
+const TEAL = '#871C45';
+const GOLD = '#D5A64A';
 const WASH = '#F5EFE0';
-const LINE = '#E7DCC5';
-const PAPER = '#FFFDF5';
+const LINE = '#EDE7E8';
+const PAPER = '#FFFFFF';
 
 const LANGS = [
   { code: 'en-IN', label: 'English' },

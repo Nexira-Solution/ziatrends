@@ -22,17 +22,17 @@ export default function ProductReviewsSection({ product, initialReviews = [] }) 
       : null;
 
   return (
-    <section className="mt-16 sm:mt-24 border-t border-[#F5D5DB] pt-12 sm:pt-16">
+    <section className="mt-16 sm:mt-24 border-t border-[#EDE7E8] pt-12 sm:pt-16">
       {/* Section Header & Rating Summary */}
-      <div className="bg-white rounded-2xl border border-[#F5D5DB] p-6 sm:p-8 shadow-card">
-        <div className="pb-6 border-b border-[#F5D5DB]">
-          <span className="text-[10.5px] uppercase tracking-[0.2em] font-semibold text-[#B02F5E] block mb-1">
+      <div className="bg-white rounded-2xl border border-[#EDE7E8] p-6 sm:p-8 shadow-card">
+        <div className="pb-6 border-b border-[#EDE7E8]">
+          <span className="text-[10.5px] uppercase tracking-[0.2em] font-semibold text-[#871C45] block mb-1">
             Verified Feedback
           </span>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#12233F]">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#871C45]">
             Customer Reviews
           </h2>
-          <p className="text-xs sm:text-sm text-[#7B5D69] mt-1 font-light">
+          <p className="text-xs sm:text-sm text-[#777078] mt-1 font-light">
             Real opinions and experiences from customers who ordered this item.
           </p>
         </div>
@@ -42,10 +42,10 @@ export default function ProductReviewsSection({ product, initialReviews = [] }) 
           {approvedCount > 0 ? (
             <div className="flex items-center gap-4">
               <div className="text-center sm:text-left">
-                <span className="font-display text-4xl sm:text-5xl font-bold text-[#12233F]">
+                <span className="font-display text-4xl sm:text-5xl font-bold text-[#871C45]">
                   {avgRating}
                 </span>
-                <span className="text-xs text-[#7B5D69] ml-1">/ 5</span>
+                <span className="text-xs text-[#777078] ml-1">/ 5</span>
               </div>
               <div>
                 <div className="flex items-center gap-1 mb-1">
@@ -55,34 +55,34 @@ export default function ProductReviewsSection({ product, initialReviews = [] }) 
                       size={16}
                       className={
                         i < Math.round(Number(avgRating))
-                          ? 'fill-[#D9A441] text-[#D9A441]'
-                          : 'text-[#F5D5DB]'
+                          ? 'fill-[#D5A64A] text-[#D5A64A]'
+                          : 'text-[#EDE7E8]'
                       }
                     />
                   ))}
                 </div>
-                <p className="text-xs text-[#7B5D69]">
+                <p className="text-xs text-[#777078]">
                   Based on {approvedCount} {approvedCount === 1 ? 'review' : 'reviews'}
                 </p>
               </div>
             </div>
           ) : (
-            <div className="flex items-center gap-3 text-[#7B5D69]">
-              <div className="w-10 h-10 rounded-full bg-[#FFF4F3] border border-[#F5D5DB] flex items-center justify-center text-[#B02F5E] shrink-0">
+            <div className="flex items-center gap-3 text-[#777078]">
+              <div className="w-10 h-10 rounded-full bg-[#FFFFFF] border border-[#EDE7E8] flex items-center justify-center text-[#871C45] shrink-0">
                 <Star size={18} />
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#12233F]">No ratings yet</p>
-                <p className="text-xs text-[#7B5D69]">
+                <p className="text-sm font-semibold text-[#871C45]">No ratings yet</p>
+                <p className="text-xs text-[#777078]">
                   0 reviews. Be the first to review once your order is delivered!
                 </p>
               </div>
             </div>
           )}
 
-          <div className="hidden sm:block h-10 w-px bg-[#F5D5DB]" />
+          <div className="hidden sm:block h-10 w-px bg-[#EDE7E8]" />
 
-          <div className="flex items-center gap-2 text-xs text-[#7B5D69]">
+          <div className="flex items-center gap-2 text-xs text-[#777078]">
             <ShieldCheck size={16} className="text-emerald-700 shrink-0" />
             <span>Reviews are verified exclusively from delivered customer purchases.</span>
           </div>
@@ -105,14 +105,14 @@ export default function ProductReviewsSection({ product, initialReviews = [] }) 
               return (
                 <div
                   key={r._id}
-                  className="bg-white rounded-xl border border-[#F5D5DB] p-5 sm:p-6 shadow-card hover:shadow-md transition-shadow flex flex-col justify-between"
+                  className="bg-white rounded-xl border border-[#EDE7E8] p-5 sm:p-6 shadow-card hover:shadow-md transition-shadow flex flex-col justify-between"
                 >
                   <div className="space-y-3">
                     {/* Review Header: User & Verified Badge */}
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5">
                         {r.customerAvatar ? (
-                          <div className="relative w-8 h-8 rounded-full overflow-hidden border border-[#F5D5DB] shrink-0">
+                          <div className="relative w-8 h-8 rounded-full overflow-hidden border border-[#EDE7E8] shrink-0">
                             <Image
                               src={r.customerAvatar}
                               alt={r.customerName}
@@ -121,13 +121,13 @@ export default function ProductReviewsSection({ product, initialReviews = [] }) 
                             />
                           </div>
                         ) : (
-                          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#12233F] to-[#B02F5E] text-white flex items-center justify-center font-bold text-xs uppercase shadow-xs shrink-0">
+                          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#871C45] to-[#871C45] text-white flex items-center justify-center font-bold text-xs uppercase shadow-xs shrink-0">
                             {r.customerName?.[0] || 'C'}
                           </div>
                         )}
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-semibold text-xs sm:text-sm text-[#12233F]">
+                            <span className="font-semibold text-xs sm:text-sm text-[#871C45]">
                               {r.customerName}
                             </span>
                             {r.isVerifiedPurchase && (
@@ -137,7 +137,7 @@ export default function ProductReviewsSection({ product, initialReviews = [] }) 
                             )}
                           </div>
                           {dateStr && (
-                            <span className="text-[10.5px] text-[#7B5D69] block">{dateStr}</span>
+                            <span className="text-[10.5px] text-[#777078] block">{dateStr}</span>
                           )}
                         </div>
                       </div>
@@ -150,8 +150,8 @@ export default function ProductReviewsSection({ product, initialReviews = [] }) 
                             size={13}
                             className={
                               i < r.rating
-                                ? 'fill-[#D9A441] text-[#D9A441]'
-                                : 'text-[#F5D5DB]'
+                                ? 'fill-[#D5A64A] text-[#D5A64A]'
+                                : 'text-[#EDE7E8]'
                             }
                           />
                         ))}
@@ -160,13 +160,13 @@ export default function ProductReviewsSection({ product, initialReviews = [] }) 
 
                     {/* Title */}
                     {r.title && (
-                      <h4 className="font-display font-semibold text-sm sm:text-base text-[#12233F]">
+                      <h4 className="font-display font-semibold text-sm sm:text-base text-[#871C45]">
                         {r.title}
                       </h4>
                     )}
 
                     {/* Comment */}
-                    <p className="text-xs sm:text-sm text-[#7B5D69] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#777078] leading-relaxed">
                       {r.comment}
                     </p>
 
@@ -178,7 +178,7 @@ export default function ProductReviewsSection({ product, initialReviews = [] }) 
                             key={imgIdx}
                             type="button"
                             onClick={() => setLightboxImg(imgUrl)}
-                            className="relative w-14 h-14 rounded-lg overflow-hidden border border-[#F5D5DB] hover:border-[#B02F5E] transition-all hover:scale-105 active:scale-95 group/thumb"
+                            className="relative w-14 h-14 rounded-lg overflow-hidden border border-[#EDE7E8] hover:border-[#871C45] transition-all hover:scale-105 active:scale-95 group/thumb"
                             aria-label={`View photo ${imgIdx + 1}`}
                           >
                             <Image

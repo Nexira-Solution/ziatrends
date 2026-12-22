@@ -6,13 +6,13 @@ import { formatINR } from '@/lib/utils';
 import PrintButton from '@/components/PrintButton';
 import PrintStyles from '@/components/PrintStyles';
 
-// JAI WOMENS WORLD Brand Palette
-const INK = '#171717';
-const INK_SOFT = '#7B5D69';
-const PEACH_LIGHT = '#FCE4E8';
-const LINE = '#F5D5DB';
+// ZIA TRENDS Brand Palette
+const INK = '#262025';
+const INK_SOFT = '#777078';
+const PEACH_LIGHT = '#F9EFF3';
+const LINE = '#EDE7E8';
 const PAPER = '#FFFFFF';
-const SAGE = '#12233F';
+const SAGE = '#871C45';
 const FONT_SERIF = "var(--font-display), 'Cormorant Garamond', Georgia, serif";
 
 export default async function CourierBillPage({ params }) {
@@ -34,9 +34,9 @@ export default async function CourierBillPage({ params }) {
     );
   }
 
-  // Use the logo saved in settings, else fall back to a file in /public
-  const logoSrc = settings?.logoUrl || settings?.logo || '/Jai-logo.jpeg';
-  const storeName = settings?.storeName || 'Jai Womens World';
+  // Use the logo saved in settings, else fall back to /logo.png
+  const logoSrc = settings?.logoUrl || settings?.logo || '/logo.png';
+  const storeName = settings?.storeName || 'ZIA TRENDS';
 
   return (
     <>

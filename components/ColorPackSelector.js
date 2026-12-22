@@ -8,16 +8,16 @@ import ComboImageGallery from './ComboImageGallery';
 import { ShoppingBag, Zap, Ruler, Minus, Plus, PackageCheck, AlertCircle, ChevronDown } from 'lucide-react';
 import { piecesPerUnit } from '@/lib/comboPieces';
 
-// Palette: #064E4A #C49A45 #FFFDF5 #172A29 #E7DCC5
+// Palette: #871C45 #D5A64A #FFFFFF #262025 #EDE7E8
 // Keep in sync with the rest of the storefront.
-const INK = '#172A29';
+const INK = '#262025';
 const INK_SOFT = '#6B7C7A';
-const TEAL = '#064E4A';      // primary actions, prices, active states
-const GOLD = '#C49A45';      // small decorative accent only (gold text on cream is low contrast)
+const TEAL = '#871C45';      // primary actions, prices, active states
+const GOLD = '#D5A64A';      // small decorative accent only (gold text on cream is low contrast)
 const WASH = '#F5EFE0';      // light sand tint for selected / soft fills
-const LINE = '#E7DCC5';
-const PAPER = '#FFFDF5';
-const FONT_SERIF = "Georgia, 'Times New Roman', serif";
+const LINE = '#EDE7E8';
+const PAPER = '#FFFFFF';
+const FONT_SERIF = "var(--font-body), 'Outfit', sans-serif";
 
 const GENERIC_SIZE_CHART = [
   { size: 'S', chest: '34-36', waist: '28-30', length: '27' },

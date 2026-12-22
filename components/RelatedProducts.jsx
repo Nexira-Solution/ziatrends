@@ -7,13 +7,13 @@ import Reveal from '@/components/Reveal';
 import { LotusDivider } from '@/components/Decor';
 
 /**
- * "You may also like" rail: shows up to 4 related products.
+ * "You May Also Love." rail: shows up to 4 related products.
  * `items` must already be card-shaped (see lib/cardProduct.js).
  */
 export default function RelatedProducts({
   items = [],
-  title = 'You May Also Like',
-  subtitle = 'Handpicked pieces that go beautifully with this one',
+  title = 'You May Also Love.',
+  subtitle = 'Handpicked pieces curated to complement your selection',
   viewAllHref = '/products',
 }) {
   const displayItems = (items || []).slice(0, 4);
@@ -21,24 +21,23 @@ export default function RelatedProducts({
   if (!displayItems.length) return null;
 
   return (
-    <section className="relative mt-16 sm:mt-24" aria-labelledby="related-title">
+    <section className="relative mt-16 sm:mt-24 pt-12 border-t border-[#EDE7E8]" aria-labelledby="related-title">
       <Reveal className="text-center">
-        <h2 id="related-title" className="font-display font-bold text-3xl sm:text-4xl text-[#12233F]">
+        <span className="section-eyebrow block mb-2">Curated For You</span>
+        <h2 id="related-title" className="font-heading font-bold text-3xl sm:text-4xl text-[#292329]">
           {title}
         </h2>
         <LotusDivider className="mt-3" />
-        <p className="mt-2.5 text-sm sm:text-base text-[#7B5D69] max-w-md mx-auto">{subtitle}</p>
+        <p className="mt-2.5 text-sm text-[#777078] max-w-md mx-auto">{subtitle}</p>
       </Reveal>
 
       <div className="relative mt-10">
-        <div
-          className="no-scrollbar flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth px-1 pb-8 pt-2 -mx-1"
-        >
+        <div className="no-scrollbar flex gap-0 overflow-x-auto snap-x snap-mandatory scroll-smooth px-0 pb-6 pt-2">
           {displayItems.map((p) => (
             <div
               key={p._id}
               data-card
-              className="snap-start shrink-0 basis-[calc(50%-8px)] sm:basis-[calc(33.333%-16px)] lg:basis-[calc(25%-18px)]"
+              className="snap-start shrink-0 basis-1/2 lg:basis-1/4"
             >
               <ProductCard product={p} />
             </div>
@@ -46,13 +45,13 @@ export default function RelatedProducts({
         </div>
       </div>
 
-      <div className="mt-2 flex justify-center">
+      <div className="mt-4 flex justify-center">
         <Link
           href={viewAllHref}
-          className="group inline-flex items-center gap-2 rounded-full border-2 border-[#6B1838] px-7 py-3 font-semibold text-[#6B1838] transition-colors hover:bg-[#6B1838] hover:text-white"
+          className="btn-secondary group text-xs uppercase tracking-[0.16em]"
         >
-          View all products
-          <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+          <span>View All Products</span>
+          <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
         </Link>
       </div>
     </section>

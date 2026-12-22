@@ -37,14 +37,14 @@ export default function AddComboButton({ combo }) {
     <div className="flex gap-2.5 sm:gap-3">
       <button
         onClick={handleAddToCart}
-        className="flex-1 flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider py-3 px-3 rounded-full border border-[#12233F] text-[#12233F] bg-white hover:bg-[#FCE4E8] active:scale-[0.98] transition-all"
+        className="flex-1 flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider py-3 px-3 rounded-full border border-[#871C45] text-[#871C45] bg-white hover:bg-[#F9EFF3] active:scale-[0.98] transition-all"
       >
         <ShoppingBag size={16} strokeWidth={1.75} />
         Add to cart
       </button>
       <button
         onClick={handleBuyNow}
-        className="flex-1 flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider py-3 px-3 rounded-full text-white bg-[#12233F] hover:bg-[#B02F5E] shadow-sm active:scale-[0.98] transition-all"
+        className="flex-1 flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider py-3 px-3 rounded-full text-white bg-[#871C45] hover:bg-[#871C45] shadow-sm active:scale-[0.98] transition-all"
       >
         <Zap size={16} fill="currentColor" strokeWidth={0} />
         Buy now

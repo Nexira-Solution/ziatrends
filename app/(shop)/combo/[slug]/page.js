@@ -1,21 +1,22 @@
 export const dynamic = 'force-dynamic';
+import Link from 'next/link';
 import { dbConnect } from '@/lib/mongodb';
 import Combo from '@/models/Combo';
 import { formatINR } from '@/lib/utils';
 import AddComboButton from '@/components/AddComboButton';
 import ColorPackSelector from '@/components/ColorPackSelector';
 import ComboImageGallery from '@/components/ComboImageGallery';
-import { Package, Tag, CheckCircle2, RotateCcw, Shield } from 'lucide-react';
+import { Package, Tag, CheckCircle2, ChevronRight } from 'lucide-react';
 
-// JAI WOMENS WORLD Brand Palette
-const INK = '#171717';
-const INK_SOFT = '#7B5D69';
-const PEACH = '#D9A441';
-const PEACH_LIGHT = '#FCE4E8';
-const LINE = '#F5D5DB';
-const PAPER = '#FFF4F3';
-const SAGE = '#12233F';
-const FONT_SERIF = "var(--font-display), 'Cormorant Garamond', Georgia, serif";
+const INK = '#292329';
+const INK_SOFT = '#777078';
+const GOLD = '#D5A64A';
+const GOLD_DARK = '#AE7C28';
+const MAROON = '#871C45';
+const MAROON_LIGHT = '#F8EDF1';
+const LINE = '#EDE7E8';
+const PAPER = '#FFFFFF';
+const FONT_HEADING = "var(--font-heading), 'Playfair Display', Georgia, serif";
 
 export default async function ComboPage({ params }) {
   let combo = null;
@@ -30,7 +31,11 @@ export default async function ComboPage({ params }) {
   }
 
   if (!combo) {
-    return <div className="max-w-3xl mx-auto px-4 py-20 text-center text-sm" style={{ color: INK_SOFT }}>Combo not found.</div>;
+    return (
+      <div className="max-w-3xl mx-auto px-4 py-20 text-center text-sm bg-white" style={{ color: INK_SOFT }}>
+        Combo not found.
+      </div>
+    );
   }
 
   const plain = JSON.parse(JSON.stringify(combo));
@@ -47,100 +52,142 @@ export default async function ComboPage({ params }) {
   const savingsPct = bannerOriginal > 0 ? Math.round((bannerSavings / bannerOriginal) * 100) : 0;
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 pb-28 sm:pb-10" style={{ background: PAPER }}>
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12 pb-28 sm:pb-14 bg-white">
+      {/* Breadcrumb */}
+      <nav className="flex items-center gap-1.5 text-xs text-[#777078] mb-6" aria-label="Breadcrumb">
+        <Link href="/" className="hover:text-[#871C45] transition-colors">Home</Link>
+        <ChevronRight size={12} className="text-[#D5A64A]" />
+        <Link href="/combo" className="hover:text-[#871C45] transition-colors">Combo Collections</Link>
+        <ChevronRight size={12} className="text-[#D5A64A]" />
+        <span className="text-[#292329] font-medium truncate">{plain.name}</span>
+      </nav>
 
       {savingsPct > 0 && (
         <div
-          className="text-center text-xs py-2 mb-5 sm:mb-8"
-          style={{ color: SAGE, background: PEACH_LIGHT, borderRadius: '2px' }}
+          className="text-center text-xs font-medium py-2.5 px-4 mb-6 sm:mb-8 rounded-[10px] border border-[#871C45]/15"
+          style={{ color: MAROON, background: MAROON_LIGHT }}
         >
-          Limited combo offer — save {savingsPct}% when you bundle
+          Curated Bundle Offer — Save {savingsPct}% when you buy this combination
         </div>
       )}
 
       {isColorPack ? (
         <ColorPackSelector combo={plain} />
       ) : (
-        <div className="grid sm:grid-cols-2 gap-6 sm:gap-10">
-          <ComboImageGallery
-            images={plain.images}
-            alt={plain.name}
-            peachLight={PEACH_LIGHT}
-            line={LINE}
-            badge={
-              savingsPct > 0 && (
-                <div
-                  className="absolute top-3 left-3 text-xs px-2.5 py-1"
-                  style={{ background: SAGE, color: PAPER, borderRadius: '2px' }}
-                >
-                  {savingsPct}% off
-                </div>
-              )
-            }
-          />
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="md:col-span-6 lg:col-span-7">
+            <ComboImageGallery
+              images={plain.images}
+              alt={plain.name}
+              peachLight={MAROON_LIGHT}
+              line={LINE}
+              badge={
+                savingsPct > 0 && (
+                  <div className="absolute top-3 left-3 badge-sale">
+                    {savingsPct}% off
+                  </div>
+                )
+              }
+            />
+          </div>
 
-          <div className="flex flex-col">
+          <div className="md:col-span-6 lg:col-span-5 flex flex-col">
             <div className="flex items-center gap-2 mb-2">
-              <span className="w-1.5 h-1.5 rounded-full" style={{ background: PEACH }} />
-              <span className="text-xs" style={{ color: INK_SOFT }}>Exclusive bundle</span>
+              <span className="w-1.5 h-1.5 rounded-full" style={{ background: GOLD }} />
+              <span className="text-[11px] uppercase tracking-[0.22em] font-semibold" style={{ color: GOLD_DARK }}>
+                Exclusive Bundle
+              </span>
             </div>
+
             <h1
-              className="text-[26px] sm:text-[34px] leading-[1.1]"
-              style={{ color: INK, fontFamily: FONT_SERIF }}
+              className="text-2xl sm:text-4xl font-bold leading-tight"
+              style={{ color: INK, fontFamily: FONT_HEADING }}
             >
               {plain.name}
             </h1>
+
             {plain.description && (
-              <p className="text-sm mt-3 leading-relaxed max-w-[42ch]" style={{ color: INK_SOFT }}>{plain.description}</p>
+              <p className="text-sm mt-3 leading-relaxed" style={{ color: INK_SOFT }}>
+                {plain.description}
+              </p>
             )}
 
-            <div className="mt-5 sm:mt-6 py-4" style={{ borderTop: `1px solid ${LINE}`, borderBottom: `1px solid ${LINE}` }}>
+            <div className="mt-6 py-5 border-y border-[#EDE7E8]">
               <div className="flex items-baseline gap-3">
-                <span className="text-[26px] font-semibold" style={{ color: INK }}>{formatINR(plain.comboPrice)}</span>
+                <span className="text-3xl font-bold" style={{ color: MAROON }}>
+                  {formatINR(plain.comboPrice)}
+                </span>
                 {plain.originalPrice > plain.comboPrice && (
-                  <span className="line-through text-base" style={{ color: INK_SOFT, opacity: 0.6 }}>{formatINR(plain.originalPrice)}</span>
+                  <span className="line-through text-base" style={{ color: INK_SOFT }}>
+                    {formatINR(plain.originalPrice)}
+                  </span>
+                )}
+                {savingsPct > 0 && (
+                  <span className="badge-sale">{savingsPct}% OFF</span>
                 )}
               </div>
               {plain.originalPrice - plain.comboPrice > 0 && (
-                <div className="flex items-center gap-1.5 mt-1.5">
-                  <Tag size={13} style={{ color: SAGE }} strokeWidth={2} />
-                  <p className="text-sm" style={{ color: SAGE }}>You save {formatINR(plain.originalPrice - plain.comboPrice)} with this combo</p>
+                <div className="flex items-center gap-1.5 mt-2">
+                  <Tag size={13} style={{ color: GOLD_DARK }} strokeWidth={2} />
+                  <p className="text-xs font-medium" style={{ color: GOLD_DARK }}>
+                    You save {formatINR(plain.originalPrice - plain.comboPrice)} with this combo
+                  </p>
                 </div>
               )}
             </div>
 
             <div className="mt-6">
               <div className="flex items-center gap-2 mb-3">
-                <Package size={15} style={{ color: PEACH }} strokeWidth={1.75} />
-                <h3 className="text-sm" style={{ color: INK }}>What&rsquo;s included <span style={{ color: INK_SOFT }}>({plain.products?.length})</span></h3>
+                <Package size={15} style={{ color: GOLD }} strokeWidth={1.75} />
+                <h2 className="text-xs uppercase tracking-[0.14em] font-semibold" style={{ color: INK }}>
+                  What&rsquo;s Included <span style={{ color: INK_SOFT }}>({plain.products?.length})</span>
+                </h2>
               </div>
-              <div className="space-y-2">
-                {plain.products?.map((p, i) => (
-                  <div
-                    key={i}
-                    className="flex items-center gap-2.5 px-3 py-2.5"
-                    style={{ border: `1px solid ${LINE}`, borderRadius: '2px' }}
-                  >
-                    <CheckCircle2 size={15} style={{ color: SAGE }} className="shrink-0" strokeWidth={1.75} />
-                    <span className="text-sm" style={{ color: INK }}>{p.product?.name || 'Product unavailable'}</span>
-                    {p.size && (
-                      <span
-                        className="ml-auto text-xs px-2 py-0.5"
-                        style={{ background: PEACH_LIGHT, color: INK, borderRadius: '2px' }}
-                      >
-                        Size {p.size}
-                      </span>
-                    )}
-                  </div>
-                ))}
+              <div className="space-y-2.5">
+                {plain.products?.map((p, i) => {
+                  const thumb = p.product?.variants?.[0]?.images?.[0];
+                  return (
+                    <div
+                      key={i}
+                      className="flex items-center gap-3 p-2.5 rounded-[12px] bg-white border border-[#EDE7E8]"
+                    >
+                      {thumb ? (
+                        <img
+                          src={thumb}
+                          alt={p.product?.name || 'Included piece'}
+                          className="w-12 h-14 object-cover rounded-[8px] border border-[#EDE7E8] shrink-0"
+                        />
+                      ) : (
+                        <CheckCircle2 size={16} style={{ color: MAROON }} className="shrink-0 ml-1" strokeWidth={1.75} />
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <span className="text-sm font-medium block truncate" style={{ color: INK }}>
+                          {p.product?.name || 'Product unavailable'}
+                        </span>
+                        {p.quantity > 1 && (
+                          <span className="text-[11px] block" style={{ color: INK_SOFT }}>
+                            Qty: {p.quantity}
+                          </span>
+                        )}
+                      </div>
+                      {p.size && (
+                        <span
+                          className="ml-auto text-xs font-semibold px-2.5 py-1 rounded-[6px] shrink-0"
+                          style={{ background: MAROON_LIGHT, color: MAROON }}
+                        >
+                          Size {p.size}
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Action Buttons (Visible on Mobile & Desktop) */}
             <div className="mt-8">
               <AddComboButton combo={plain} />
               <p className="text-xs text-center mt-2.5" style={{ color: INK_SOFT }}>
-                Combo price applies automatically at checkout
+                Combo pricing applies automatically at checkout
               </p>
             </div>
           </div>
@@ -148,15 +195,14 @@ export default async function ComboPage({ params }) {
       )}
 
       {!isColorPack && plain.originalPrice > plain.comboPrice && (
-        <div className="mt-8 sm:mt-10 pt-6 text-center" style={{ borderTop: `1px solid ${LINE}` }}>
+        <div className="mt-10 pt-6 text-center border-t border-[#EDE7E8]">
           <p className="text-sm" style={{ color: INK_SOFT }}>
             Buying individually would cost{' '}
-            <span className="line-through">{formatINR(plain.originalPrice)}</span> — get this combo for just{' '}
-            <span className="font-semibold" style={{ color: SAGE }}>{formatINR(plain.comboPrice)}</span>
+            <span className="line-through">{formatINR(plain.originalPrice)}</span> — enjoy this curated combo for{' '}
+            <span className="font-bold" style={{ color: MAROON }}>{formatINR(plain.comboPrice)}</span>
           </p>
         </div>
       )}
-
     </div>
   );
 }

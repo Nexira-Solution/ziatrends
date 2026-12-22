@@ -357,10 +357,10 @@ export default function AdminSizeChartsPage() {
       {/* Master Size Chart Editor Form */}
       {showForm && (
         <form onSubmit={handleSubmit} className="card-soft p-4 sm:p-6 mb-6 space-y-5">
-          <div className="flex items-center justify-between border-b border-[#F5D5DB] pb-3">
+          <div className="flex items-center justify-between border-b border-[#EDE7E8] pb-3">
             <div className="flex items-center gap-2">
-              <Ruler size={17} className="text-[#B02F5E]" />
-              <h2 className="font-semibold text-base text-[#12233F]">
+              <Ruler size={17} className="text-[#871C45]" />
+              <h2 className="font-semibold text-base text-[#871C45]">
                 {editingId ? 'Edit Master Size Chart' : 'Create Master Size Chart'}
               </h2>
             </div>
@@ -409,8 +409,8 @@ export default function AdminSizeChartsPage() {
                       onClick={() => setForm((f) => ({ ...f, unit: val }))}
                       className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold border transition-colors ${
                         active
-                          ? 'bg-[#12233F] text-white border-[#12233F]'
-                          : 'bg-white text-[#7B5D69] border-[#F5D5DB] hover:border-[#12233F]'
+                          ? 'bg-[#871C45] text-white border-[#871C45]'
+                          : 'bg-white text-[#777078] border-[#EDE7E8] hover:border-[#871C45]'
                       }`}
                     >
                       {text}
@@ -436,35 +436,35 @@ export default function AdminSizeChartsPage() {
           )}
 
           {/* Measurement Columns Management */}
-          <div className="p-3.5 sm:p-4 rounded-xl bg-[#FFF4F3] border border-[#F5D5DB] space-y-3">
+          <div className="p-3.5 sm:p-4 rounded-xl bg-[#FFFFFF] border border-[#EDE7E8] space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-[#12233F]">
+              <span className="text-xs font-semibold text-[#871C45]">
                 Measurement Columns ({measurementCols.length})
               </span>
               <button
                 type="button"
                 onClick={handleResetColumns}
-                className="inline-flex items-center gap-1 text-xs font-medium text-[#B02F5E] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#871C45] hover:underline"
               >
                 <RotateCcw size={12} /> Reset to {form.category} defaults
               </button>
             </div>
 
             <div className="flex flex-wrap gap-2">
-              <span className="inline-flex items-center px-2.5 py-1 rounded bg-[#12233F] text-white text-xs font-semibold">
+              <span className="inline-flex items-center px-2.5 py-1 rounded bg-[#871C45] text-white text-xs font-semibold">
                 Size (Fixed)
               </span>
               {measurementCols.map((col) => (
                 <span
                   key={col}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white border border-[#F5D5DB] text-xs font-medium text-[#12233F]"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white border border-[#EDE7E8] text-xs font-medium text-[#871C45]"
                 >
                   <span>{col}</span>
                   {measurementCols.length > 1 && (
                     <button
                       type="button"
                       onClick={() => handleRemoveColumn(col)}
-                      className="text-[#7B5D69] hover:text-[#B02F5E]"
+                      className="text-[#777078] hover:text-[#871C45]"
                       aria-label={`Remove ${col}`}
                     >
                       <X size={13} />
@@ -492,7 +492,7 @@ export default function AdminSizeChartsPage() {
                 type="button"
                 onClick={handleAddColumn}
                 disabled={!newColName.trim()}
-                className="px-4 py-1.5 rounded-lg border border-[#12233F] text-[#12233F] text-xs font-semibold hover:bg-[#12233F] hover:text-white transition-colors disabled:opacity-40 flex items-center justify-center gap-1 shrink-0"
+                className="px-4 py-1.5 rounded-lg border border-[#871C45] text-[#871C45] text-xs font-semibold hover:bg-[#871C45] hover:text-white transition-colors disabled:opacity-40 flex items-center justify-center gap-1 shrink-0"
               >
                 <Plus size={14} /> Add Column
               </button>
@@ -502,7 +502,7 @@ export default function AdminSizeChartsPage() {
           {/* Size Rows Editor */}
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span className="text-xs font-semibold text-[#12233F]">
+              <span className="text-xs font-semibold text-[#871C45]">
                 Size Rows &amp; Measurements ({form.unit === 'cm' ? 'CM' : 'Inches'})
               </span>
               <span className="text-[11px] text-brand-ink/50">
@@ -510,17 +510,17 @@ export default function AdminSizeChartsPage() {
               </span>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border border-[#F5D5DB] bg-white">
+            <div className="overflow-x-auto rounded-xl border border-[#EDE7E8] bg-white">
               <table className="w-full text-left border-collapse min-w-[540px]">
-                <thead className="bg-[#FFF4F3] border-b border-[#F5D5DB]">
+                <thead className="bg-[#FFFFFF] border-b border-[#EDE7E8]">
                   <tr>
-                    <th className="py-2.5 px-3 text-xs font-semibold uppercase tracking-wider text-[#12233F] min-w-[100px]">
+                    <th className="py-2.5 px-3 text-xs font-semibold uppercase tracking-wider text-[#871C45] min-w-[100px]">
                       Size
                     </th>
                     {measurementCols.map((col) => (
                       <th
                         key={col}
-                        className="py-2.5 px-2 text-xs font-semibold uppercase tracking-wider text-[#12233F] min-w-[95px] whitespace-nowrap"
+                        className="py-2.5 px-2 text-xs font-semibold uppercase tracking-wider text-[#871C45] min-w-[95px] whitespace-nowrap"
                       >
                         {col} ({form.unit === 'cm' ? 'cm' : 'in'})
                       </th>
@@ -528,7 +528,7 @@ export default function AdminSizeChartsPage() {
                     <th className="py-2.5 px-2 w-10" />
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F5D5DB]">
+                <tbody className="divide-y divide-[#EDE7E8]">
                   {form.rows.length === 0 ? (
                     <tr>
                       <td
@@ -586,7 +586,7 @@ export default function AdminSizeChartsPage() {
                   key={sz}
                   type="button"
                   onClick={() => handleAddRow(sz)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-medium bg-[#FCE4E8] text-[#B02F5E] hover:bg-[#B02F5E] hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-medium bg-[#F9EFF3] text-[#871C45] hover:bg-[#871C45] hover:text-white transition-colors"
                 >
                   <Plus size={12} /> {sz}
                 </button>
@@ -594,7 +594,7 @@ export default function AdminSizeChartsPage() {
               <button
                 type="button"
                 onClick={() => handleAddRow('')}
-                className="inline-flex items-center gap-1 px-3 py-1 rounded text-xs font-medium border border-[#12233F] text-[#12233F] hover:bg-[#12233F] hover:text-white transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-1 rounded text-xs font-medium border border-[#871C45] text-[#871C45] hover:bg-[#871C45] hover:text-white transition-colors"
               >
                 <Plus size={13} /> Add Custom Size
               </button>
@@ -602,38 +602,38 @@ export default function AdminSizeChartsPage() {
           </div>
 
           {/* Complete Size Chart Preview */}
-          <div className="pt-3 border-t border-[#F5D5DB]">
+          <div className="pt-3 border-t border-[#EDE7E8]">
             <div className="flex items-center justify-between mb-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#12233F]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#871C45]">
                 <Eye size={14} /> Template Preview
               </span>
               <button
                 type="button"
                 onClick={() => setShowPreview((p) => !p)}
-                className="text-xs text-[#7B5D69] hover:text-[#12233F]"
+                className="text-xs text-[#777078] hover:text-[#871C45]"
               >
                 {showPreview ? 'Hide Preview' : 'Show Preview'}
               </button>
             </div>
 
             {showPreview && (
-              <div className="p-3.5 rounded-xl bg-[#FFF4F3] border border-[#F5D5DB]">
+              <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#EDE7E8]">
                 <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <span className="text-sm font-semibold text-[#12233F]">
+                  <span className="text-sm font-semibold text-[#871C45]">
                     {effectiveCategoryLabel} Size Chart
                   </span>
-                  <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#12233F] text-white">
+                  <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#871C45] text-white">
                     Unit: {form.unit === 'cm' ? 'CM' : 'Inches'}
                   </span>
                 </div>
                 {previewRows.length === 0 ? (
-                  <p className="text-xs text-[#7B5D69] text-center py-3">
+                  <p className="text-xs text-[#777078] text-center py-3">
                     Enter measurements above to preview the size chart.
                   </p>
                 ) : (
-                  <div className="overflow-x-auto rounded-lg border border-[#F5D5DB] bg-white">
+                  <div className="overflow-x-auto rounded-lg border border-[#EDE7E8] bg-white">
                     <table className="w-full text-left text-xs min-w-[400px]">
-                      <thead className="bg-[#FFF4F3] text-[#12233F] uppercase border-b border-[#F5D5DB]">
+                      <thead className="bg-[#FFFFFF] text-[#871C45] uppercase border-b border-[#EDE7E8]">
                         <tr>
                           {form.columns.map((c) => (
                             <th key={c} className="py-2 px-3 font-semibold whitespace-nowrap">
@@ -642,14 +642,14 @@ export default function AdminSizeChartsPage() {
                           ))}
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#F5D5DB]">
+                      <tbody className="divide-y divide-[#EDE7E8]">
                         {previewRows.map((row, i) => (
                           <tr key={i}>
-                            <td className="py-2 px-3 font-bold text-[#12233F] whitespace-nowrap">
+                            <td className="py-2 px-3 font-bold text-[#871C45] whitespace-nowrap">
                               {row.size}
                             </td>
                             {measurementCols.map((c) => (
-                              <td key={c} className="py-2 px-3 text-[#7B5D69] whitespace-nowrap">
+                              <td key={c} className="py-2 px-3 text-[#777078] whitespace-nowrap">
                                 {row.measurements?.[c] ?? '—'}
                               </td>
                             ))}
@@ -693,8 +693,8 @@ export default function AdminSizeChartsPage() {
               onClick={() => setCategoryFilter(cat)}
               className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
                 active
-                  ? 'bg-[#12233F] text-white border-[#12233F]'
-                  : 'bg-white text-[#7B5D69] border-[#F5D5DB] hover:border-[#12233F]'
+                  ? 'bg-[#871C45] text-white border-[#871C45]'
+                  : 'bg-white text-[#777078] border-[#EDE7E8] hover:border-[#871C45]'
               }`}
             >
               {cat}
@@ -708,11 +708,11 @@ export default function AdminSizeChartsPage() {
         <p className="text-sm text-brand-ink/50">Loading size charts...</p>
       ) : filteredCharts.length === 0 ? (
         <div className="card-soft p-8 text-center">
-          <Ruler size={28} className="mx-auto text-[#B02F5E] mb-2 opacity-75" />
-          <p className="text-sm font-medium text-[#12233F]">
+          <Ruler size={28} className="mx-auto text-[#871C45] mb-2 opacity-75" />
+          <p className="text-sm font-medium text-[#871C45]">
             No size chart templates found{categoryFilter !== 'All' ? ` for ${categoryFilter}` : ''}.
           </p>
-          <p className="text-xs text-[#7B5D69] mt-1 mb-4">
+          <p className="text-xs text-[#777078] mt-1 mb-4">
             Create a master size chart template to assign it cleanly on Add/Edit Product pages.
           </p>
           <button type="button" onClick={startCreate} className="btn-primary text-xs">
@@ -728,19 +728,19 @@ export default function AdminSizeChartsPage() {
             >
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-semibold text-sm text-[#12233F]">
+                  <span className="font-semibold text-sm text-[#871C45]">
                     {sc.category} Size Chart
                   </span>
                   {sc.name && sc.name.toLowerCase() !== String(sc.category || '').toLowerCase() && (
-                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#FCE4E8] text-[#B02F5E] font-medium">
+                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#F9EFF3] text-[#871C45] font-medium">
                       {sc.name}
                     </span>
                   )}
-                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#12233F]/10 text-[#12233F] font-medium">
+                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#871C45]/10 text-[#871C45] font-medium">
                     {sc.unit === 'cm' ? 'CM' : 'Inches'}
                   </span>
                 </div>
-                <p className="text-xs text-[#7B5D69] mt-1.5">
+                <p className="text-xs text-[#777078] mt-1.5">
                   <strong>Sizes:</strong> {(sc.rows || []).map((r) => r.size).join(', ') || 'None'} ·{' '}
                   <strong>Columns:</strong> {(sc.columns || []).slice(1).join(', ')}
                 </p>
@@ -749,14 +749,14 @@ export default function AdminSizeChartsPage() {
                 <button
                   type="button"
                   onClick={() => startEdit(sc)}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-[#F5D5DB] text-xs font-medium text-[#12233F] hover:bg-[#FFF4F3]"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-[#EDE7E8] text-xs font-medium text-[#871C45] hover:bg-[#FFFFFF]"
                 >
                   <Pencil size={13} /> Edit
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDelete(sc)}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-[#F5D5DB] text-xs font-medium text-[#B02F5E] hover:bg-[#FCE4E8]"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-[#EDE7E8] text-xs font-medium text-[#871C45] hover:bg-[#F9EFF3]"
                 >
                   <Trash2 size={13} /> Delete
                 </button>

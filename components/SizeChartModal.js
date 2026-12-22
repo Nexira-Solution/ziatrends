@@ -27,7 +27,6 @@ export default function SizeChartModal({
   const categoryLabel = chart.category || category?.name || 'Product';
   const unitLabel = chart.unit === 'cm' ? 'CM' : 'Inches';
 
-  // Close on Escape key
   useEffect(() => {
     function handleKeyDown(e) {
       if (e.key === 'Escape') onClose();
@@ -41,26 +40,26 @@ export default function SizeChartModal({
   return createPortal(
     <div
       onClick={onClose}
-      className="fixed inset-0 z-[10000] flex items-center justify-center p-2.5 sm:p-4 md:p-6 bg-[#12233F]/75 backdrop-blur-xs animate-fade-in"
+      className="fixed inset-0 z-[10000] flex items-center justify-center p-2.5 sm:p-4 md:p-6 zia-modal-overlay animate-fade-in"
       role="dialog"
       aria-modal="true"
       aria-labelledby="size-chart-title"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-lg sm:max-w-xl md:max-w-4xl max-h-[92vh] flex flex-col bg-white rounded-2xl shadow-2xl border border-[#F5D5DB] overflow-hidden mx-1 sm:mx-0"
+        className="relative w-full max-w-lg sm:max-w-xl md:max-w-4xl max-h-[92vh] flex flex-col zia-modal overflow-hidden mx-1 sm:mx-0"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#F5D5DB] bg-[#FFF4F3]">
-          <div className="flex items-center gap-2.5 min-w-0 pr-2">
-            <div className="w-8 h-8 rounded-full bg-[#FCE4E8] flex items-center justify-center text-[#B02F5E] shrink-0">
-              <Ruler size={16} />
+        <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-[#EDE7E8] bg-white">
+          <div className="flex items-center gap-3 min-w-0 pr-2">
+            <div className="w-9 h-9 rounded-full bg-[#F8EDF1] border border-[#D5A64A]/40 flex items-center justify-center text-[#871C45] shrink-0">
+              <Ruler size={16} strokeWidth={1.75} />
             </div>
             <div className="min-w-0">
-              <h2 id="size-chart-title" className="font-display font-bold text-base sm:text-lg md:text-xl text-[#12233F] truncate">
+              <h2 id="size-chart-title" className="font-heading font-bold text-base sm:text-xl text-[#292329] truncate">
                 {categoryLabel} Size Chart
               </h2>
-              <p className="text-[11px] sm:text-xs text-[#7B5D69] truncate">
+              <p className="text-[11px] sm:text-xs text-[#777078] truncate">
                 {productName ? `${productName} · ` : ''}Measurements in {unitLabel}
               </p>
             </div>
@@ -68,7 +67,7 @@ export default function SizeChartModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full flex items-center justify-center text-[#7B5D69] hover:text-[#12233F] hover:bg-white border border-transparent hover:border-[#F5D5DB] transition-all cursor-pointer shrink-0"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-[#777078] hover:text-[#871C45] hover:bg-[#F8EDF1] transition-all cursor-pointer shrink-0"
             aria-label="Close size chart"
           >
             <X size={18} />
@@ -79,70 +78,66 @@ export default function SizeChartModal({
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 no-scrollbar space-y-4">
           {rows.length > 0 ? (
             <>
-              {/* Category & Unit Indicator Bar */}
               <div className="flex items-center justify-between gap-2">
-                <p className="text-xs font-semibold text-[#12233F] truncate">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#292329] truncate">
                   {categoryLabel} Measurements
                 </p>
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#12233F] text-white text-[11px] font-semibold tracking-wide shrink-0">
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#F8EDF1] text-[#871C45] border border-[#871C45]/15 text-[11px] font-semibold tracking-wide shrink-0">
                   Unit: {unitLabel}
                 </span>
               </div>
 
-              {/* Responsive table: compact columns on mobile, full spacing on larger screens */}
-              <div className="overflow-hidden rounded-xl border border-[#F5D5DB] shadow-xs">
+              <div className="overflow-hidden rounded-[12px] border border-[#EDE7E8]">
                 <table className="w-full table-fixed text-xs sm:text-sm">
-                  <thead className="bg-[#FFF4F3] text-[#12233F] uppercase tracking-wider font-semibold border-b border-[#F5D5DB]">
+                  <thead className="bg-[#F8EDF1] text-[#871C45] uppercase tracking-wider font-semibold border-b border-[#EDE7E8]">
                     <tr>
-                      <th className="w-[64px] sm:w-[92px] py-2.5 sm:py-3 px-1 sm:px-2 text-center align-middle border-r border-[#F5D5DB]">
+                      <th className="w-[64px] sm:w-[92px] py-2.5 sm:py-3 px-1 sm:px-2 text-center align-middle border-r border-[#EDE7E8]">
                         {columns[0] || 'Size'}
                       </th>
                       {measurementCols.map((col) => (
                         <th
                           key={col}
-                          className="py-2.5 sm:py-3 px-1 sm:px-2 text-[9px] sm:text-xs text-center align-middle leading-tight tracking-normal sm:tracking-wider whitespace-normal break-all border-r border-[#F5D5DB] last:border-r-0"
+                          className="py-2.5 sm:py-3 px-1 sm:px-2 text-[9px] sm:text-xs text-center align-middle leading-tight tracking-normal sm:tracking-wider whitespace-normal break-all border-r border-[#EDE7E8] last:border-r-0"
                         >
                           {col}
                         </th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#F5D5DB] bg-white">
-                    {rows.map((row, idx) => {
-                      return (
-                        <tr
-                          key={`${row.size}-${idx}`}
-                          className="hover:bg-[#FFF4F3]/60 transition-colors font-medium text-[#12233F]"
-                        >
-                          <td className="py-2.5 sm:py-3 px-1 sm:px-2 text-center font-bold text-[#12233F] whitespace-nowrap border-r border-[#F5D5DB]">
-                            <span>{row.size}</span>
-                          </td>
-                          {measurementCols.map((col) => {
-                            const rawVal = row.measurements?.[col];
-                            const hasVal = rawVal !== undefined && rawVal !== null && String(rawVal).trim() !== '';
-                            return (
-                              <td
-                                key={col}
-                                className="py-2.5 sm:py-3 px-1 sm:px-2 text-center whitespace-normal break-words border-r border-[#F5D5DB] last:border-r-0"
-                              >
-                                {hasVal ? String(rawVal) : '—'}
-                              </td>
-                            );
-                          })}
-                        </tr>
-                      );
-                    })}
+                  <tbody className="divide-y divide-[#EDE7E8] bg-white">
+                    {rows.map((row, idx) => (
+                      <tr
+                        key={`${row.size}-${idx}`}
+                        className="hover:bg-[#FAF8F9] transition-colors font-medium text-[#292329]"
+                      >
+                        <td className="py-2.5 sm:py-3 px-1 sm:px-2 text-center font-bold text-[#871C45] whitespace-nowrap border-r border-[#EDE7E8]">
+                          <span>{row.size}</span>
+                        </td>
+                        {measurementCols.map((col) => {
+                          const rawVal = row.measurements?.[col];
+                          const hasVal = rawVal !== undefined && rawVal !== null && String(rawVal).trim() !== '';
+                          return (
+                            <td
+                              key={col}
+                              className="py-2.5 sm:py-3 px-1 sm:px-2 text-center whitespace-normal break-words border-r border-[#EDE7E8] last:border-r-0 text-[#292329]"
+                            >
+                              {hasVal ? String(rawVal) : '—'}
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
 
-              <p className="text-[11px] text-[#7B5D69]">
-                All measurements are in {unitLabel.toLowerCase()} ({chart.unit === 'cm' ? 'centimeters' : 'inches'}) as entered for this garment.
+              <p className="text-[11px] text-[#777078]">
+                All measurements are in {unitLabel.toLowerCase()} ({chart.unit === 'cm' ? 'centimeters' : 'inches'}) as configured for this garment.
               </p>
             </>
           ) : (
-            <div className="rounded-xl border border-[#F5D5DB] bg-[#FFF4F3] px-4 py-5 text-sm text-[#7B5D69]">
-              <p className="font-semibold text-[#12233F]">
+            <div className="rounded-[12px] border border-[#EDE7E8] bg-[#FAF8F9] px-4 py-5 text-sm text-[#777078]">
+              <p className="font-semibold text-[#292329]">
                 {chartRows.length > 0
                   ? 'No available sizes for this product.'
                   : 'Size chart configuration is incomplete.'}
@@ -157,14 +152,14 @@ export default function SizeChartModal({
         </div>
 
         {/* Footer */}
-        <div className="px-4 sm:px-6 py-3 border-t border-[#F5D5DB] bg-white flex items-center justify-between gap-3">
-          <p className="text-[11px] text-[#7B5D69] truncate">
-            {categoryLabel} · Sizing provided directly by Jai Womens World.
+        <div className="px-4 sm:px-6 py-3.5 border-t border-[#EDE7E8] bg-white flex items-center justify-between gap-3">
+          <p className="text-[11px] text-[#777078] truncate">
+            {categoryLabel} · Sizing provided by ZIA TRENDS.
           </p>
           <button
             type="button"
             onClick={onClose}
-            className="px-4 sm:px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#12233F] hover:bg-[#B02F5E] text-white transition-all cursor-pointer shrink-0"
+            className="btn-primary py-2 px-5 text-xs uppercase tracking-[0.12em] shrink-0"
           >
             Close
           </button>

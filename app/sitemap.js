@@ -5,7 +5,7 @@ import Category from '@/models/Category';
 export const revalidate = 3600;
 
 export default async function sitemap() {
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.jaiwomensworld.com').replace(/\/+$/, '');
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.ziatrends.com').replace(/\/+$/, '');
   let products = [];
   let categories = [];
 

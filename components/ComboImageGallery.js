@@ -4,9 +4,9 @@ import { useRef, useState, useCallback } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-// Palette: #064E4A #C49A45 #FFFDF5 #172A29 #E7DCC5
-const GOLD = '#C49A45';
-const TEAL = '#064E4A';
+// Palette: #871C45 #D5A64A #FFFFFF #262025 #EDE7E8
+const GOLD = '#D5A64A';
+const TEAL = '#871C45';
 const CREAM_GLASS = 'rgba(255,253,245,0.9)';
 
 // `peachLight` and `line` are passed in by the parent (ColorPackSelector).

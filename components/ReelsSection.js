@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Play, Sparkles, ArrowRight } from 'lucide-react';
+import { Play, ArrowRight } from 'lucide-react';
+import { LotusDivider } from '@/components/Decor';
 
 const isDirectVideoUrl = (url) => /\.(mp4|webm|mov)(\?.*)?$/i.test(url || '');
 
@@ -61,7 +62,7 @@ function ReelMedia({ reel }) {
       src={reel.thumbnail || '/placeholder.png'}
       alt={reel.title || 'Fashion Reel'}
       fill
-      sizes="(max-width: 640px) 160px, 200px"
+      sizes="(max-width: 640px) 180px, 220px"
       className="object-cover group-hover:scale-105 transition-transform duration-500"
     />
   );
@@ -71,62 +72,53 @@ export default function ReelsSection({ reels }) {
   if (!reels?.length) return null;
 
   return (
-    <section className="py-20 bg-[#FFF4F3] border-t border-[#F5D5DB]">
+    <section className="py-16 sm:py-24 bg-white border-t border-[#EDE7E8]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
         <div className="text-center mb-12">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#B02F5E] block mb-2">
-            Fashion In Motion
-          </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#12233F]">
-            Shop By Video
+          <span className="section-eyebrow block mb-2">Fashion in Motion</span>
+          <h2 className="font-heading text-3xl sm:text-5xl font-bold text-[#262025]">
+            Shop by <span className="text-[#871C45]">Reels</span>
           </h2>
-          <div className="flex items-center justify-center gap-3 mt-4">
-            <span className="w-8 h-px bg-[#F5D5DB]" />
-            <span className="w-1.5 h-1.5 rounded-full bg-[#D9A441]" />
-            <span className="w-8 h-px bg-[#F5D5DB]" />
-          </div>
-          <p className="text-xs sm:text-sm text-[#7B5D69] font-light max-w-md mx-auto mt-3">
-            See our latest boutique arrivals draped, styled, and brought to life in high definition.
+          <LotusDivider className="mt-4" />
+          <p className="text-sm text-[#777078] max-w-md mx-auto mt-3">
+            See our latest arrivals draped, styled, and brought to life in motion.
           </p>
         </div>
 
-        {/* Reels Horizontal Row */}
-        <div className="flex gap-4 sm:gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4 px-1">
+        <div className="flex gap-5 sm:gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4 px-1">
           {reels.map((reel) => {
             const hasVideo = isDirectVideoUrl(reel.videoUrl);
             return (
               <div
                 key={reel._id}
-                className="min-w-[160px] sm:min-w-[200px] shrink-0 snap-start group"
+                className="min-w-[180px] sm:min-w-[220px] shrink-0 snap-start group"
               >
-                {/* Portrait Card */}
-                <div className="relative aspect-[9/16] rounded-lg overflow-hidden border border-[#F5D5DB] shadow-card bg-white">
+                <div className="relative aspect-[9/16] rounded-[16px] overflow-hidden border border-[#EDE7E8] group-hover:border-[#D5A64A] shadow-[0_6px_24px_rgba(40,20,30,0.06)] bg-[#FBF8F8] transition-all">
                   <ReelMedia reel={reel} />
 
-                  {/* Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#262025]/70 via-transparent to-transparent pointer-events-none" />
 
-                  {/* Play icon overlay */}
+                  {/* Gold bottom progress accent */}
+                  <div className="absolute inset-x-0 bottom-0 h-[2px] bg-[#D5A64A]/80" />
+
                   {!hasVideo && (
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="w-11 h-11 rounded-full flex items-center justify-center bg-white/90 text-[#12233F] shadow-md group-hover:scale-110 transition-transform">
+                      <span className="w-12 h-12 rounded-full flex items-center justify-center bg-white/95 text-[#871C45] border border-[#D5A64A]/60 shadow-md group-hover:scale-110 transition-transform">
                         <Play size={16} fill="currentColor" strokeWidth={0} className="ml-0.5" />
                       </span>
                     </div>
                   )}
 
-                  {/* Bottom caption overlay */}
                   {reel.product?.name && (
-                    <div className="absolute inset-x-3 bottom-3 z-10">
+                    <div className="absolute inset-x-3.5 bottom-4 z-10">
                       <p className="text-xs font-medium text-white truncate drop-shadow-sm">
                         {reel.product.name}
                       </p>
                       {reel.product?.slug && (
                         <Link
                           href={`/product/${reel.product.slug}`}
-                          className="mt-1.5 inline-flex items-center gap-1 text-[10.5px] uppercase tracking-wider text-[#F4A7BA] hover:text-white font-semibold transition-colors"
+                          className="mt-1.5 inline-flex items-center gap-1 text-[10.5px] uppercase tracking-[0.14em] text-[#F1D79B] hover:text-white font-semibold transition-colors"
                         >
                           <span>Shop Now</span>
                           <ArrowRight size={11} />
@@ -139,7 +131,6 @@ export default function ReelsSection({ reels }) {
             );
           })}
         </div>
-
       </div>
     </section>
   );

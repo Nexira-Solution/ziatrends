@@ -1,13 +1,15 @@
 export const dynamic = 'force-dynamic';
 
+import { Suspense } from 'react';
 import Link from 'next/link';
-import ProductCard from '@/components/ProductCard';
-import Filters from '@/components/Filters';
+import ShowcaseGallery from '@/components/products/ShowcaseGallery';
+import Pagination from '@/components/Pagination';
+import { LotusDivider } from '@/components/Decor';
 import { dbConnect } from '@/lib/mongodb';
 import Product from '@/models/Product';
 import Category from '@/models/Category';
 import { toCardProduct, CARD_SELECT } from '@/lib/cardProduct';
-import { Sparkles, ArrowLeft, ArrowRight, PackageOpen } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 
 const PAGE_SIZE = 24;
 const MAX_PAGE = 100;
@@ -21,8 +23,8 @@ const SORT_MAP = {
 };
 
 export const metadata = {
-  title: "All Products | Jai Womens World",
-  description: "Browse the full boutique catalogue of women's kurtis, salwar sets, and nighties from Jai Womens World, Tiruvannamalai.",
+  title: 'All Products | ZIA TRENDS',
+  description: "Explore the complete ZIA TRENDS luxury ethnic fashion exhibition — sarees, kurtis, salwar sets, and nighties. Let's Set the Trend!",
 };
 
 export default async function ProductsPage({ searchParams }) {
@@ -35,26 +37,41 @@ export default async function ProductsPage({ searchParams }) {
 
   await dbConnect();
 
-  // 1. Fetch active categories for the category filter
+  const baseFilter = {
+    isActive: true,
+    gender: { $nin: ['Men', 'Kids', 'men', 'kids'] },
+  };
+
   let plainCategories = [];
+  let totalAllCount = 0;
+
   try {
-    const categories = await Category.find({ isActive: true })
-      .select('name slug _id')
-      .sort({ sortOrder: 1, name: 1 })
-      .lean();
-    plainCategories = JSON.parse(JSON.stringify(categories || []));
+    const [categories, countRows, totalAll] = await Promise.all([
+      Category.find({ isActive: true })
+        .select('name slug _id image')
+        .sort({ sortOrder: 1, name: 1 })
+        .lean(),
+      Product.aggregate([
+        { $match: baseFilter },
+        { $group: { _id: '$category', count: { $sum: 1 } } },
+      ]),
+      Product.countDocuments(baseFilter),
+    ]);
+
+    const countMap = new Map(countRows.map((r) => [String(r._id), r.count]));
+    totalAllCount = totalAll;
+
+    plainCategories = JSON.parse(JSON.stringify(categories || [])).map((c) => ({
+      ...c,
+      count: countMap.get(String(c._id)) || 0,
+    }));
   } catch (err) {
     console.error('Error fetching categories for filter:', err?.message || err);
   }
 
-  // 2. Build MongoDB query from filters (strictly Women's boutique items only)
-  const query = {
-    isActive: true,
-    gender: { $nin: ['Men', 'Kids', 'men', 'kids'] },
-  };
+  const query = { ...baseFilter };
   const andConditions = [];
 
-  // A. Category Filter
   if (category && category !== 'all') {
     const selectedCat = plainCategories.find(
       (c) => c.slug === category || String(c._id) === category
@@ -64,7 +81,6 @@ export default async function ProductsPage({ searchParams }) {
     }
   }
 
-  // B. Arrival Filter (New Arrivals)
   if (arrival === 'new') {
     const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
     const ninetyDaysAgo = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
@@ -83,7 +99,6 @@ export default async function ProductsPage({ searchParams }) {
     query.$and = andConditions;
   }
 
-  // D. Price Sorting
   const sortStage = { ...SORT_MAP[sort], _id: -1 };
 
   let cards = [];
@@ -106,6 +121,7 @@ export default async function ProductsPage({ searchParams }) {
   }
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const allThumb = cards[0]?.variants?.[0]?.images?.[0] || plainCategories[0]?.image || '';
 
   const pageHref = (n) => {
     const p = new URLSearchParams();
@@ -117,103 +133,62 @@ export default async function ProductsPage({ searchParams }) {
     return qs ? `/products?${qs}` : '/products';
   };
 
+  const selectedCatObj = category !== 'all'
+    ? plainCategories.find((c) => c.slug === category || String(c._id) === category)
+    : null;
+
   return (
-    <div className="bg-[#FFF4F3] min-h-screen py-10 sm:py-16">
+    <div className="bg-white min-h-screen py-8 sm:py-12 overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Editorial Page Header */}
-        <div className="mb-8 text-center sm:text-left sm:flex sm:items-end sm:justify-between border-b border-[#F5D5DB] pb-6">
-          <div>
-            <div className="inline-flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.22em] font-semibold text-[#B02F5E] mb-2">
-              <Sparkles size={12} className="text-[#D9A441]" />
-              The Full Boutique Edit
-            </div>
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#12233F] tracking-tight">
-              All Collections
-            </h1>
-            <p className="text-xs sm:text-sm text-[#7B5D69] font-light max-w-xl mt-2 leading-relaxed">
-              Explore our complete selection of women&rsquo;s kurtis, salwar sets, and everyday essentials crafted with premium comfort and timeless style.
-            </p>
+        {/* Subtle Breadcrumb */}
+        <nav className="mb-5 flex items-center justify-center sm:justify-start gap-1.5 text-xs text-[#777078]" aria-label="Breadcrumb">
+          <Link href="/" className="hover:text-[#871C45] transition-colors">Home</Link>
+          <ChevronRight size={12} className="text-[#D5A64A]" />
+          <span className="text-[#292329] font-medium">
+            {selectedCatObj ? selectedCatObj.name : 'All Products'}
+          </span>
+        </nav>
+
+        {/* Centered Editorial Exhibition Heading */}
+        <header className="text-center mb-8 sm:mb-10 animate-fade-in">
+          <div className="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] font-semibold text-[#AE7C28] mb-2">
+            <span className="h-px w-8 sm:w-14 bg-[#D5A64A]/70" />
+            <span>{arrival === 'new' ? 'Freshly Curated' : 'The Heritage Collection'}</span>
+            <span className="h-px w-8 sm:w-14 bg-[#D5A64A]/70" />
           </div>
 
-          <div className="mt-4 sm:mt-0 text-xs text-[#7B5D69] bg-white px-3.5 py-1.5 rounded-full border border-[#F5D5DB] shrink-0 self-start sm:self-end">
-            Showing <strong className="text-[#12233F] font-semibold">{total}</strong> {total === 1 ? 'Design' : 'Designs'}
-          </div>
-        </div>
+          <h1 className="font-heading text-4xl sm:text-5xl lg:text-[56px] font-bold text-[#871C45] tracking-tight leading-[1.08]">
+            {selectedCatObj ? selectedCatObj.name : 'All Products'}
+          </h1>
 
-        {/* Filters / Sort Bar */}
-        <Filters
-          categories={plainCategories}
-          currentCategory={category}
-          currentArrival={arrival}
-          currentSort={sort}
-          total={total}
+          <p className="mt-2 font-display italic text-base sm:text-lg text-[#292329]/85 max-w-xl mx-auto">
+            A curated collection of timeless designs for modern elegance.
+          </p>
+
+          <LotusDivider className="mt-3" />
+        </header>
+
+        {/* Arched Category Thumbnail Filter Strip + New Arrivals + Sort + Hanging Arch Grid */}
+        <Suspense fallback={<div className="h-64 bg-[#FAF8F9] rounded-[16px] animate-pulse" />}>
+          <ShowcaseGallery
+            products={cards}
+            categories={plainCategories}
+            totalAllCount={totalAllCount}
+            allThumb={allThumb}
+            currentCategory={category}
+            currentArrival={arrival}
+            currentSort={sort}
+          />
+        </Suspense>
+
+        {/* Numbered Pagination */}
+        <Pagination
+          currentPage={page}
+          totalPages={totalPages}
+          basePath="/products"
+          buildHref={pageHref}
         />
-
-        {/* Empty State */}
-        {cards.length === 0 ? (
-          <div className="py-20 text-center bg-white rounded-lg border border-[#F5D5DB] p-8 max-w-lg mx-auto">
-            <PackageOpen size={36} className="mx-auto text-[#B02F5E]/60 mb-3" />
-            <h3 className="font-display text-lg font-semibold text-[#12233F]">No products match these filters</h3>
-            <p className="text-xs text-[#7B5D69] mt-1 font-light">
-              Try adjusting your category or arrival filters, or clear all filters to see everything.
-            </p>
-            <Link
-              href="/products"
-              className="mt-6 inline-block px-6 py-2.5 rounded bg-[#12233F] text-white text-xs uppercase tracking-wider font-medium hover:bg-[#B02F5E] transition-colors"
-            >
-              Clear All Filters
-            </Link>
-          </div>
-        ) : (
-          /* Product Grid: 4 columns on large, 3 on tablet, 2 on mobile */
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
-            {cards.map((p, i) => (
-              <ProductCard key={p._id} product={p} priority={page === 1 && i < 4} />
-            ))}
-          </div>
-        )}
-
-        {/* Pagination */}
-        {totalPages > 1 && (
-          <nav className="mt-16 flex items-center justify-center gap-4 text-xs font-medium uppercase tracking-wider" aria-label="Pagination">
-            {page > 1 ? (
-              <Link
-                href={pageHref(page - 1)}
-                prefetch={false}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-white border border-[#F5D5DB] text-[#12233F] hover:border-[#B02F5E] hover:text-[#B02F5E] transition-colors shadow-xs"
-              >
-                <ArrowLeft size={13} />
-                <span>Previous</span>
-              </Link>
-            ) : (
-              <span className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-[#F5D5DB]/40 border border-transparent text-[#7B5D69]/40 cursor-not-allowed">
-                <ArrowLeft size={13} />
-                <span>Previous</span>
-              </span>
-            )}
-
-            <span className="text-xs text-[#7B5D69] px-3 font-normal">
-              Page {page} of {totalPages}
-            </span>
-
-            {page < totalPages ? (
-              <Link
-                href={pageHref(page + 1)}
-                prefetch={false}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-white border border-[#F5D5DB] text-[#12233F] hover:border-[#B02F5E] hover:text-[#B02F5E] transition-colors shadow-xs"
-              >
-                <span>Next</span>
-                <ArrowRight size={13} />
-              </Link>
-            ) : (
-              <span className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-[#F5D5DB]/40 border border-transparent text-[#7B5D69]/40 cursor-not-allowed">
-                <span>Next</span>
-                <ArrowRight size={13} />
-              </span>
-            )}
-          </nav>
-        )}
 
       </div>
     </div>

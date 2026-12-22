@@ -2,14 +2,14 @@
 
 import { Ruler } from 'lucide-react';
 
-// Design tokens — JAI WOMENS WORLD brand palette
-const INK = '#171717';
-const INK_SOFT = '#7B5D69';
-const NAVY = '#12233F';
-const ROSE = '#B02F5E';
-const LINE = '#F5D5DB';
+// Design tokens — ZIA TRENDS brand palette
+const INK = '#262025';
+const INK_SOFT = '#777078';
+const NAVY = '#871C45';
+const ROSE = '#871C45';
+const LINE = '#EDE7E8';
 const PAPER = '#FFFFFF';
-const WASH = '#FCE4E8';
+const WASH = '#F9EFF3';
 const DISABLED = '#C2B8B2';
 
 function AddonSelector({ label, options, activeId, onChange, formatINR }) {
@@ -73,7 +73,7 @@ function AddonSelector({ label, options, activeId, onChange, formatINR }) {
       </div>
 
       {active?.image && (
-        <div className="mt-2.5 w-16 h-16 rounded-md overflow-hidden border border-[#F5D5DB]" style={{ background: WASH }}>
+        <div className="mt-2.5 w-16 h-16 rounded-md overflow-hidden border border-[#EDE7E8]" style={{ background: WASH }}>
           <img src={active.image} alt={active.name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
         </div>
       )}
@@ -130,7 +130,7 @@ export default function ColorSizeSelector({
           <p className="text-xs uppercase tracking-wider mb-2.5 font-medium" style={{ color: INK_SOFT }}>
             {isJewellery ? 'Material/Colour' : 'Color'}
             {' '}
-            <span className="font-semibold text-[#171717] normal-case">({activeVariant?.color})</span>
+            <span className="font-semibold text-[#262025] normal-case">({activeVariant?.color})</span>
           </p>
 
           <div className="flex gap-2.5 flex-wrap">
@@ -143,10 +143,10 @@ export default function ColorSizeSelector({
                   title={v.color}
                   aria-label={v.color}
                   aria-pressed={isActive}
-                  className="relative w-8 h-8 rounded-full transition-all border border-[#12233F]/20"
+                  className="relative w-8 h-8 rounded-full transition-all border border-[#871C45]/20"
                   style={{
                     backgroundColor: v.colorHex || '#ccc',
-                    boxShadow: isActive ? '0 0 0 2px #FFFFFF, 0 0 0 3.5px #12233F' : 'none',
+                    boxShadow: isActive ? '0 0 0 2px #FFFFFF, 0 0 0 3.5px #871C45' : 'none',
                     transform: isActive ? 'scale(1.05)' : 'scale(1)',
                   }}
                 >
@@ -172,9 +172,9 @@ export default function ColorSizeSelector({
             <button
               type="button"
               onClick={onViewSizeChart}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B02F5E] hover:text-[#12233F] transition-colors uppercase tracking-wider py-1 px-2.5 rounded-full border border-[#B02F5E]/30 hover:border-[#B02F5E] hover:bg-[#FCE4E8]/50 active:scale-95 cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#871C45] hover:text-[#871C45] transition-colors uppercase tracking-wider py-1 px-2.5 rounded-full border border-[#871C45]/30 hover:border-[#871C45] hover:bg-[#F9EFF3]/50 active:scale-95 cursor-pointer"
             >
-              <Ruler size={13} className="text-[#D9A441]" />
+              <Ruler size={13} className="text-[#D5A64A]" />
               <span>Size Chart</span>
             </button>
           )}
@@ -201,7 +201,7 @@ export default function ColorSizeSelector({
               >
                 <span>{s.size}</span>
                 {showSizePrices && (
-                  <span className={`text-[10px] font-normal ${active ? 'text-white/80' : 'text-[#7B5D69]'}`}>
+                  <span className={`text-[10px] font-normal ${active ? 'text-white/80' : 'text-[#777078]'}`}>
                     {formatINR(priceOfSize(s))}
                   </span>
                 )}

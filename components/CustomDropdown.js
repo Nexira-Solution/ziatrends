@@ -18,7 +18,6 @@ export default function CustomDropdown({
   const selectedOption =
     options.find((opt) => String(opt.value) === String(value)) || options[0];
 
-  // Close on outside click
   useEffect(() => {
     function handleClickOutside(e) {
       if (containerRef.current && !containerRef.current.contains(e.target)) {
@@ -35,7 +34,6 @@ export default function CustomDropdown({
     };
   }, [isOpen]);
 
-  // Handle keyboard navigation
   function handleKeyDown(e) {
     if (e.key === 'Escape') {
       setIsOpen(false);
@@ -82,12 +80,11 @@ export default function CustomDropdown({
   return (
     <div ref={containerRef} className={`relative w-full ${className}`}>
       {label && (
-        <label className="block text-[10.5px] uppercase tracking-wider font-semibold text-[#7B5D69] mb-1.5">
+        <label className="block text-[10.5px] uppercase tracking-[0.14em] font-semibold text-[#777078] mb-1.5">
           {label}
         </label>
       )}
 
-      {/* Dropdown Trigger Button */}
       <button
         type="button"
         role="combobox"
@@ -96,10 +93,10 @@ export default function CustomDropdown({
         aria-controls={listboxId}
         onClick={() => setIsOpen((prev) => !prev)}
         onKeyDown={handleKeyDown}
-        className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border text-left flex items-center justify-between gap-2 text-xs font-medium transition-all select-none ${
+        className={`w-full min-h-[42px] px-3.5 py-2 rounded-[10px] border text-left flex items-center justify-between gap-2 text-xs sm:text-[13px] font-medium transition-all select-none ${
           isOpen
-            ? 'bg-white border-[#B02F5E] ring-2 ring-[#B02F5E]/15 text-[#12233F] shadow-sm'
-            : 'bg-[#FFF4F3]/60 hover:bg-[#FFF4F3] border-[#F5D5DB] text-[#12233F]'
+            ? 'bg-white border-[#871C45] ring-2 ring-[#871C45]/10 text-[#292329]'
+            : 'bg-white hover:border-[#D5A64A] border-[#EDE7E8] text-[#292329]'
         }`}
       >
         <span className="truncate pr-1">
@@ -107,19 +104,18 @@ export default function CustomDropdown({
         </span>
         <ChevronDown
           size={15}
-          strokeWidth={2}
-          className={`shrink-0 text-[#7B5D69] transition-transform duration-200 ${
-            isOpen ? 'rotate-180 text-[#B02F5E]' : ''
+          strokeWidth={1.75}
+          className={`shrink-0 transition-transform duration-200 ${
+            isOpen ? 'rotate-180 text-[#871C45]' : 'text-[#871C45]'
           }`}
         />
       </button>
 
-      {/* Dropdown Menu Popup - Strictly matches parent container width, never overflows */}
       {isOpen && (
         <ul
           id={listboxId}
           role="listbox"
-          className="absolute left-0 right-0 top-full mt-1.5 w-full max-h-60 overflow-y-auto rounded-xl bg-white border border-[#F5D5DB] shadow-xl z-50 py-1.5 text-xs text-[#12233F] animate-fade-in focus:outline-none"
+          className="absolute left-0 right-0 top-full mt-1.5 w-full max-h-60 overflow-y-auto rounded-[12px] bg-white border border-[#EDE7E8] shadow-[0_14px_34px_-10px_rgba(41,35,41,0.14)] z-50 py-1.5 text-xs sm:text-[13px] animate-fade-in focus:outline-none"
         >
           {options.map((opt, idx) => {
             const isSelected = String(opt.value) === String(value);
@@ -132,17 +128,17 @@ export default function CustomDropdown({
                 aria-selected={isSelected}
                 onClick={() => handleSelect(opt.value)}
                 onMouseEnter={() => setHighlightedIndex(idx)}
-                className={`min-h-[40px] px-3.5 py-2.5 cursor-pointer flex items-center justify-between gap-2 transition-colors ${
+                className={`min-h-[38px] px-3.5 py-2 cursor-pointer flex items-center justify-between gap-2 transition-colors ${
                   isSelected
-                    ? 'bg-[#FFF4F3] text-[#B02F5E] font-semibold'
+                    ? 'bg-[#F8EDF1] text-[#871C45] font-semibold'
                     : isHighlighted
-                    ? 'bg-[#FCE4E8]/50 text-[#12233F]'
-                    : 'text-[#12233F] hover:bg-[#FFF4F3]'
+                    ? 'bg-[#FAF8F9] text-[#292329]'
+                    : 'text-[#292329] hover:bg-[#FAF8F9]'
                 }`}
               >
                 <span className="truncate">{opt.label || opt.name}</span>
                 {isSelected && (
-                  <Check size={14} strokeWidth={2.5} className="shrink-0 text-[#B02F5E]" />
+                  <Check size={14} strokeWidth={2.25} className="shrink-0 text-[#D5A64A]" />
                 )}
               </li>
             );
